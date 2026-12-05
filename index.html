@@ -77,7 +77,6 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       .bm-tr-engine[data-engine="groq"] { background: rgba(255, 105, 0, .14); color: #F56300; }
       .bm-tr-engine[data-engine="chatgpt"] { background: rgba(16, 163, 127, .14); color: #10A37F; }
       .bm-tr-engine[data-engine="claude"] { background: rgba(217, 119, 87, .16); color: #C15F3C; }
-      #present-stage > :first-child { margin-top: auto; }
 </style>
     <script id="bm-app-detect">
       (function () {
@@ -14905,6 +14904,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           return { segs, hasInterim: hasInterim && Boolean(interimText || interimTrans), interimText, interimTrans };
         }
 
+        let presentUserScrolledDown = false;
         function renderPresentationOverlay() {
           const overlay = $('presentation-overlay');
           if (!overlay || overlay.classList.contains('hidden')) return;
@@ -14917,7 +14917,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
           const stage = $('present-stage');
           if (!stage) return;
-          const { segs, hasInterim, interimText, interimTrans } = getLiveCaptionSnapshot(3);
+          const { segs, hasInterim, interimText, interimTrans } = getLiveCaptionSnapshot(6);
           if (!segs.length && !hasInterim) {
             stage.innerHTML = `<div class="text-center text-[var(--muted-foreground)]" style="font-size: ${subPx}px; margin: auto 0;">${escHtml(t('presentEmptyHint'))}</div>`;
             return;
@@ -14951,8 +14951,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 ${interimText ? `<p class="m-0 ${interimTrans ? 'mt-2 text-[var(--muted-foreground)]' : 'font-bold text-[var(--foreground)]'}" style="font-size: ${interimTrans ? subPx : fontPx}px; line-height: 1.4;">${escHtml(interimText)}</p>` : ''}
               </div>`);
           }
-          stage.innerHTML = blocks.join('');
-          stage.scrollTop = stage.scrollHeight;
+          // 跟浮動字幕一致：新的在上、舊的在下；自動捲到頂端，使用者往下捲看舊的時不打擾
+          stage.innerHTML = blocks.reverse().join('');
+          if (!presentUserScrolledDown) stage.scrollTop = 0;
         }
 
         let pipUserScrolledUp = false;
@@ -15099,6 +15100,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           if (!ov) return;
           ov.classList.remove('hidden');
           ov.classList.add('flex');
+          presentUserScrolledDown = false;
           renderPresentationOverlay();
         }
 
@@ -15134,6 +15136,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           ['transcript-list', 'interim-card', 'pane-transcript'].forEach((id) => { if ($(id)) anchorRo.observe($(id)); });
         }
         $('btn-presentation-mode')?.addEventListener('click', openPresentationMode);
+        $('present-stage')?.addEventListener('scroll', (e) => { presentUserScrolledDown = e.currentTarget.scrollTop > 40; }, { passive: true });
         $('btn-present-exit')?.addEventListener('click', closePresentationMode);
         $('present-font-slider')?.addEventListener('input', (e) => {
           state.cfg.presentFontPx = Math.max(24, Math.min(56, Number(e.target.value) || 36));
@@ -15228,7 +15231,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.23';
+        const APP_CLIENT_VERSION = '3.8.24';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
