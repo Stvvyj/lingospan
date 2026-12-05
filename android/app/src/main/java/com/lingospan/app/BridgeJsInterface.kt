@@ -50,6 +50,11 @@ class BridgeJsInterface(
     }
 
     @JavascriptInterface
+    fun moveToBackground() {
+        activity.runOnUiThread { activity.moveTaskToBack(true) }
+    }
+
+    @JavascriptInterface
     fun requestBatteryWhitelist() {
         activity.runOnUiThread {
             activity.requestBatteryOptimizationExemption()

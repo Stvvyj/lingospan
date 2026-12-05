@@ -292,6 +292,38 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       html.bm-app :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal).hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .26s ease, visibility 0s linear .26s; }
       html.bm-app :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) > * { transform: none; opacity: 1; transition: transform .34s cubic-bezier(.2,.85,.25,1.05), opacity .28s ease; }
       html.bm-app :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal).hidden > * { transform: translateY(28px) scale(.97); opacity: 0; }
+      /* ===== 彈出視窗統一外觀：網頁版圓角卡片、App 版由下往上滑出的面板 ===== */
+      :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal, #bm-dlg) { background: rgba(6, 9, 14, .62) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) > * { border-radius: 22px !important; border-color: var(--border) !important; box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.04) inset !important; }
+      :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) > * > .border-b { border-bottom-color: transparent !important; padding-top: 18px !important; }
+      :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) h2 { font-size: 17px !important; letter-spacing: .2px; }
+      :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) .justify-end.border-t { border-top-color: transparent !important; }
+      :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) .justify-end > button { min-height: 42px; padding-left: 18px !important; padding-right: 18px !important; border-radius: 12px !important; font-size: 14px !important; transition: transform .12s ease, opacity .12s ease; }
+      :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) .justify-end > button:active { transform: scale(.97); }
+      #catchup-modal > * { border: 1px solid rgba(255, 214, 10, .55) !important; }
+      #delete-history-modal > * { border: 1px solid color-mix(in srgb, var(--error) 55%, transparent) !important; }
+      html.bm-app :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) { align-items: flex-end !important; padding: 0 !important; }
+      html.bm-app :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) > * { width: 100% !important; max-width: none !important; max-height: 90vh !important; border-radius: 26px 26px 0 0 !important; border-width: 1px 0 0 !important; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -14px 44px rgba(0,0,0,.5) !important; }
+      html.bm-app :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) > *::before { content: ''; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--border); margin: 10px auto -4px; }
+      html.bm-app :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal).hidden > * { transform: translateY(105%) !important; opacity: 1 !important; }
+      html.bm-app :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) > * { transition: transform .36s cubic-bezier(.2,.9,.25,1) !important; }
+      html.bm-app :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) .justify-end > button { flex: 1 1 0; min-height: 50px; font-size: 16px !important; }
+      /* 通用確認對話框（App 內詢問用，例如背景錄音） */
+      #bm-dlg { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+      #bm-dlg.open { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+      #bm-dlg .bm-dlg-card { width: 100%; max-width: 400px; background: var(--card); color: var(--foreground); border: 1px solid var(--border); border-radius: 24px; padding: 26px 22px 18px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.5); transform: translateY(24px) scale(.97); transition: transform .34s cubic-bezier(.2,.9,.25,1.05); }
+      #bm-dlg.open .bm-dlg-card { transform: none; }
+      #bm-dlg .bm-dlg-icon { width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; background: color-mix(in srgb, var(--primary) 18%, transparent); }
+      #bm-dlg h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
+      #bm-dlg p { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--muted-foreground); }
+      #bm-dlg .bm-dlg-btns { display: flex; flex-direction: column; gap: 10px; }
+      #bm-dlg .bm-dlg-btns button { min-height: 50px; border-radius: 14px; border: 0; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform .12s ease; }
+      #bm-dlg .bm-dlg-btns button:active { transform: scale(.97); }
+      #bm-dlg .bm-dlg-primary { background: var(--primary); color: #fff; }
+      #bm-dlg .bm-dlg-secondary { background: var(--secondary); color: var(--foreground); }
+      html.bm-app #bm-dlg { align-items: flex-end; padding: 0; }
+      html.bm-app #bm-dlg .bm-dlg-card { max-width: none; border-radius: 26px 26px 0 0; border-width: 1px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateY(105%); }
+      html.bm-app #bm-dlg.open .bm-dlg-card { transform: none; }
       html.bm-app #presentation-overlay { display: flex !important; opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s linear 0s; }
       html.bm-app #presentation-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility 0s linear .28s; }
       html.bm-app #bm-rename { display: flex !important; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .26s ease, visibility 0s linear .26s; }
@@ -14037,6 +14069,49 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         });
 
         // The Android shell asks this before applying a background update (reload / silent APK install).
+        // ---------- 通用確認對話框（取代原生系統對話框） ----------
+        function bmDialog({ icon = '', title = '', message = '', primary = '', secondary = '', onPrimary, onSecondary } = {}) {
+          let el = document.getElementById('bm-dlg');
+          if (!el) {
+            el = document.createElement('div');
+            el.id = 'bm-dlg';
+            el.setAttribute('role', 'dialog');
+            el.setAttribute('aria-modal', 'true');
+            document.body.appendChild(el);
+          }
+          el.innerHTML = `<div class="bm-dlg-card">${icon ? `<div class="bm-dlg-icon">${escHtml(icon)}</div>` : ''}<h3>${escHtml(title)}</h3><p>${escHtml(message)}</p><div class="bm-dlg-btns">${primary ? `<button type="button" class="bm-dlg-primary">${escHtml(primary)}</button>` : ''}${secondary ? `<button type="button" class="bm-dlg-secondary">${escHtml(secondary)}</button>` : ''}</div></div>`;
+          const close = () => el.classList.remove('open');
+          el.querySelector('.bm-dlg-primary')?.addEventListener('click', () => { close(); onPrimary?.(); });
+          el.querySelector('.bm-dlg-secondary')?.addEventListener('click', () => { close(); onSecondary?.(); });
+          el.onclick = (e) => { if (e.target === el) { close(); onSecondary?.(); } };
+          requestAnimationFrame(() => el.classList.add('open'));
+          return true;
+        }
+        window.bmDialog = bmDialog;
+        window.bmDialogClose = () => {
+          const el = document.getElementById('bm-dlg');
+          if (el?.classList.contains('open')) { el.classList.remove('open'); return true; }
+          return false;
+        };
+        // Android：按返回鍵離開但仍在錄音時，詢問要不要縮到背景繼續錄
+        window.lingoSpanConfirmBackground = () => bmDialog({
+          icon: '🎙',
+          title: isEn() ? 'Still recording' : '正在錄音中',
+          message: isEn() ? 'Keep recording in the background? Transcription will continue.' : '要縮到背景繼續錄音嗎？逐字稿會持續轉錄，不會中斷。',
+          primary: isEn() ? 'Keep recording in background' : '縮到背景繼續錄',
+          secondary: isEn() ? 'Stay here' : '留在畫面',
+          onPrimary: () => { try { window.AndroidBridge?.moveToBackground?.(); } catch {} },
+        });
+        // Android：第一次使用時，建議允許不受電池最佳化限制
+        window.lingoSpanAskBattery = () => bmDialog({
+          icon: '🔋',
+          title: isEn() ? 'Keep recording when the screen is off' : '讓錄音不被省電中斷',
+          message: isEn() ? 'Allow LingoSpan to ignore battery optimization so recording keeps going when you switch apps or lock the screen.' : '允許 LingoSpan「不受電池最佳化限制」，切到其他 App 或關螢幕時，錄音才不會被系統中斷。',
+          primary: isEn() ? 'Allow (recommended)' : '允許（推薦）',
+          secondary: isEn() ? 'Later' : '稍後再說',
+          onPrimary: () => { try { window.AndroidBridge?.requestBatteryWhitelist?.(); } catch {} },
+        });
+
         window.lingoSpanIsBusy = () => Boolean(state.isRecording || state.pendingJobs > 0 || $('btn-generate-summary')?.disabled);
 
         window.addEventListener('beforeunload', (e) => {
@@ -14485,7 +14560,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.13';
+        const APP_CLIENT_VERSION = '3.8.14';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
@@ -14877,6 +14952,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             const MODAL_IDS = ['lang-picker-modal', 'speaker-modal', 'confirm-new-meeting-modal', 'new-meeting-modal', 'delete-history-modal', 'catchup-modal', 'guide-modal', 'settings-modal'];
             // Closes the top-most layer; returns true when something was closed.
             window.lingoSpanBack = () => {
+              if (window.bmDialogClose && window.bmDialogClose()) return true;
               try {
                 const po = $('presentation-overlay');
                 if (po && !po.classList.contains('hidden')) { clickEl('btn-present-exit'); return true; }

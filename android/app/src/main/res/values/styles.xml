@@ -5,5 +5,23 @@
         <item name="android:statusBarColor">@color/bm_card</item>
         <item name="android:navigationBarColor">@color/bm_bg</item>
         <item name="colorPrimary">@color/bm_primary</item>
+        <item name="alertDialogTheme">@style/Theme.LingoSpan.Dialog</item>
+    </style>
+
+    <style name="Theme.LingoSpan.Dialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bm_dialog_bg</item>
+        <item name="colorAccent">@color/bm_primary</item>
+        <item name="android:textColorPrimary">#F2F4F7</item>
+        <item name="android:textColorSecondary">#AEB6C2</item>
+        <item name="android:windowMinWidthMajor">88%</item>
+        <item name="android:windowMinWidthMinor">88%</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Theme.LingoSpan.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Theme.LingoSpan.DialogButton</item>
+    </style>
+
+    <style name="Theme.LingoSpan.DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/bm_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 </resources>
