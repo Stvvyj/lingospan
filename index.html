@@ -114,6 +114,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       /* Pinned SOS composer (app): sits right above the bottom bar on the transcript screen */
       #bm-composer { display: none; position: fixed; left: 0; right: 0; bottom: var(--bm-bottom-h, 84px); z-index: 38; padding: 8px 10px; background: var(--background); border-top: 1px solid var(--card-border); }
       html.bm-app.bm-tab-transcript:not(.bm-home) #bm-composer { display: block; }
+      /* App 內已有署名，避免頁尾重複：保留留白、隱藏文字 */
+      html.bm-app footer { border-top: 0 !important; }
+      html.bm-app footer > * { display: none !important; }
       html.bm-app.bm-tab-transcript:not(.bm-home) footer { padding-bottom: calc(var(--bm-bottom-h, 84px) + var(--bm-composer-h, 64px) + 12px) !important; }
       #bm-composer #manual-form { margin: 0; flex-wrap: nowrap; }
       #bm-composer #manual-input { font-size: 16px; min-height: 36px; }
@@ -537,13 +540,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full shrink-0">
             <div class="inline-flex items-center p-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)] shrink-0" role="group" aria-label="收音模式">
               <button type="button" data-source="mic" data-i18n="sourceMic" data-i18n-title="sourceMicTip" class="source-btn px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition bg-[var(--secondary)] text-[var(--foreground)] shadow-xs" title="單純錄製麥克風收音（適合實體會議室、面對面開會或手機使用）">麥克風</button>
-              <button type="button" data-source="dual" data-i18n="sourceDual" data-i18n-title="sourceDualTip" class="source-btn px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="同時分開錄製「我的麥克風（我方）」＋「瀏覽器分頁／系統音訊（遠端對方）」，戴耳機開 Teams／Google Meet／Zoom 也能清楚收錄雙方聲音並自動區分我方與對方">雙軌會議</button>
+              <button type="button" data-source="dual" data-i18n="sourceDual" data-i18n-title="sourceDualTip" class="source-btn px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="線上會議用：分別收錄你的麥克風和對方的聲音（Teams／Meet／Zoom），自動分出我方與對方">雙軌會議</button>
             </div>
 
             <div class="inline-flex items-center p-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)] shrink-0" role="group" aria-label="麥克風語音加強">
               <button type="button" data-enhance="off" data-i18n="enhanceOff" data-i18n-title="enhanceOffTip" class="enhance-btn px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="關閉語音增強（原始收音）">原音</button>
-              <button type="button" data-enhance="laptop" data-i18n="enhanceLaptop" data-i18n-title="enhanceLaptopTip" class="enhance-btn px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition bg-[var(--secondary)] text-[var(--foreground)] shadow-xs" title="筆電／會議室人聲增強：濾除風扇低頻雜訊、強化英文輔音清晰度並自動放大遠距人聲">人聲增強</button>
-              <button type="button" data-enhance="farfield" data-i18n="enhanceFarfield" data-i18n-title="enhanceFarfieldTip" class="enhance-btn px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="強效遠距模式：大會議室或產線背景雜音環境使用（+14dB 動態壓縮放大）">遠距強效</button>
+              <button type="button" data-enhance="laptop" data-i18n="enhanceLaptop" data-i18n-title="enhanceLaptopTip" class="enhance-btn px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition bg-[var(--secondary)] text-[var(--foreground)] shadow-xs" title="筆電、會議室用：降低風扇雜音、讓人聲更清楚">人聲增強</button>
+              <button type="button" data-enhance="farfield" data-i18n="enhanceFarfield" data-i18n-title="enhanceFarfieldTip" class="enhance-btn px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="大會議室或吵雜環境用：大幅放大遠處人聲">遠距強效</button>
             </div>
 
             <input id="upload-audio-input" type="file" accept="audio/*" class="hidden">
@@ -628,7 +631,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               <button id="btn-catchup" type="button" data-i18n="btnCatchup" data-i18n-title="btnCatchupTip" class="px-2.5 py-1 rounded-lg bg-[var(--warning)]/20 text-[var(--warning)] border border-[var(--warning)] text-xs font-semibold whitespace-nowrap cursor-pointer hover:opacity-90" title="快速摘要最近 3–5 分鐘討論重點，10 秒跟上目前進度">
                 ⚡ 分神速覽
               </button>
-              <button id="btn-retranscribe-final" type="button" data-i18n="btnRetranscribeFinal" data-i18n-title="btnRetranscribeFinalTip" class="hidden px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)] text-xs font-semibold whitespace-nowrap cursor-pointer hover:border-[var(--primary)]" title="使用本機完整錄音檔透過 Soniox Async ($0.10/hr) 或 Gemini 整場零漏句重轉（語者分離更準、轉完立刻刪除雲端檔）">
+              <button id="btn-retranscribe-final" type="button" data-i18n="btnRetranscribeFinal" data-i18n-title="btnRetranscribeFinalTip" class="hidden px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)] text-xs font-semibold whitespace-nowrap cursor-pointer hover:border-[var(--primary)]" title="用完整錄音重新轉錄整場會議，漏字更少、發言者更準">
                 ✨會後精轉對話紀錄✨ (AI精緻轉錄，建議會後執行)
               </button>
               <button id="btn-quick-download-transcript" type="button" data-i18n="btnQuickDownload" data-i18n-title="btnQuickDownloadTip" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold whitespace-nowrap cursor-pointer hover:opacity-90" title="一鍵下載完整原語言逐字稿（依時間順序 .txt）">
@@ -671,7 +674,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               <div class="space-y-1.5">
                 <h1 data-i18n="heroHeading" class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">打開瀏覽器就能用，即時掌握每一場跨國會議</h1>
                 <p data-i18n="heroDesc" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-                  免安裝軟體、免伺服器，支援現場麥克風與線上會議雙軌收音、即時繁中口譯、自動區分發言者，會後一鍵匯出時間正序原語言逐字稿。
+                  免安裝，開會即時聽寫與翻譯、自動區分發言者，會後一鍵匯出逐字稿與會議紀錄。
                 </p>
               </div>
 
@@ -693,7 +696,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="space-y-1">
                   <div data-i18n="unlockTitle" class="text-sm font-bold text-[var(--foreground)]">🔒 你的 API Key 已加密鎖定</div>
-                  <div data-i18n="unlockDesc" class="text-xs text-[var(--muted-foreground)]">請輸入你設定的解鎖密碼以解密本機 AES-256-GCM 密文（密碼不會儲存在裝置中）。</div>
+                  <div data-i18n="unlockDesc" class="text-xs text-[var(--muted-foreground)]">請輸入你設定的解鎖密碼（密碼不會存在裝置上）。</div>
                 </div>
                 <button id="btn-clear-locked-vault" type="button" data-i18n="btnForgetPass" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer shrink-0">忘記密碼？清除重設</button>
               </div>
@@ -710,10 +713,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             <div id="gemini-setup-guide" class="rounded-2xl bg-[var(--card)] border border-[var(--primary)] p-4 sm:p-5 space-y-3" style="box-shadow: 0 0 0 1px rgba(43,139,230,0.18);">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="space-y-1">
-                  <div data-i18n="setupTitle" class="text-sm font-bold text-[var(--foreground)]">首次使用：1 分鐘免費加入 Gemini API Key</div>
-                  <div data-i18n="setupSubtitle" class="text-xs text-[var(--muted-foreground)]">完成驗證後本引導會自動隱藏，下次開啟免重複設定。</div>
+                  <div data-i18n="setupTitle" class="text-sm font-bold text-[var(--foreground)]">首次使用：先設定免費的 Gemini API Key</div>
+                  <div data-i18n="setupSubtitle" class="text-xs text-[var(--muted-foreground)]">只需設定一次，完成後這裡會自動隱藏。</div>
                 </div>
-                <span data-i18n="setupSecurityBadge" class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">🔒 AES-256 加密存於本機・不經第三方伺服器</span>
+                <span data-i18n="setupSecurityBadge" class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">🔒 加密存在本機，不會上傳</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
@@ -722,7 +725,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                     <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-xs font-bold">1</span>
                     <span data-i18n="setupStep1Title" class="font-semibold text-[var(--foreground)]">登入 Google AI Studio</span>
                   </div>
-                  <p data-i18n="setupStep1Desc" class="text-[var(--muted-foreground)] leading-relaxed m-0">使用一般 Google 帳號登入 Google 官方免費開發者後台。</p>
+                  <p data-i18n="setupStep1Desc" class="text-[var(--muted-foreground)] leading-relaxed m-0">用一般 Google 帳號登入（免費）。</p>
                   <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" data-i18n="setupStep1Link" class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] underline">
                     前往取得免費 API Key ↗
                   </a>
@@ -733,7 +736,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                     <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-xs font-bold">2</span>
                     <span data-i18n="setupStep2Title" class="font-semibold text-[var(--foreground)]">建立並複製金鑰</span>
                   </div>
-                  <p data-i18n-html="setupStep2Desc" class="text-[var(--muted-foreground)] leading-relaxed m-0">點擊頁面上的 <strong>Create API key</strong>，複製以 <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">AIzaSy...</code> 開頭的字串。</p>
+                  <p data-i18n-html="setupStep2Desc" class="text-[var(--muted-foreground)] leading-relaxed m-0">點 <strong>Create API key</strong>，複製以 <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">AIzaSy...</code> 開頭的字串。</p>
                 </div>
 
                 <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
@@ -741,7 +744,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                     <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-xs font-bold">3</span>
                     <span data-i18n="setupStep3Title" class="font-semibold text-[var(--foreground)]">選擇保護方式並啟用</span>
                   </div>
-                  <p data-i18n="setupStep3Desc" class="text-[var(--muted-foreground)] leading-relaxed m-0">預設以 AES-256-GCM 加密存於本機；若為共用電腦可選「僅本次分頁暫存」。</p>
+                  <p data-i18n="setupStep3Desc" class="text-[var(--muted-foreground)] leading-relaxed m-0">貼到下方並按「驗證並啟用」。共用電腦請選「僅本次暫存」。</p>
                 </div>
               </div>
 
@@ -754,16 +757,16 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                   <select id="home-key-mode" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)]">
-                    <option value="device" data-i18n="keyModeDevice">🔒 本機 AES-256 加密儲存（推薦・個人裝置免重輸）</option>
+                    <option value="device" data-i18n="keyModeDevice">🔒 加密存在本機（推薦，下次免重輸）</option>
                     <option value="passphrase" data-i18n="keyModePass">🔑 自訂密碼加密（高安全・重開網頁需輸密碼解鎖）</option>
-                    <option value="session" data-i18n="keyModeSession">⏱ 僅本次分頁暫存（不寫入硬碟・關閉分頁自動清除）</option>
+                    <option value="session" data-i18n="keyModeSession">⏱ 僅本次暫存（關閉即清除，適合共用電腦）</option>
                   </select>
                   <input id="home-key-passphrase" type="password" data-i18n-placeholder="homePassPlaceholder" placeholder="設定個人解鎖密碼（至少 4 碼）" class="hidden flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--primary)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none">
                 </div>
               </div>
               <div id="home-gemini-msg" class="hidden p-2 rounded-lg text-xs"></div>
               <p data-i18n="setupReferrerTip" class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">
-                🛡 進階安全建議：可在 Google AI Studio / Cloud Console 為此 API Key 設定「HTTP Referrer 網址限制」，限定僅能在這個網址使用。
+                🛡 進階：可在 Google AI Studio 限制這把 Key 只能在本網址使用。
               </p>
             </div>
 
@@ -918,7 +921,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               <textarea id="ai-glossary-prompt" rows="2" data-i18n-placeholder="aiGlossPlaceholder" placeholder="輸入產業別／職稱（例：半導體先進封裝、冷凍食品報關），或直接貼上會議議程 (Agenda)..." class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"></textarea>
               <label class="flex items-start gap-2 cursor-pointer text-xs text-[var(--muted-foreground)]">
                 <input id="ai-glossary-search" type="checkbox" class="mt-0.5 accent-[var(--primary)]">
-                <span data-i18n="aiGlossSearchOpt">🌐 聯網搜尋最新專有名詞／新型號（Google Search Grounding，預設關閉較快且省額度）</span>
+                <span data-i18n="aiGlossSearchOpt">🌐 上網查最新名詞（較慢、較耗額度）</span>
               </label>
               <button id="btn-ai-gen-glossary" type="button" data-i18n="btnAiGenGlossary" class="w-full py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">✨ 生成術語預覽清單</button>
               <div id="ai-glossary-status" class="hidden p-2 rounded-lg text-xs"></div>
@@ -988,7 +991,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           <div id="tab-export" class="space-y-3 hidden">
             <div id="ios-export-reminder" class="hidden bg-[var(--card)] border border-[var(--warning)] rounded-xl p-3.5 space-y-1.5 text-xs">
               <div data-i18n="iosReminderTitle" class="font-bold text-[var(--warning)]">📱 iPhone / iPad 散會立即備份提醒</div>
-              <p data-i18n="iosReminderDesc" class="text-[var(--muted-foreground)] leading-relaxed m-0">Safari 若超過 7 天未開啟可能會自動清除本機資料。建議散會後立即點擊下方「📤 分享／存至個人雲端」，存入 iCloud Drive、Google Drive 或「檔案」App。</p>
+              <p data-i18n="iosReminderDesc" class="text-[var(--muted-foreground)] leading-relaxed m-0">Safari 超過 7 天沒開可能清除本機資料，散會後請用下方「📤 分享／存至個人雲端」另存一份。</p>
             </div>
 
             <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-2.5">
@@ -998,7 +1001,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
             <div class="bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 space-y-2.5">
               <div data-i18n="exportDocxHeading" class="text-xs font-semibold text-[var(--foreground)]">正式 Word 會議紀錄 (.docx)</div>
-              <p data-i18n="exportDocxDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">純前端離線產出標準 Microsoft Word 檔案，包含會議基本資訊表、分議題重點、決議、依部門歸類待辦表格，並可附錄完整原語言逐字稿。</p>
+              <p data-i18n="exportDocxDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">含會議資訊、重點、決議與待辦清單，可附上完整逐字稿。</p>
               <label class="flex items-center gap-2 cursor-pointer text-xs text-[var(--foreground)]">
                 <input id="chk-docx-appendix" type="checkbox" checked class="accent-[var(--primary)]">
                 <span data-i18n="chkDocxAppendix">附錄完整原語言逐字稿（依時間正序）</span>
@@ -1017,10 +1020,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
             <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-2.5">
               <div data-i18n="exportCloudHeading" class="text-xs font-semibold">雲端同步資料夾與系統原生分享</div>
-              <p data-i18n="exportCloudDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">電腦可直接一次存進本機 OneDrive / Google Drive / iCloud 同步資料夾；手機可呼叫系統原生分享選單存入個人雲端或傳送給同事。</p>
+              <p data-i18n="exportCloudDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">電腦可存進 OneDrive／Google Drive／iCloud 資料夾；手機可用分享選單傳出。</p>
               <div class="space-y-2">
                 <button id="btn-export-folder" type="button" data-i18n="btnExportFolder" class="hidden w-full py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)]">
-                  📁 一鍵存到本機同步資料夾（Word＋逐字稿＋錄音）
+                  📁 存到雲端同步資料夾（Word＋逐字稿＋錄音）
                 </button>
                 <button id="btn-export-share" type="button" data-i18n="btnExportShare" class="w-full py-2 rounded-lg bg-[var(--content)] text-[var(--link)] border border-[var(--border)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)]">
                   📤 分享／存至個人雲端（Word / 逐字稿）
@@ -1062,7 +1065,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 <div class="space-y-1">
                   <label for="cfg-stt-mode" data-i18n="cfgSttModeLabel" class="font-semibold block">即時語音引擎模式</label>
                   <select id="cfg-stt-mode" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
-                    <option value="gemini-transcribe-live" data-i18n="optSttGeminiLive">Gemini 3.5 Transcribe Live 專用聽寫＋翻譯</option>
+                    <option value="gemini-transcribe-live" data-i18n="optSttGeminiLive">Gemini 即時聽寫＋翻譯</option>
                     <option value="soniox-live" data-i18n="optSttSoniox">Soniox STT v6 即時串流（原生多人區分＋中英夾雜最強）</option>
                     <option value="deepgram-live" data-i18n="optSttDeepgram">Deepgram Nova-3 即時串流（原生多人區分・送 $200 額度）</option>
                     <option value="gemini-audio" data-i18n="optSttGeminiAudio">Gemini 智慧斷句（16kHz 無損 WAV・重疊防漏字）</option>
@@ -1073,7 +1076,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 <div class="space-y-1">
                   <label for="cfg-translation-mode" data-i18n="cfgTransModeLabel" class="font-semibold block">翻譯方向模式</label>
                   <select id="cfg-translation-mode" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
-                    <option value="one-way" data-i18n="optTransOneWay">→ 單向翻譯（只翻外語，不回翻我方語言）</option>
+                    <option value="one-way" data-i18n="optTransOneWay">→ 單向（只翻外語）</option>
                     <option value="two-way" data-i18n="optTransTwoWay">⇄ 雙向互譯（外語 ⇄ 目標語言）</option>
                   </select>
                 </div>
@@ -1130,11 +1133,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             <!-- Soniox Real-Time STT v6 Config (Optional Engine) -->
             <div id="cfg-soniox-box" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <label for="cfg-soniox-key" data-i18n="cfgSonioxLabel" class="font-semibold text-xs">Soniox API Key（原生多人語者分離・中英夾雜推薦）</label>
+                <label for="cfg-soniox-key" data-i18n="cfgSonioxLabel" class="font-semibold text-xs">Soniox API Key（擅長區分發言者、中英夾雜）</label>
                 <a href="https://console.soniox.com/" target="_blank" rel="noopener" data-i18n="linkSonioxConsole" class="text-xs text-[var(--link)] underline shrink-0">前往 Soniox Console</a>
               </div>
               <div class="flex gap-2">
-                <input id="cfg-soniox-key" type="password" data-i18n-placeholder="cfgSonioxPlaceholder" placeholder="貼上 Soniox API Key（將與 Gemini Key 一併 AES-256 加密保存）" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <input id="cfg-soniox-key" type="password" data-i18n-placeholder="cfgSonioxPlaceholder" placeholder="貼上 Soniox API Key（加密保存）" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
                 <button id="btn-test-soniox" type="button" data-i18n="btnTest" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-semibold cursor-pointer shrink-0">測試</button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
@@ -1163,7 +1166,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 <a href="https://console.deepgram.com/" target="_blank" rel="noopener" data-i18n="linkDeepgramConsole" class="text-xs text-[var(--link)] underline shrink-0">前往 Deepgram Console</a>
               </div>
               <div class="flex gap-2">
-                <input id="cfg-deepgram-key" type="password" data-i18n-placeholder="cfgDeepgramPlaceholder" placeholder="貼上 Deepgram API Key（將與其他金鑰一併 AES-256 加密保存）" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <input id="cfg-deepgram-key" type="password" data-i18n-placeholder="cfgDeepgramPlaceholder" placeholder="貼上 Deepgram API Key（加密保存）" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
                 <button id="btn-test-deepgram" type="button" data-i18n="btnTest" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-semibold cursor-pointer shrink-0">測試</button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
@@ -1173,7 +1176,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                   <option value="en" data-i18n="optDgEn">Nova-3 英文高準度（en・歐美客戶會議）</option>
                 </select>
                 <p data-i18n="cfgDeepgramDesc" class="text-[var(--muted-foreground)] leading-relaxed m-0">
-                  原生多語者標記＋術語表 Keyterms 強化；若同時填入 Gemini Key 會自動即時繁中翻譯。
+                  可區分發言者並套用術語表；搭配 Gemini Key 即可同步翻譯。
                 </p>
               </div>
               <div id="deepgram-test-msg" class="hidden p-2 rounded-lg text-xs"></div>
@@ -1236,14 +1239,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               <div data-i18n="cfgSegHeading" class="font-semibold text-xs">智慧斷句與防漏字設定（避免話沒講完就被切斷）</div>
               <div class="space-y-1">
                 <label for="cfg-pause-ms" class="flex justify-between text-[var(--muted-foreground)]">
-                  <span data-i18n="cfgPauseLabel">斷句停頓容忍時間（說完停頓多久才斷句，推薦 0.9–1.2 秒最即時）</span>
+                  <span data-i18n="cfgPauseLabel">停頓多久算一句（建議 0.9–1.2 秒）</span>
                   <span id="cfg-pause-label" class="font-mono text-[var(--foreground)]">1.1 秒</span>
                 </label>
                 <input id="cfg-pause-ms" type="range" min="600" max="3000" step="100" value="1100" class="w-full accent-[var(--primary)]">
               </div>
               <div class="space-y-1">
                 <label for="cfg-chunk-sec" class="flex justify-between text-[var(--muted-foreground)]">
-                  <span data-i18n="cfgChunkLabel">單句最長等待時間（WAV 模式超時將自動保留 1 秒重疊防漏字）</span>
+                  <span data-i18n="cfgChunkLabel">一句最長多久（超過自動切句）</span>
                   <span id="cfg-chunk-label" class="font-mono text-[var(--foreground)]">10 秒</span>
                 </label>
                 <input id="cfg-chunk-sec" type="range" min="6" max="20" step="1" value="10" class="w-full accent-[var(--primary)]">
@@ -1277,7 +1280,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               </div>
               <select id="cfg-key-mode" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
                 <option value="device" data-i18n="keyModeDeviceCfg">🔒 本機 AES-256-GCM 加密儲存（推薦・個人裝置免重輸）</option>
-                <option value="passphrase" data-i18n="keyModePassCfg">🔑 自訂密碼 PBKDF2 + AES-256-GCM 加密（高安全・重開需輸密碼）</option>
+                <option value="passphrase" data-i18n="keyModePassCfg">🔑 加密＋自訂密碼（每次開啟需輸入）</option>
                 <option value="session" data-i18n="keyModeSessionCfg">⏱ 僅本次分頁暫存（不寫入硬碟・關閉分頁即自動清除）</option>
               </select>
               <div id="cfg-key-passphrase-wrap" class="hidden space-y-1">
@@ -1285,14 +1288,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 <p data-i18n="cfgPassHint" class="text-[var(--muted-foreground)] leading-relaxed m-0">密碼不會存於本機；忘記密碼時可點擊上方「清除本機金鑰」重新輸入 API Key。</p>
               </div>
               <p data-i18n="cfgKeySecurityDesc" class="text-[var(--muted-foreground)] leading-relaxed m-0">
-                絕不以明文寫入 localStorage／window.name，且不經過任何第三方伺服器。建議同時在 Google AI Studio 設定 HTTP Referrer 網址白名單。
+                金鑰一律加密保存，只會直接傳給對應的 AI 服務，不經其他伺服器。
               </p>
             </div>
 
             <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
               <div data-i18n="cfgBackupHeading" class="font-semibold text-xs">金鑰與術語表本機備份（防止預覽視窗重置）</div>
               <p data-i18n="cfgBackupDesc" class="text-[var(--muted-foreground)] leading-relaxed m-0">
-                系統已同時寫入 localStorage、IndexedDB 與視窗快取。若因瀏覽器清理暫存導致資料重置，可一鍵匯入本機設定檔秒速還原。
+                建議匯出一份備份。瀏覽器清除資料後，可匯入快速還原。
               </p>
               <div class="flex flex-wrap gap-2">
                 <button id="btn-export-cfg" type="button" data-i18n="btnExportCfg" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-semibold cursor-pointer">
@@ -1312,7 +1315,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 <span id="android-ota-version" class="font-mono text-xs text-[var(--link)]"></span>
               </div>
               <p data-i18n="androidOtaDesc" class="text-[var(--muted-foreground)] leading-relaxed m-0">
-                支援「網頁熱更新（免重裝）」與「APK 殼層自動更新」。每次開啟 App 會自動於背景檢查最新版本。
+                App 會在背景自動更新，下次開啟即為新版，不用手動處理。
               </p>
               <button id="btn-android-check-ota" type="button" data-i18n="btnAndroidCheckOta" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">
                 🔄 立即檢查 OTA 更新
@@ -1388,7 +1391,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             <input id="new-meeting-title-input" type="text" data-i18n-placeholder="newMeetingInputPlaceholder" placeholder="例：無菌充填線 CAPA 檢討、客戶進度同步..." class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]">
           </div>
           <p data-i18n="newMeetingSkipHint" class="text-[var(--muted-foreground)] leading-relaxed m-0">
-            若先按「先跳過」，系統會在會議開始約 2 分鐘並累積足夠對話後，自動依實際討論內容生成會議標題（隨時皆可手動修改）。
+            跳過也沒關係，開會約 2 分鐘後會自動命名，之後隨時可改。
           </p>
           <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
             <button id="btn-skip-new-meeting" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-semibold cursor-pointer hover:border-[var(--primary)]">先跳過（稍後自動命名）</button>
@@ -2043,13 +2046,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             sourceMic: '麥克風',
             sourceMicTip: '單純錄製麥克風收音（適合實體會議室、面對面開會或手機使用）',
             sourceDual: '雙軌會議',
-            sourceDualTip: '同時分開錄製「我的麥克風（我方）」＋「瀏覽器分頁／系統音訊（遠端對方）」，戴耳機開 Teams／Google Meet／Zoom 也能清楚收錄雙方聲音並自動區分我方與對方',
+            sourceDualTip: '線上會議用：分別收錄你的麥克風和對方的聲音（Teams／Meet／Zoom），自動分出我方與對方',
             enhanceOff: '原音',
             enhanceOffTip: '關閉語音增強（原始收音）',
             enhanceLaptop: '人聲增強',
-            enhanceLaptopTip: '筆電／會議室人聲增強：濾除風扇低頻雜訊、強化英文輔音清晰度並自動放大遠距人聲',
+            enhanceLaptopTip: '筆電、會議室用：降低風扇雜音、讓人聲更清楚',
             enhanceFarfield: '遠距強效',
-            enhanceFarfieldTip: '強效遠距模式：大會議室或產線背景雜音環境使用（+14dB 動態壓縮放大）',
+            enhanceFarfieldTip: '大會議室或吵雜環境用：大幅放大遠處人聲',
             btnUploadAudio: '上傳音檔轉譯',
             btnUploadAudioTip: '上傳錄音檔（MP3/M4A/WAV/WebM，支援 2 小時以上長會議）立即交給 Gemini 轉錄並翻譯',
             meterRemote: '客戶',
@@ -2076,33 +2079,33 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             interimNewestTop: '最新對話置頂顯示',
             engineReadyPill: 'AI 引擎已就緒',
             heroHeading: '打開瀏覽器就能用，即時掌握每一場跨國會議',
-            heroDesc: '免安裝軟體、免伺服器，支援現場麥克風與線上會議雙軌收音、即時繁中口譯、自動區分發言者，會後一鍵匯出時間正序原語言逐字稿。',
+            heroDesc: '免安裝，開會即時聽寫與翻譯、自動區分發言者，會後一鍵匯出逐字稿與會議紀錄。',
             btnEmptyStart: '🎙 開始錄音',
             btnEmptyUpload: '📂 上傳音檔轉譯',
             btnEmptySettingsReady: '調整語音與加密設定',
             btnEmptySettingsSetup: '開啟完整設定',
             unlockTitle: '🔒 你的 API Key 已加密鎖定',
-            unlockDesc: '請輸入你設定的解鎖密碼以解密本機 AES-256-GCM 密文（密碼不會儲存在裝置中）。',
+            unlockDesc: '請輸入你設定的解鎖密碼（密碼不會存在裝置上）。',
             btnForgetPass: '忘記密碼？清除重設',
             unlockPlaceholder: '輸入解鎖密碼...',
             btnUnlockVault: '解鎖並啟用',
-            setupTitle: '首次使用：1 分鐘免費加入 Gemini API Key',
-            setupSubtitle: '完成驗證後本引導會自動隱藏，下次開啟免重複設定。',
-            setupSecurityBadge: '🔒 AES-256 加密存於本機・不經第三方伺服器',
+            setupTitle: '首次使用：先設定免費的 Gemini API Key',
+            setupSubtitle: '只需設定一次，完成後這裡會自動隱藏。',
+            setupSecurityBadge: '🔒 加密存在本機，不會上傳',
             setupStep1Title: '登入 Google AI Studio',
-            setupStep1Desc: '使用一般 Google 帳號登入 Google 官方免費開發者後台。',
+            setupStep1Desc: '用一般 Google 帳號登入（免費）。',
             setupStep1Link: '前往取得免費 API Key ↗',
             setupStep2Title: '建立並複製金鑰',
-            setupStep2Desc: '點擊頁面上的 <strong>Create API key</strong>，複製以 <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">AIzaSy...</code> 開頭的字串。',
+            setupStep2Desc: '點 <strong>Create API key</strong>，複製以 <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">AIzaSy...</code> 開頭的字串。',
             setupStep3Title: '選擇保護方式並啟用',
-            setupStep3Desc: '預設以 AES-256-GCM 加密存於本機；若為共用電腦可選「僅本次分頁暫存」。',
+            setupStep3Desc: '貼到下方並按「驗證並啟用」。共用電腦請選「僅本次暫存」。',
             homeKeyPlaceholder: '在此貼上你的 Gemini API Key（AIzaSy...）',
             btnHomeSaveKey: '驗證並啟用',
-            keyModeDevice: '🔒 本機 AES-256 加密儲存（推薦・個人裝置免重輸）',
+            keyModeDevice: '🔒 加密存在本機（推薦，下次免重輸）',
             keyModePass: '🔑 自訂密碼加密（高安全・重開網頁需輸密碼解鎖）',
-            keyModeSession: '⏱ 僅本次分頁暫存（不寫入硬碟・關閉分頁自動清除）',
+            keyModeSession: '⏱ 僅本次暫存（關閉即清除，適合共用電腦）',
             homePassPlaceholder: '設定個人解鎖密碼（至少 4 碼）',
-            setupReferrerTip: '🛡 進階安全建議：可在 Google AI Studio / Cloud Console 為此 API Key 設定「HTTP Referrer 網址限制」，限定僅能在這個網址使用。',
+            setupReferrerTip: '🛡 進階：可在 Google AI Studio 限制這把 Key 只能在本網址使用。',
             feat1Title: '🎙 麥克風／雙軌會議收音',
             feat1Desc: '實體會議用麥克風；戴耳機開 Teams／Google Meet／Zoom 時切換「雙軌會議」即可同時收錄我方與對方。',
             feat2Title: '👥 即時區分發言者＋會後校對',
@@ -2169,7 +2172,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             exportAudioHeading: '會議錄音檔',
             audioEmptyHint: '使用「麥克風收音」或「雙軌」結束錄音後，完整音檔會顯示於此供回放與下載。',
             btnDownloadAudio: '下載會議錄音檔 ({mb} MB)',
-            btnAudioRediarize: '🎙 用錄音檔 AI 精準區分發言者',
+            btnAudioRediarize: '🎙 只重新區分發言者',
             exportTxtHeading: '匯出原語言逐字稿（依時間正序）',
             btnExportTxt: '⬇ 匯出並複製原語言逐字稿 (.txt)',
             settingsTitle: '語音引擎與口譯設定',
@@ -2185,21 +2188,21 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             btnListModels: '偵測可用模型',
             cfgKeyModeLabel: 'API Key 本機加密與保存模式',
             keyModeDeviceCfg: '🔒 本機 AES-256-GCM 加密儲存（推薦・個人裝置免重輸）',
-            keyModePassCfg: '🔑 自訂密碼 PBKDF2 + AES-256-GCM 加密（高安全・重開需輸密碼）',
+            keyModePassCfg: '🔑 加密＋自訂密碼（每次開啟需輸入）',
             keyModeSessionCfg: '⏱ 僅本次分頁暫存（不寫入硬碟・關閉分頁即自動清除）',
             cfgPassPlaceholder: '輸入自訂解鎖密碼（至少 4 碼，更改模式或重設密碼時填入）',
             cfgPassHint: '密碼不會存於本機；忘記密碼時可點擊上方「清除本機金鑰」重新輸入 API Key。',
-            cfgKeySecurityDesc: '絕不以明文寫入 localStorage／window.name，且不經過任何第三方伺服器。建議同時在 Google AI Studio 設定 HTTP Referrer 網址白名單。',
+            cfgKeySecurityDesc: '金鑰一律加密保存，只會直接傳給對應的 AI 服務，不經其他伺服器。',
             cfgSttModeLabel: '即時語音引擎模式',
-            optSttGeminiLive: 'Gemini 3.5 Transcribe Live 專用聽寫＋翻譯',
+            optSttGeminiLive: 'Gemini 即時聽寫＋翻譯',
             optSttSoniox: 'Soniox STT v6 即時串流（原生多人區分＋中英夾雜最強）',
             optSttDeepgram: 'Deepgram Nova-3 即時串流（原生多人區分・送 $200 額度）',
             optSttGeminiAudio: 'Gemini 智慧斷句（16kHz 無損 WAV・重疊防漏字）',
             optSttGeminiSync: 'Gemini Live 同步口譯（超低延遲串流）',
             optSttWebSpeech: 'Web Speech + Gemini',
-            cfgSonioxLabel: 'Soniox API Key（原生多人語者分離・中英夾雜推薦）',
+            cfgSonioxLabel: 'Soniox API Key（擅長區分發言者、中英夾雜）',
             linkSonioxConsole: '前往 Soniox Console',
-            cfgSonioxPlaceholder: '貼上 Soniox API Key（將與 Gemini Key 一併 AES-256 加密保存）',
+            cfgSonioxPlaceholder: '貼上 Soniox API Key（加密保存）',
             optSonioxZhEn: '中英夾雜自動辨識（zh + en・推薦）',
             optSonioxEn: '英文為主（en・歐美客戶會議）',
             optSonioxZh: '中文為主（zh）',
@@ -2207,11 +2210,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgSonioxDesc: '自動載入你的術語表；若同時填入 Gemini Key 會自動即時繁中翻譯。',
             cfgDeepgramLabel: 'Deepgram API Key（Nova-3 原生多人區分・註冊送 $200）',
             linkDeepgramConsole: '前往 Deepgram Console',
-            cfgDeepgramPlaceholder: '貼上 Deepgram API Key（將與其他金鑰一併 AES-256 加密保存）',
+            cfgDeepgramPlaceholder: '貼上 Deepgram API Key（加密保存）',
             optDgMulti: 'Nova-3 多語自動切換（55 語・中英夾雜推薦）',
             optDgZhTw: 'Nova-3 繁體中文專用（zh-TW）',
             optDgEn: 'Nova-3 英文高準度（en・歐美客戶會議）',
-            cfgDeepgramDesc: '原生多語者標記＋術語表 Keyterms 強化；若同時填入 Gemini Key 會自動即時繁中翻譯。',
+            cfgDeepgramDesc: '可區分發言者並套用術語表；搭配 Gemini Key 即可同步翻譯。',
             cfgVoiceHeading: '麥克風收音加強（內建防爆音限幅器・專治筆電弱收音）',
             cfgEnhanceLabel: '人聲加強模式',
             optEnhLaptop: '人聲增強（推薦：柔和降噪＋防破音限幅）',
@@ -2222,13 +2225,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgGainLabel: '額外人聲增益（太小聲再微調，過高會降低辨識率）',
             cfgLiveAudioLabel: 'Gemini Live 耳機同步語音播報（建議戴耳機再開啟，避免筆電回音）',
             cfgSegHeading: '智慧斷句與防漏字設定（避免話沒講完就被切斷）',
-            cfgPauseLabel: '斷句停頓容忍時間（說完停頓多久才斷句，推薦 0.9–1.2 秒最即時）',
-            cfgChunkLabel: '單句最長等待時間（WAV 模式超時將自動保留 1 秒重疊防漏字）',
+            cfgPauseLabel: '停頓多久算一句（建議 0.9–1.2 秒）',
+            cfgChunkLabel: '一句最長多久（超過自動切句）',
             cfgWebSpeechLabel: 'Web Speech 備援模式辨識語言（僅 Web Speech 模式使用）',
             optWsZhTw: '繁體中文／中英夾雜 (zh-TW)',
             optWsEnUs: '英文為主 (en-US)',
             cfgBackupHeading: '金鑰與術語表本機備份（防止預覽視窗重置）',
-            cfgBackupDesc: '系統已同時寫入 localStorage、IndexedDB 與視窗快取。若因瀏覽器清理暫存導致資料重置，可一鍵匯入本機設定檔秒速還原。',
+            cfgBackupDesc: '建議匯出一份備份。瀏覽器清除資料後，可匯入快速還原。',
             btnExportCfg: '匯出設定檔 (.json)',
             btnImportCfg: '一鍵匯入設定檔',
             btnCancel: '取消',
@@ -2247,7 +2250,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             newMeetingNewHeading: '開啟新會議',
             newMeetingInputLabel: '請輸入本次會議名稱（可留空先跳過）',
             newMeetingInputPlaceholder: '例：無菌充填線 CAPA 檢討、客戶進度同步...',
-            newMeetingSkipHint: '若先按「先跳過」，系統會在會議開始約 2 分鐘並累積足夠對話後，自動依實際討論內容生成會議標題（隨時皆可手動修改）。',
+            newMeetingSkipHint: '跳過也沒關係，開會約 2 分鐘後會自動命名，之後隨時可改。',
             newMeetingSkipStart: '先跳過並直接錄音',
             newMeetingSkipNew: '先跳過（稍後自動命名）',
             newMeetingConfirmStart: '確定並開始錄音',
@@ -2285,10 +2288,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             catchupError: '速覽生成失敗：{err}',
             catchupCopied: '已複製分神速覽重點到剪貼簿！',
             btnRetranscribeFinal: '✨會後精轉對話紀錄✨ (AI精緻轉錄，建議會後執行)',
-            btnRetranscribeFinalTip: '使用本機完整錄音檔透過 Soniox Async ($0.10/hr) 或 Gemini 整場零漏句重轉（語者分離更準、轉完立刻刪除雲端檔）',
-            btnAudioRetranscribe: '✨會後精轉對話紀錄✨（Soniox Async / Gemini・轉完即刪檔）',
+            btnRetranscribeFinalTip: '用完整錄音重新轉錄整場會議，漏字更少、發言者更準',
+            btnAudioRetranscribe: '✨會後精轉對話紀錄✨（漏字更少、發言者更準）',
             retranscribeBusy: '整場精轉中...',
-            audioBackupRestored: '💾 已從本機 IndexedDB 自動還原完整錄音檔（{mb} MB），可直接回放或點「✨會後精轉對話紀錄✨」零漏句重轉！',
+            audioBackupRestored: '💾 已還原上次的錄音檔（{mb} MB），可回放或「✨會後精轉對話紀錄✨」。',
             optSonioxRegionJp: '🇯🇵 日本東京節點（台灣推薦・最低延遲）',
             optSonioxRegionUs: '🇺🇸 美國節點（Global Default）',
             optSonioxRegionEu: '🇪🇺 歐洲節點（EU Data Residency）',
@@ -2302,16 +2305,16 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             micTestRunning: '🎙 請對著麥克風講句話測試（3 秒）...',
             micTestOk: '✅ 麥克風收音正常！（峰值音量 {pct}%）',
             micTestSilent: '⚠️ 偵測不到聲音（峰值 {pct}%），請檢查麥克風是否靜音或選錯裝置！',
-            extMicRawTip: '💡 偵測到外接專業麥克風「{name}」：建議上方「人聲加強模式」切為「原音純淨」以獲得最佳辨識度。',
+            extMicRawTip: '💡 偵測到外接麥克風「{name}」，建議人聲加強選「原音」。',
             silence15sWarn: '⚠️ 開錄 15 秒尚未偵測到任何聲音！請檢查麥克風硬體靜音鍵、瀏覽器權限或是否選錯收音裝置。',
-            autoPausedSilence: '⏸ 偵測到連續靜音已達 {m} 分鐘，已自動暫停錄音以節省 API 額度；需要繼續時請點上方「繼續」。',
+            autoPausedSilence: '⏸ 已安靜 {m} 分鐘，自動暫停錄音；要繼續請按「繼續」。',
             micFallbackNotice: '🎙 外接麥克風已斷線，系統已自動無縫切換回內建預設麥克風繼續錄音（不斷錄）！',
             settingsTabEngines: '🔑 引擎與金鑰',
             settingsTabAudio: '🎙 收音與靜音',
             settingsTabSecurity: '🔒 安全與備份',
             quickTransModeTip: '點此選擇 70 國語言與切換單向／雙向翻譯',
             cfgTransModeLabel: '翻譯方向模式',
-            optTransOneWay: '→ 單向翻譯（只翻外語，不回翻我方語言）',
+            optTransOneWay: '→ 單向（只翻外語）',
             optTransTwoWay: '⇄ 雙向互譯（外語 ⇄ 目標語言）',
             cfgLangPairHeading: '🌍 多國語言設定（支援 70 國語言）',
             cfgLangSearchPh: '🔍 搜尋語言（例：日文、英文、vi）...',
@@ -2348,7 +2351,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             aiGlossHeading: '✨ AI 自動生成產業／議程術語包',
             aiGlossBadge: '25–40 筆',
             aiGlossPlaceholder: '輸入產業別／職稱（例：半導體先進封裝、冷凍食品報關），或直接貼上會議議程 (Agenda)...',
-            aiGlossSearchOpt: '🌐 聯網搜尋最新專有名詞／新型號（Google Search Grounding，預設關閉較快且省額度）',
+            aiGlossSearchOpt: '🌐 上網查最新名詞（較慢、較耗額度）',
             btnAiGenGlossary: '✨ 生成術語預覽清單',
             aiGlossBusy: '⏳ AI 正在整理 25–40 筆領域專業術語...',
             aiGlossBusySearch: '🌐 AI 正在聯網搜尋最新專有名詞並整理術語包...',
@@ -2362,7 +2365,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             csvPastePlaceholder: '每行一筆，格式：原文,譯名,備註(選填),分類(選填)\n例：CoWoS,基板上晶圓封裝,先進封裝製程,半導體',
             btnCsvApply: '匯入清單',
             glossActiveSttInfo: '啟用中：{active} / {total} 筆（送入語音引擎上限 200 筆；點各分類開關可自由啟閉）',
-            glossActiveSttWarn: '⚠️ 啟用術語已達 {active} 筆（語音引擎將取前 200 筆，建議關閉非本次會議的分類包以維持最高辨識率）',
+            glossActiveSttWarn: '⚠️ 已啟用 {active} 筆術語，只會用前 200 筆；建議關掉這次用不到的分類。',
             glossCatEnabledTip: '勾選以啟用此詞庫包注入語音辨識與翻譯',
             glossImportedNotice: '📥 已匯入 {added} 筆新術語（略過重複 {skipped} 筆）！',
             btnGuide: '使用教學',
@@ -2382,7 +2385,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             btnGuideDontShow: '不再自動顯示',
             btnGuideDone: '我知道了，開始使用',
             androidOtaHeading: '📲 Android App OTA 自動更新',
-            androidOtaDesc: '支援「網頁熱更新（免重裝）」與「APK 殼層自動更新」。每次開啟 App 會自動於背景檢查最新版本。',
+            androidOtaDesc: 'App 會在背景自動更新，下次開啟即為新版，不用手動處理。',
             btnAndroidCheckOta: '🔄 立即檢查 OTA 更新',
             minutesTplLabel: '會議紀錄範本（Prompt）',
             btnToggleAttendees: '👥 與會部門',
@@ -2398,13 +2401,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             btnDeletePrompt: '刪除範本',
             btnExportDocx: '📄 匯出正式 Word 會議紀錄 (.docx)',
             iosReminderTitle: '📱 iPhone / iPad 散會立即備份提醒',
-            iosReminderDesc: 'Safari 若超過 7 天未開啟可能會自動清除本機資料。建議散會後立即點擊下方「📤 分享／存至個人雲端」，存入 iCloud Drive、Google Drive 或「檔案」App。',
+            iosReminderDesc: 'Safari 超過 7 天沒開可能清除本機資料，散會後請用下方「📤 分享／存至個人雲端」另存一份。',
             exportDocxHeading: '正式 Word 會議紀錄 (.docx)',
-            exportDocxDesc: '純前端離線產出標準 Microsoft Word 檔案，包含會議基本資訊表、分議題重點、決議、依部門歸類待辦表格，並可附錄完整原語言逐字稿。',
+            exportDocxDesc: '含會議資訊、重點、決議與待辦清單，可附上完整逐字稿。',
             chkDocxAppendix: '附錄完整原語言逐字稿（依時間正序）',
             exportCloudHeading: '雲端同步資料夾與系統原生分享',
-            exportCloudDesc: '電腦可直接一次存進本機 OneDrive / Google Drive / iCloud 同步資料夾；手機可呼叫系統原生分享選單存入個人雲端或傳送給同事。',
-            btnExportFolder: '📁 一鍵存到本機同步資料夾（Word＋逐字稿＋錄音）',
+            exportCloudDesc: '電腦可存進 OneDrive／Google Drive／iCloud 資料夾；手機可用分享選單傳出。',
+            btnExportFolder: '📁 存到雲端同步資料夾（Word＋逐字稿＋錄音）',
             btnExportShare: '📤 分享／存至個人雲端（Word / 逐字稿）',
             summaryMetaHeading: '📋 會議基本資訊',
             summaryTopicsHeading: '🗂 分議題討論重點',
@@ -2450,9 +2453,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             enhanceOff: 'Raw',
             enhanceOffTip: 'Disable voice enhancement (raw mic input)',
             enhanceLaptop: 'Voice Boost',
-            enhanceLaptopTip: 'Voice boost for laptops & conference rooms: reduces fan hum and clarifies speech',
+            enhanceLaptopTip: 'For laptops & meeting rooms: less fan noise, clearer voices',
             enhanceFarfield: 'Far-field',
-            enhanceFarfieldTip: 'High-gain far-field mode for large rooms or noisy environments (+14dB compressor)',
+            enhanceFarfieldTip: 'For large or noisy rooms: strongly boosts distant voices',
             btnUploadAudio: 'Upload Audio',
             btnUploadAudioTip: 'Upload MP3/M4A/WAV/WebM recording (supports 2+ hour meetings) for AI transcription & translation',
             meterRemote: 'Remote',
@@ -2479,33 +2482,33 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             interimNewestTop: 'Newest on top',
             engineReadyPill: 'AI Engine Ready',
             heroHeading: 'Instant browser-based AI interpreter for every global meeting',
-            heroDesc: 'Zero installs, zero backend servers. Supports room mic & dual-track online meetings, live bilingual interpretation, speaker diarization, and one-click chronological transcript export.',
+            heroDesc: 'No install. Live transcription and translation, speaker labels, and one-tap export of transcripts and minutes.',
             btnEmptyStart: '🎙 Start Recording',
             btnEmptyUpload: '📂 Upload Audio File',
             btnEmptySettingsReady: 'Audio & Security Settings',
             btnEmptySettingsSetup: 'Open Full Settings',
             unlockTitle: '🔒 Your API Keys Are Encrypted & Locked',
-            unlockDesc: 'Enter your passphrase to decrypt the local AES-256-GCM vault (your passphrase is never stored on device).',
+            unlockDesc: 'Enter your passphrase (it is never stored on this device).',
             btnForgetPass: 'Forgot passphrase? Reset',
             unlockPlaceholder: 'Enter unlock passphrase...',
             btnUnlockVault: 'Unlock & Enable',
-            setupTitle: 'First-Time Setup: Add a Free Gemini API Key in 1 Minute',
-            setupSubtitle: 'This guide hides automatically once verified — no repeat setup needed.',
-            setupSecurityBadge: '🔒 AES-256 Local Vault · Zero Third-Party Servers',
+            setupTitle: 'First, add your free Gemini API key',
+            setupSubtitle: 'One-time setup — this card hides once done.',
+            setupSecurityBadge: '🔒 Encrypted on this device, never uploaded',
             setupStep1Title: 'Sign in to Google AI Studio',
-            setupStep1Desc: 'Sign in with a standard Google account to Google’s official developer console.',
+            setupStep1Desc: 'Sign in with any Google account (free).',
             setupStep1Link: 'Get Free API Key ↗',
             setupStep2Title: 'Create & Copy Key',
             setupStep2Desc: 'Click <strong>Create API key</strong> and copy the key starting with <code class="px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">AIzaSy...</code>.',
             setupStep3Title: 'Choose Protection & Enable',
-            setupStep3Desc: 'Encrypted locally with AES-256-GCM by default, or use Session-Only mode on shared devices.',
+            setupStep3Desc: 'Paste it below and tap Verify. On shared devices, choose Session only.',
             homeKeyPlaceholder: 'Paste your Gemini API Key (AIzaSy...)',
             btnHomeSaveKey: 'Verify & Enable',
-            keyModeDevice: '🔒 Local AES-256 Encrypted Storage (Recommended · Auto-unlock)',
+            keyModeDevice: '🔒 Encrypted on device (recommended)',
             keyModePass: '🔑 Passphrase Encrypted (High Security · Ask on reload)',
-            keyModeSession: '⏱ Session-Only Memory (Not saved to disk · Clears on tab close)',
+            keyModeSession: '⏱ Session only (cleared when closed)',
             homePassPlaceholder: 'Set personal unlock passphrase (min 4 chars)',
-            setupReferrerTip: '🛡 Security tip: Restrict your API key by HTTP Referrer in Google AI Studio / Cloud Console so it only works on this URL.',
+            setupReferrerTip: '🛡 Tip: in Google AI Studio you can limit this key to this site.',
             feat1Title: '🎙 Mic / Dual-Track Meeting Capture',
             feat1Desc: 'Use Mic for conference rooms, or switch to Dual-Track for Teams / Google Meet / Zoom while wearing headphones.',
             feat2Title: '👥 Live Speaker Diarization + Post-Meeting Refinement',
@@ -2572,7 +2575,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             exportAudioHeading: 'Meeting Recording',
             audioEmptyHint: 'After stopping a Mic or Dual-Track recording, the full audio file will appear here for playback and download.',
             btnDownloadAudio: 'Download Audio ({mb} MB)',
-            btnAudioRediarize: '🎙 AI Diarize Speakers from Audio',
+            btnAudioRediarize: '🎙 Re-label speakers only',
             exportTxtHeading: 'Export Chronological Transcript (Original Language)',
             btnExportTxt: '⬇ Export & Copy Transcript (.txt)',
             settingsTitle: 'Speech Engine & Interpreter Settings',
@@ -2588,21 +2591,21 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             btnListModels: 'Detect Models',
             cfgKeyModeLabel: 'Local API Key Encryption Mode',
             keyModeDeviceCfg: '🔒 Local AES-256-GCM Encrypted (Recommended · Auto-unlock)',
-            keyModePassCfg: '🔑 Passphrase PBKDF2 + AES-256-GCM (High Security · Ask on reload)',
+            keyModePassCfg: '🔑 Encrypted + passphrase (asked each time)',
             keyModeSessionCfg: '⏱ Session-Only Memory (No disk write · Clears on tab close)',
             cfgPassPlaceholder: 'Enter custom passphrase (min 4 chars)',
             cfgPassHint: 'Passphrase is never saved locally. If forgotten, click "Clear Local Keys" above to reset.',
-            cfgKeySecurityDesc: 'Never stored in plaintext in localStorage/window.name and never sent to third-party servers. Consider setting HTTP Referrer restrictions in Google AI Studio.',
+            cfgKeySecurityDesc: 'Keys are always stored encrypted and sent only to the AI service they belong to.',
             cfgSttModeLabel: 'Real-Time Speech Engine',
-            optSttGeminiLive: 'Gemini 3.5 Transcribe Live (Dedicated ASR + Translation)',
+            optSttGeminiLive: 'Gemini live transcription + translation',
             optSttSoniox: 'Soniox STT v6 Live Stream (Native Diarization + Mixed ZH/EN)',
             optSttDeepgram: 'Deepgram Nova-3 Live Stream (Native Diarization · $200 Credit)',
             optSttGeminiAudio: 'Gemini Smart Chunk WAV (16kHz Lossless · Overlap Protection)',
             optSttGeminiSync: 'Gemini Live Simultaneous Interpreter (Ultra-low Latency)',
             optSttWebSpeech: 'Web Speech + Gemini',
-            cfgSonioxLabel: 'Soniox API Key (Native Diarization · Best for Mixed ZH/EN)',
+            cfgSonioxLabel: 'Soniox API Key (best for speakers & mixed languages)',
             linkSonioxConsole: 'Open Soniox Console',
-            cfgSonioxPlaceholder: 'Paste Soniox API Key (encrypted with AES-256 vault)',
+            cfgSonioxPlaceholder: 'Paste Soniox API Key (stored encrypted)',
             optSonioxZhEn: 'Mixed Chinese & English (zh + en · Recommended)',
             optSonioxEn: 'English Primary (en · US/EU Client Meetings)',
             optSonioxZh: 'Chinese Primary (zh)',
@@ -2610,11 +2613,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgSonioxDesc: 'Automatically injects your glossary terms; add a Gemini Key for live translation.',
             cfgDeepgramLabel: 'Deepgram API Key (Nova-3 Native Diarization · $200 Credit)',
             linkDeepgramConsole: 'Open Deepgram Console',
-            cfgDeepgramPlaceholder: 'Paste Deepgram API Key (encrypted with AES-256 vault)',
+            cfgDeepgramPlaceholder: 'Paste Deepgram API Key (stored encrypted)',
             optDgMulti: 'Nova-3 Multilingual Auto-Switch (55 Langs · Recommended)',
             optDgZhTw: 'Nova-3 Traditional Chinese (zh-TW)',
             optDgEn: 'Nova-3 High-Accuracy English (en)',
-            cfgDeepgramDesc: 'Native speaker diarization + glossary keyterms; add a Gemini Key for live translation.',
+            cfgDeepgramDesc: 'Tells speakers apart and uses your glossary; add a Gemini key for live translation.',
             cfgVoiceHeading: 'Microphone Voice Boost (Built-in Anti-Clipping Limiter)',
             cfgEnhanceLabel: 'Voice Enhancement Mode',
             optEnhLaptop: 'Voice Boost (Recommended: gentle denoise + limiter)',
@@ -2625,13 +2628,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgGainLabel: 'Extra Voice Gain (Adjust gently; excessive gain lowers ASR accuracy)',
             cfgLiveAudioLabel: 'Gemini Live Headphone Audio Output (Use headphones to avoid echo)',
             cfgSegHeading: 'Smart Segmentation & Anti-Cut Controls',
-            cfgPauseLabel: 'Pause Tolerance Before Sentence Split (0.9–1.2s recommended)',
-            cfgChunkLabel: 'Max Utterance Wait Time (WAV mode keeps 1s overlap to prevent word loss)',
+            cfgPauseLabel: 'Pause that ends a sentence (0.9–1.2s recommended)',
+            cfgChunkLabel: 'Longest sentence before auto-split',
             cfgWebSpeechLabel: 'Web Speech Fallback Language (Web Speech mode only)',
             optWsZhTw: 'Traditional Chinese / Mixed (zh-TW)',
             optWsEnUs: 'English Primary (en-US)',
             cfgBackupHeading: 'Local Config & Glossary Backup',
-            cfgBackupDesc: 'Settings are saved across localStorage & IndexedDB. Export a JSON backup to restore quickly if browser storage is cleared.',
+            cfgBackupDesc: 'Export a backup so you can restore quickly if the browser clears its data.',
             btnExportCfg: 'Export Config (.json)',
             btnImportCfg: 'Import Config',
             btnCancel: 'Cancel',
@@ -2650,7 +2653,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             newMeetingNewHeading: 'Start a New Meeting',
             newMeetingInputLabel: 'Meeting Title (leave blank to skip for now)',
             newMeetingInputPlaceholder: 'e.g., Aseptic Filling CAPA Review, Client Sync...',
-            newMeetingSkipHint: 'If you skip now, AI will automatically generate a descriptive title after ~2 minutes of conversation (editable anytime).',
+            newMeetingSkipHint: 'Skip for now — it will be named automatically after ~2 minutes (editable anytime).',
             newMeetingSkipStart: 'Skip & Start Recording',
             newMeetingSkipNew: 'Skip (Auto-name Later)',
             newMeetingConfirmStart: 'Confirm & Start Recording',
@@ -2688,10 +2691,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             catchupError: 'Failed to generate catch-up brief: {err}',
             catchupCopied: 'Copied Catch Me Up brief to clipboard!',
             btnRetranscribeFinal: '✨Post-Meeting Re-Transcribe✨ (AI refined, run after the meeting)',
-            btnRetranscribeFinalTip: 'Re-transcribe full local recording with Soniox Async ($0.10/hr) or Gemini for zero missed words & global speaker diarization (auto-deletes cloud file)',
-            btnAudioRetranscribe: '✨Post-Meeting Re-Transcribe✨ (Soniox Async / Gemini · Auto-Delete Cloud)',
+            btnRetranscribeFinalTip: 'Re-transcribe the full recording for fewer missed words and better speaker labels',
+            btnAudioRetranscribe: '✨Post-Meeting Re-Transcribe✨ (fewer gaps, better speakers)',
             retranscribeBusy: 'Re-transcribing...',
-            audioBackupRestored: '💾 Restored full local recording ({mb} MB) from IndexedDB — ready to play or click "✨ Full Re-Transcribe"!',
+            audioBackupRestored: '💾 Restored your last recording ({mb} MB) — play it or re-transcribe.',
             optSonioxRegionJp: '🇯🇵 Japan (Tokyo · Lowest Latency in Asia)',
             optSonioxRegionUs: '🇺🇸 US (Global Default)',
             optSonioxRegionEu: '🇪🇺 Europe (EU Data Residency)',
@@ -2705,9 +2708,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             micTestRunning: '🎙 Speak into your microphone to test (3s)...',
             micTestOk: '✅ Microphone signal looks good! (Peak {pct}%)',
             micTestSilent: '⚠️ No audio detected (Peak {pct}%). Check mute switch or selected mic!',
-            extMicRawTip: '💡 External mic "{name}" detected: switching Voice Enhancement to "Raw Pure Audio" is recommended.',
+            extMicRawTip: '💡 External mic "{name}" detected — "Raw" voice mode is recommended.',
             silence15sWarn: '⚠️ No audio detected for the first 15 seconds! Please check if your mic is muted or wrong device is selected.',
-            autoPausedSilence: '⏸ Continuous silence reached {m} min — recording auto-paused to save quota. Click "Resume" anytime.',
+            autoPausedSilence: '⏸ Silent for {m} min — recording paused. Tap "Resume" to continue.',
             micFallbackNotice: '🎙 External microphone disconnected — seamlessly switched to built-in default microphone without stopping!',
             settingsTabEngines: '🔑 Engines & Keys',
             settingsTabAudio: '🎙 Audio & Silence',
@@ -2751,7 +2754,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             aiGlossHeading: '✨ AI Industry / Agenda Glossary Generator',
             aiGlossBadge: '25–40 terms',
             aiGlossPlaceholder: 'Enter industry/role (e.g., CoWoS Packaging, Cold-Chain Customs) or paste meeting agenda...',
-            aiGlossSearchOpt: '🌐 Web search latest proper nouns / new models (Google Search Grounding; off by default for speed)',
+            aiGlossSearchOpt: '🌐 Search the web for new terms (slower, uses more quota)',
             btnAiGenGlossary: '✨ Generate Glossary Preview',
             aiGlossBusy: '⏳ AI is curating 25–40 domain terms...',
             aiGlossBusySearch: '🌐 Searching web for latest terminology & building pack...',
@@ -2765,7 +2768,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             csvPastePlaceholder: 'One per line: term,translation,note(optional),category(optional)\nExample: CoWoS,Chip-on-Wafer-on-Substrate,TSMC Packaging,Semiconductor',
             btnCsvApply: 'Import List',
             glossActiveSttInfo: 'Active: {active} / {total} terms (STT engine cap: 200; toggle categories to stay focused)',
-            glossActiveSttWarn: '⚠️ {active} active terms (STT engine uses top 200 — disable unrelated packs for peak accuracy)',
+            glossActiveSttWarn: '⚠️ {active} active terms; only the first 200 are used — turn off unused categories.',
             glossCatEnabledTip: 'Toggle this glossary pack on/off for ASR & translation',
             glossImportedNotice: '📥 Imported {added} new terms ({skipped} duplicates skipped)!',
             btnGuide: 'Guide',
@@ -2785,7 +2788,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             btnGuideDontShow: "Don't Show Again",
             btnGuideDone: "Got It, Let's Start",
             androidOtaHeading: '📲 Android App OTA Auto-Update',
-            androidOtaDesc: 'Supports both instant Web OTA hot-updates (no reinstall) and native APK auto-upgrades. Checks automatically in background on launch.',
+            androidOtaDesc: 'The app updates itself in the background; the new version is ready next time you open it.',
             btnAndroidCheckOta: '🔄 Check for OTA Updates Now',
             minutesTplLabel: 'Minutes Template (Prompt)',
             btnToggleAttendees: '👥 Departments',
@@ -2801,13 +2804,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             btnDeletePrompt: 'Delete',
             btnExportDocx: '📄 Export Formal Word Minutes (.docx)',
             iosReminderTitle: '📱 iPhone / iPad Post-Meeting Backup Reminder',
-            iosReminderDesc: 'iOS Safari may purge local data after 7 days of inactivity. Tap "📤 Share / Save to Cloud" below right after your meeting to save into iCloud Drive, Google Drive, or Files.',
+            iosReminderDesc: 'Safari may clear local data after 7 days unused. Use "📤 Share / Save to Cloud" below after each meeting.',
             exportDocxHeading: 'Formal Word Meeting Minutes (.docx)',
-            exportDocxDesc: 'Pure offline Microsoft Word export with metadata table, topic notes, key decisions, department-grouped action table, and optional chronological transcript appendix.',
+            exportDocxDesc: 'Meeting info, key points, decisions and action items, with an optional full transcript.',
             chkDocxAppendix: 'Include chronological original-language transcript appendix',
             exportCloudHeading: 'Local Sync Folder & Native Share',
-            exportCloudDesc: 'Desktop can save Word + transcript + audio directly into a local OneDrive / Google Drive / iCloud folder; mobile opens the native Share sheet.',
-            btnExportFolder: '📁 Save All to Local Sync Folder (Word + TXT + Audio)',
+            exportCloudDesc: 'On desktop, save to a OneDrive / Google Drive / iCloud folder; on mobile, use the Share sheet.',
+            btnExportFolder: '📁 Save to Cloud Sync Folder (Word + TXT + Audio)',
             btnExportShare: '📤 Share / Save to Cloud (Word / Transcript)',
             summaryMetaHeading: '📋 Meeting Details',
             summaryTopicsHeading: '🗂 Discussion by Topic',
@@ -8678,15 +8681,15 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           } else if (typeof isIosSafariBrowser === 'function' && isIosSafariBrowser() && state.meeting.segments.length > 0) {
             showNotice(
               isEn()
-                ? 'Meeting ended! On iPhone/iPad Safari, please open the Export tab and tap "Share / Save to Cloud" so Safari 7-day cleanup never removes your record.'
-                : '會議已結束！iPhone / iPad Safari 超過 7 天未開啟可能會清除本機暫存，建議立即切到「匯出與錄音檔」分頁點「📤 分享／存至個人雲端」存入 iCloud 或 Google Drive。'
+                ? 'Meeting ended! On iPhone Safari, use "Share / Save to Cloud" in Export to keep a copy.'
+                : '會議已結束！iPhone Safari 久未開啟可能清除資料，建議到「匯出」用「📤 分享／存至個人雲端」另存一份。'
             );
           } else {
             showNotice(
               blob
                 ? (isEn()
-                    ? 'Meeting ended & full recording saved locally! Click "✨ Full Re-Transcribe" for 100% lossless global-diarized transcript, or download .txt / .docx directly.'
-                    : '會議已結束並安全保存完整錄音檔！可點上方「✨會後精轉對話紀錄✨」用 Soniox Async／Gemini 零漏句重轉（語者分離更準），或直接匯出 Word / 逐字稿。')
+                    ? 'Meeting ended, recording saved. Tap "✨ Post-Meeting Re-Transcribe" for a cleaner record, or export now.'
+                    : '會議已結束，錄音已保存。可按「✨會後精轉對話紀錄✨」讓紀錄更完整，或直接匯出。')
                 : (isEn() ? 'Meeting ended & transcript saved.' : '會議已結束並保存逐字稿紀錄。')
             );
           }
@@ -9594,7 +9597,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
         async function reDiarizeMeetingWithAudio() {
           if (!state.audioBlob) {
-            showNotice('目前沒有錄音檔可供 AI 精準區分發言者，請先完成錄音或上傳音檔。', true);
+            showNotice('還沒有錄音檔，請先錄音或上傳音檔。', true);
             return;
           }
           if (!state.meeting.segments.length) {
@@ -9602,7 +9605,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             return;
           }
           if (!state.cfg.geminiApiKey.trim()) {
-            showNotice('AI 精準區分發言者需要填入 Gemini API Key。', true);
+            showNotice('區分發言者需要 Gemini API Key。', true);
             openSettings();
             return;
           }
@@ -9690,7 +9693,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             const noteStr = voiceNotes.length ? `｜特徵參考：${voiceNotes.join('、')}` : '';
             showNotice(`已完成全場 AI 聲紋精準區分（共校對 ${updated} 則發言、辨識出 ${spkList.length || '多位'} 位講者${noteStr}）！點擊任一發言者標籤即可批次改名。`);
           } catch (err) {
-            showNotice('AI 精準區分發言者失敗：' + (err.message || err), true);
+            showNotice('區分發言者失敗：' + (err.message || err), true);
           } finally {
             if (uploadedMeta?.name) {
               void deleteGeminiFileQuietly(uploadedMeta.name, apiKey);
@@ -14376,7 +14379,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.9';
+        const APP_CLIENT_VERSION = '3.8.10';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
