@@ -239,6 +239,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       .bm-dock-btn.bm-pause-main { background: var(--primary); color: var(--primary-foreground, #fff); }
       html.bm-paused .bm-dock-btn.bm-pause-main { background: var(--success, #22c55e); color: #fff; }
       .bm-dock-btn.bm-dock-stop-small { color: var(--error); }
+      /* 分神速覽：主打功能，黃字黑框＋黃色閃電 */
+      #bm-dock-catchup svg { width: 22px !important; height: 22px !important; overflow: visible; }
+      #bm-dock-catchup svg path { fill: #FFD60A; stroke: #000; stroke-width: 1.8; stroke-linejoin: round; }
+      #bm-dock-catchup span, #btn-catchup {
+        color: #FFD60A !important; font-weight: 800; font-size: 12px;
+        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000, 1px 0 0 #000;
+      }
       .bm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
       /* Minutes export bar + history FAB */
@@ -14478,7 +14485,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.12';
+        const APP_CLIENT_VERSION = '3.8.13';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
