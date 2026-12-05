@@ -11,7 +11,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="LingoSpan 內測版" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23132447'/%3E%3Cstop offset='1' stop-color='%230A1122'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='0.5' cy='0.42' r='0.55'%3E%3Cstop offset='0' stop-color='%233B8FF0' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%233B8FF0' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='arc' x1='200' y1='0' x2='824' y2='0' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%234DA3FF'/%3E%3Cstop offset='1' stop-color='%232EE6B6'/%3E%3C/linearGradient%3E%3ClinearGradient id='bar' x1='0' y1='430' x2='0' y2='770' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23FFFFFF'/%3E%3Cstop offset='1' stop-color='%23CFE3FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='232' fill='url%28%23bg%29'/%3E%3Crect width='1024' height='1024' rx='232' fill='url%28%23glow%29'/%3E%3Cpath d='M232 700 C232 312 792 312 792 700' fill='none' stroke='url%28%23arc%29' stroke-width='84' stroke-linecap='round'/%3E%3Ccircle cx='232' cy='722' r='70' fill='%234DA3FF'/%3E%3Ccircle cx='232' cy='722' r='28' fill='%230E1A33'/%3E%3Ccircle cx='792' cy='722' r='70' fill='%232EE6B6'/%3E%3Ccircle cx='792' cy='722' r='28' fill='%230E1A33'/%3E%3Cg fill='url%28%23bar%29'%3E%3Crect x='370' y='590' width='40' height='110' rx='20'/%3E%3Crect x='434' y='530' width='40' height='230' rx='20'/%3E%3Crect x='492' y='470' width='40' height='350' rx='20'/%3E%3Crect x='550' y='530' width='40' height='230' rx='20'/%3E%3Crect x='614' y='590' width='40' height='110' rx='20'/%3E%3C/g%3E%3C/svg%3E" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/lingospan/apple-touch-icon.png" />
+    <link rel="manifest" href="/lingospan/manifest.webmanifest" />
     <style id="standalone-css">
 html{color-scheme:dark;line-height:1.5;-webkit-text-size-adjust:100%}
 html[data-theme="light"]{color-scheme:light}
@@ -14375,7 +14376,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.7';
+        const APP_CLIENT_VERSION = '3.8.8';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
