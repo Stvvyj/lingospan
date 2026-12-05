@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.soniox.com https://api.jp.soniox.com https://api.eu.soniox.com wss://stt-rt.soniox.com wss://stt-rt.jp.soniox.com wss://stt-rt.eu.soniox.com https://api.deepgram.com wss://api.deepgram.com https://script.google.com https://script.googleusercontent.com https://ipwho.is https://api.ipify.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.soniox.com https://api.jp.soniox.com https://api.eu.soniox.com wss://stt-rt.soniox.com wss://stt-rt.jp.soniox.com wss://stt-rt.eu.soniox.com https://api.deepgram.com wss://api.deepgram.com https://api.groq.com https://api.openai.com https://api.anthropic.com https://script.google.com https://script.googleusercontent.com https://ipwho.is https://api.ipify.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>LingoSpan - 內測版｜AI 即時口譯與會議聽寫</title>
@@ -74,6 +74,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           .bm-tr-engine { font-size: 10px; line-height: 1; font-weight: 700; padding: 3px 6px; border-radius: 999px; letter-spacing: .02em; }
       .bm-tr-engine[data-engine="soniox"] { background: rgba(10, 132, 255, .14); color: #0A84FF; }
       .bm-tr-engine[data-engine="gemini"] { background: rgba(175, 82, 222, .14); color: #AF52DE; }
+      .bm-tr-engine[data-engine="groq"] { background: rgba(255, 105, 0, .14); color: #F56300; }
+      .bm-tr-engine[data-engine="chatgpt"] { background: rgba(16, 163, 127, .14); color: #10A37F; }
+      .bm-tr-engine[data-engine="claude"] { background: rgba(217, 119, 87, .16); color: #C15F3C; }
 </style>
     <script id="bm-app-detect">
       (function () {
@@ -1289,6 +1292,42 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               <div id="deepgram-test-msg" class="hidden p-2 rounded-lg text-xs"></div>
             </div>
 
+            <!-- 備援 AI（Gemini 額度用完時自動接手文字類工作） -->
+            <div id="cfg-backup-ai-box" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+              <p data-i18n="cfgBackupAiTitle" class="m-0 font-semibold text-xs">備援 AI（Gemini 額度用完時自動接手）</p>
+              <p data-i18n="cfgBackupAiDesc" class="m-0 text-[var(--muted-foreground)] leading-relaxed">填任一個就有效。Gemini 失敗時依序改用 Groq → ChatGPT → Claude，負責翻譯、分神速覽、會議紀錄等文字工作；聽音檔辨識仍只能用 Gemini。</p>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="cfg-groq-key" class="text-xs font-medium">Groq（有免費額度）</label>
+                  <a href="https://console.groq.com/keys" target="_blank" rel="noopener" data-i18n="linkGetKey" class="text-xs text-[var(--link)] underline shrink-0">取得金鑰</a>
+                </div>
+                <input id="cfg-groq-key" type="password" autocomplete="off" data-i18n-placeholder="cfgBackupKeyPlaceholder" placeholder="貼上 API Key（加密保存，可留空）" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="cfg-openai-key" class="text-xs font-medium">ChatGPT（OpenAI）</label>
+                  <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener" data-i18n="linkGetKey" class="text-xs text-[var(--link)] underline shrink-0">取得金鑰</a>
+                </div>
+                <input id="cfg-openai-key" type="password" autocomplete="off" data-i18n-placeholder="cfgBackupKeyPlaceholder" placeholder="貼上 API Key（加密保存，可留空）" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="cfg-claude-key" class="text-xs font-medium">Claude（Anthropic）</label>
+                  <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener" data-i18n="linkGetKey" class="text-xs text-[var(--link)] underline shrink-0">取得金鑰</a>
+                </div>
+                <input id="cfg-claude-key" type="password" autocomplete="off" data-i18n-placeholder="cfgBackupKeyPlaceholder" placeholder="貼上 API Key（加密保存，可留空）" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              </div>
+              <div class="flex gap-2 items-center">
+                <select id="cfg-claude-model" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+                  <option value="claude-opus-5-5" data-i18n="optClaudeOpus">Opus 5.5（品質最好）</option>
+                  <option value="claude-sonnet-5-5" data-i18n="optClaudeSonnet">Sonnet 5.5（較便宜）</option>
+                  <option value="claude-haiku-5-5" data-i18n="optClaudeHaiku">Haiku 5.5（最便宜、最快）</option>
+                </select>
+                <button id="btn-test-backup-ai" type="button" data-i18n="btnTest" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-semibold cursor-pointer shrink-0">測試</button>
+              </div>
+              <div id="backup-ai-test-msg" class="hidden p-2 rounded-lg text-xs whitespace-pre-line"></div>
+            </div>
+
             <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
               <div class="space-y-1">
                 <label for="cfg-gain-db" class="flex justify-between text-[var(--muted-foreground)]">
@@ -1850,21 +1889,24 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
         function parseSecretsBundle(rawText) {
           const raw = String(rawText || '').trim();
-          if (!raw) return { geminiApiKey: '', sonioxApiKey: '', deepgramApiKey: '' };
+          if (!raw) return { geminiApiKey: '', sonioxApiKey: '', deepgramApiKey: '', groqApiKey: '', openaiApiKey: '', claudeApiKey: '' };
           if (raw.startsWith('{')) {
             try {
               const obj = JSON.parse(raw);
-              if (obj && typeof obj === 'object' && ('geminiApiKey' in obj || 'sonioxApiKey' in obj || 'deepgramApiKey' in obj)) {
+              if (obj && typeof obj === 'object' && ('geminiApiKey' in obj || 'sonioxApiKey' in obj || 'deepgramApiKey' in obj || 'groqApiKey' in obj || 'openaiApiKey' in obj || 'claudeApiKey' in obj)) {
                 return {
                   geminiApiKey: String(obj.geminiApiKey || '').replace(/\s+/g, ''),
                   sonioxApiKey: String(obj.sonioxApiKey || '').replace(/\s+/g, ''),
                   deepgramApiKey: String(obj.deepgramApiKey || '').replace(/\s+/g, ''),
+                  groqApiKey: String(obj.groqApiKey || '').replace(/\s+/g, ''),
+                  openaiApiKey: String(obj.openaiApiKey || '').replace(/\s+/g, ''),
+                  claudeApiKey: String(obj.claudeApiKey || '').replace(/\s+/g, ''),
                 };
               }
             } catch {}
           }
           // Backward compatibility with v1 single-string Gemini vault
-          return { geminiApiKey: raw.replace(/\s+/g, ''), sonioxApiKey: '', deepgramApiKey: '' };
+          return { geminiApiKey: raw.replace(/\s+/g, ''), sonioxApiKey: '', deepgramApiKey: '', groqApiKey: '', openaiApiKey: '', claudeApiKey: '' };
         }
 
         function serializeSecretsBundle(keys) {
@@ -1873,6 +1915,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             geminiApiKey: String(keys?.geminiApiKey || '').replace(/\s+/g, ''),
             sonioxApiKey: String(keys?.sonioxApiKey || '').replace(/\s+/g, ''),
             deepgramApiKey: String(keys?.deepgramApiKey || '').replace(/\s+/g, ''),
+            groqApiKey: String(keys?.groqApiKey || '').replace(/\s+/g, ''),
+            openaiApiKey: String(keys?.openaiApiKey || '').replace(/\s+/g, ''),
+            claudeApiKey: String(keys?.claudeApiKey || '').replace(/\s+/g, ''),
           });
         }
 
@@ -1880,7 +1925,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           try {
             return parseSecretsBundle(sessionStorage.getItem(SESSION_KEY_SLOT) || '');
           } catch {
-            return { geminiApiKey: '', sonioxApiKey: '', deepgramApiKey: '' };
+            return { geminiApiKey: '', sonioxApiKey: '', deepgramApiKey: '', groqApiKey: '', openaiApiKey: '', claudeApiKey: '' };
           }
         }
 
@@ -1967,6 +2012,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           geminiApiKey: '',
           sonioxApiKey: '',
           deepgramApiKey: '',
+          groqApiKey: '',
+          openaiApiKey: '',
+          claudeApiKey: '',
+          backupAiOrder: 'groq,openai,claude',
+          claudeModel: 'claude-opus-5-5',
           geminiModel: 'gemini-3.5-flash-lite',
           sonioxLangHints: 'zh,en',
           sonioxRegion: 'jp',
@@ -2005,6 +2055,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         initialCfgLoaded.geminiApiKey = '';
         initialCfgLoaded.sonioxApiKey = '';
         initialCfgLoaded.deepgramApiKey = '';
+        initialCfgLoaded.groqApiKey = '';
+        initialCfgLoaded.openaiApiKey = '';
+        initialCfgLoaded.claudeApiKey = '';
         if (!initialCfgLoaded.sonioxLangHints) initialCfgLoaded.sonioxLangHints = 'zh,en';
         if (!['jp', 'us', 'eu'].includes(initialCfgLoaded.sonioxRegion)) initialCfgLoaded.sonioxRegion = 'jp';
         if (!initialCfgLoaded.deepgramLang) initialCfgLoaded.deepgramLang = 'multi';
@@ -2047,15 +2100,18 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
         const initialSessionSecrets = readSessionSecrets();
         const initialVault = readStoredVaultSync();
-        if (initialSessionSecrets.geminiApiKey || initialSessionSecrets.sonioxApiKey || initialSessionSecrets.deepgramApiKey) {
+        if (initialSessionSecrets.geminiApiKey || initialSessionSecrets.sonioxApiKey || initialSessionSecrets.deepgramApiKey || initialSessionSecrets.groqApiKey || initialSessionSecrets.openaiApiKey || initialSessionSecrets.claudeApiKey) {
           initialCfgLoaded.geminiApiKey = initialSessionSecrets.geminiApiKey;
           initialCfgLoaded.sonioxApiKey = initialSessionSecrets.sonioxApiKey;
           initialCfgLoaded.deepgramApiKey = initialSessionSecrets.deepgramApiKey;
+          initialCfgLoaded.groqApiKey = initialSessionSecrets.groqApiKey || '';
+          initialCfgLoaded.openaiApiKey = initialSessionSecrets.openaiApiKey || '';
+          initialCfgLoaded.claudeApiKey = initialSessionSecrets.claudeApiKey || '';
         } else if (pendingLegacyPlainKey) {
           initialCfgLoaded.geminiApiKey = pendingLegacyPlainKey;
         }
         const initialHasAnySecret = Boolean(
-          initialCfgLoaded.geminiApiKey || initialCfgLoaded.sonioxApiKey || initialCfgLoaded.deepgramApiKey
+          initialCfgLoaded.geminiApiKey || initialCfgLoaded.sonioxApiKey || initialCfgLoaded.deepgramApiKey || initialCfgLoaded.groqApiKey || initialCfgLoaded.openaiApiKey || initialCfgLoaded.claudeApiKey
         );
 
         const state = {
@@ -2277,6 +2333,18 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgKeySecurityDesc: '金鑰一律加密保存，只會直接傳給對應的 AI 服務，不經其他伺服器。',
             cfgSttModeLabel: '語音辨識引擎',
             cfgTranslateEngineLabel: '翻譯引擎',
+            cfgBackupAiTitle: '備援 AI（Gemini 額度用完時自動接手）',
+            cfgBackupAiDesc: '填任一個就有效。Gemini 失敗時依序改用 Groq → ChatGPT → Claude，負責翻譯、分神速覽、會議紀錄等文字工作；聽音檔辨識仍只能用 Gemini。',
+            cfgBackupKeyPlaceholder: '貼上 API Key（加密保存，可留空）',
+            linkGetKey: '取得金鑰',
+            optClaudeOpus: 'Opus 5.5（品質最好）',
+            optClaudeSonnet: 'Sonnet 5.5（較便宜）',
+            optClaudeHaiku: 'Haiku 5.5（最便宜、最快）',
+            backupAiSwitched: 'Gemini 暫時無法使用，已自動改用 {name}',
+            backupAiKeyBad: '{name} 的 API Key 無效或沒有權限，請到設定檢查',
+            backupAiTestNone: '請先填入至少一個備援 AI 的 API Key。',
+            backupAiTesting: '測試中…',
+            backupAiTestOk: '按「儲存設定」後生效。',
             optTrEngineGemini: 'Gemini（可套用詞彙表與語氣，較慢）',
             optTrEngineSoniox: 'Soniox 內建翻譯（較快，跟字幕一起出來）',
             cfgTranslateEngineHint: '只在辨識引擎是 Soniox 時有效。會議中可以隨時切換來比較，每張卡片時間旁會標示是哪個引擎翻的。',
@@ -2699,6 +2767,18 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgKeySecurityDesc: 'Keys are always stored encrypted and sent only to the AI service they belong to.',
             cfgSttModeLabel: 'Speech engine',
             cfgTranslateEngineLabel: 'Translation engine',
+            cfgBackupAiTitle: 'Backup AI (takes over when Gemini is out of quota)',
+            cfgBackupAiDesc: 'Any one is enough. When Gemini fails, Groq → ChatGPT → Claude are tried in order for text work such as translation, catch-up and minutes. Audio transcription still needs Gemini.',
+            cfgBackupKeyPlaceholder: 'Paste API key (encrypted, optional)',
+            linkGetKey: 'Get a key',
+            optClaudeOpus: 'Opus 5.5 (best quality)',
+            optClaudeSonnet: 'Sonnet 5.5 (cheaper)',
+            optClaudeHaiku: 'Haiku 5.5 (cheapest, fastest)',
+            backupAiSwitched: 'Gemini is unavailable for now, switched to {name}',
+            backupAiKeyBad: 'The {name} API key is invalid or lacks access. Please check Settings.',
+            backupAiTestNone: 'Enter at least one backup AI key first.',
+            backupAiTesting: 'Testing…',
+            backupAiTestOk: 'Click "Save settings" to apply.',
             optTrEngineGemini: 'Gemini (uses glossary and tone, slower)',
             optTrEngineSoniox: 'Soniox built-in (faster, arrives with captions)',
             cfgTranslateEngineHint: 'Only applies when the speech engine is Soniox. You can switch during a meeting to compare; a tag next to each card\'s time shows which engine translated it.',
@@ -3033,6 +3113,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           clean.geminiApiKey = '';
           clean.sonioxApiKey = '';
           clean.deepgramApiKey = '';
+          clean.groqApiKey = '';
+          clean.openaiApiKey = '';
+          clean.claudeApiKey = '';
           return clean;
         }
 
@@ -3040,7 +3123,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           return Boolean(
             (state.cfg.geminiApiKey || '').trim() ||
             (state.cfg.sonioxApiKey || '').trim() ||
-            (state.cfg.deepgramApiKey || '').trim()
+            (state.cfg.deepgramApiKey || '').trim() ||
+            hasBackupAiKey()
           );
         }
 
@@ -3065,7 +3149,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           cfgNeedsSave = true;
         }
         if (!['device', 'passphrase', 'session'].includes(state.cfg.keyStorageMode)) {
-          const hasSess = Boolean(initialSessionSecrets.geminiApiKey || initialSessionSecrets.sonioxApiKey || initialSessionSecrets.deepgramApiKey);
+          const hasSess = Boolean(initialSessionSecrets.geminiApiKey || initialSessionSecrets.sonioxApiKey || initialSessionSecrets.deepgramApiKey || initialSessionSecrets.groqApiKey || initialSessionSecrets.openaiApiKey || initialSessionSecrets.claudeApiKey);
           state.cfg.keyStorageMode = initialVault?.mode || (hasSess ? 'session' : 'device');
           cfgNeedsSave = true;
         }
@@ -3688,6 +3772,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           state.cfg.geminiApiKey = '';
           state.cfg.sonioxApiKey = '';
           state.cfg.deepgramApiKey = '';
+          state.cfg.groqApiKey = '';
+          state.cfg.openaiApiKey = '';
+          state.cfg.claudeApiKey = '';
           state.vaultLocked = false;
           pendingLegacyPlainKey = '';
           try { sessionStorage.removeItem(SESSION_KEY_SLOT); } catch {}
@@ -3702,6 +3789,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           if ($('cfg-gemini-key')) $('cfg-gemini-key').value = '';
           if ($('cfg-soniox-key')) $('cfg-soniox-key').value = '';
           if ($('cfg-deepgram-key')) $('cfg-deepgram-key').value = '';
+          ['groq', 'openai', 'claude'].forEach((p) => { if ($(`cfg-${p}-key`)) $(`cfg-${p}-key`).value = ''; });
           if ($('cfg-key-passphrase')) $('cfg-key-passphrase').value = '';
           if ($('home-gemini-key')) $('home-gemini-key').value = '';
           if ($('home-key-passphrase')) $('home-key-passphrase').value = '';
@@ -3715,8 +3803,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             geminiApiKey: String(keysObj?.geminiApiKey || '').replace(/\s+/g, ''),
             sonioxApiKey: String(keysObj?.sonioxApiKey || '').replace(/\s+/g, ''),
             deepgramApiKey: String(keysObj?.deepgramApiKey || '').replace(/\s+/g, ''),
+            groqApiKey: String(keysObj?.groqApiKey || '').replace(/\s+/g, ''),
+            openaiApiKey: String(keysObj?.openaiApiKey || '').replace(/\s+/g, ''),
+            claudeApiKey: String(keysObj?.claudeApiKey || '').replace(/\s+/g, ''),
           };
-          const hasAny = Boolean(bundle.geminiApiKey || bundle.sonioxApiKey || bundle.deepgramApiKey);
+          const hasAny = Boolean(bundle.geminiApiKey || bundle.sonioxApiKey || bundle.deepgramApiKey || bundle.groqApiKey || bundle.openaiApiKey || bundle.claudeApiKey);
           if (!hasAny) {
             await clearStoredApiKey({ silent: true });
             return { mode: state.cfg.keyStorageMode, persisted: false };
@@ -3736,6 +3827,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             state.cfg.geminiApiKey = bundle.geminiApiKey;
             state.cfg.sonioxApiKey = bundle.sonioxApiKey;
             state.cfg.deepgramApiKey = bundle.deepgramApiKey;
+            state.cfg.groqApiKey = bundle.groqApiKey || '';
+            state.cfg.openaiApiKey = bundle.openaiApiKey || '';
+            state.cfg.claudeApiKey = bundle.claudeApiKey || '';
             state.cfg.keyStorageMode = 'session';
             state.vaultLocked = false;
             saveState();
@@ -3759,6 +3853,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             state.cfg.geminiApiKey = bundle.geminiApiKey;
             state.cfg.sonioxApiKey = bundle.sonioxApiKey;
             state.cfg.deepgramApiKey = bundle.deepgramApiKey;
+            state.cfg.groqApiKey = bundle.groqApiKey || '';
+            state.cfg.openaiApiKey = bundle.openaiApiKey || '';
+            state.cfg.claudeApiKey = bundle.claudeApiKey || '';
             state.cfg.keyStorageMode = 'passphrase';
             state.vaultLocked = false;
             saveState();
@@ -3776,6 +3873,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           state.cfg.geminiApiKey = bundle.geminiApiKey;
           state.cfg.sonioxApiKey = bundle.sonioxApiKey;
           state.cfg.deepgramApiKey = bundle.deepgramApiKey;
+          state.cfg.groqApiKey = bundle.groqApiKey || '';
+          state.cfg.openaiApiKey = bundle.openaiApiKey || '';
+          state.cfg.claudeApiKey = bundle.claudeApiKey || '';
           state.cfg.keyStorageMode = 'device';
           state.vaultLocked = false;
           saveState();
@@ -3789,6 +3889,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               geminiApiKey: rawKey,
               sonioxApiKey: state.cfg.sonioxApiKey,
               deepgramApiKey: state.cfg.deepgramApiKey,
+              groqApiKey: state.cfg.groqApiKey,
+              openaiApiKey: state.cfg.openaiApiKey,
+              claudeApiKey: state.cfg.claudeApiKey,
             },
             mode,
             passphrase
@@ -3806,10 +3909,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             const aesKey = await derivePassphraseAesKey(pass, b64ToBytes(vault.salt), vault.iter || 150000);
             const decrypted = await aesGcmDecryptText(vault.iv, vault.ct, aesKey);
             const keys = parseSecretsBundle(decrypted);
-            if (!keys.geminiApiKey && !keys.sonioxApiKey && !keys.deepgramApiKey) throw new Error('empty');
+            if (!keys.geminiApiKey && !keys.sonioxApiKey && !keys.deepgramApiKey && !keys.groqApiKey && !keys.openaiApiKey && !keys.claudeApiKey) throw new Error('empty');
             state.cfg.geminiApiKey = keys.geminiApiKey;
             state.cfg.sonioxApiKey = keys.sonioxApiKey;
             state.cfg.deepgramApiKey = keys.deepgramApiKey;
+            state.cfg.groqApiKey = keys.groqApiKey || '';
+            state.cfg.openaiApiKey = keys.openaiApiKey || '';
+            state.cfg.claudeApiKey = keys.claudeApiKey || '';
             state.cfg.keyStorageMode = 'passphrase';
             state.vaultLocked = false;
             updateHeaderState();
@@ -3874,10 +3980,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                   const devKey = await getOrCreateDeviceAesKey();
                   const decrypted = await aesGcmDecryptText(vault.iv, vault.ct, devKey);
                   const keys = parseSecretsBundle(decrypted);
-                  if (keys.geminiApiKey || keys.sonioxApiKey || keys.deepgramApiKey) {
+                  if (keys.geminiApiKey || keys.sonioxApiKey || keys.deepgramApiKey || keys.groqApiKey || keys.openaiApiKey || keys.claudeApiKey) {
                     state.cfg.geminiApiKey = keys.geminiApiKey;
                     state.cfg.sonioxApiKey = keys.sonioxApiKey;
                     state.cfg.deepgramApiKey = keys.deepgramApiKey;
+                    state.cfg.groqApiKey = keys.groqApiKey || '';
+                    state.cfg.openaiApiKey = keys.openaiApiKey || '';
+                    state.cfg.claudeApiKey = keys.claudeApiKey || '';
                     state.cfg.keyStorageMode = 'device';
                     state.vaultLocked = false;
                     changed = true;
@@ -3999,7 +4108,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           const m = state.meeting;
           if (!m || autoTitleInFlight || m.autoTitleTried) return;
           if (!m.titleAutoPending || String(m.title || '').trim()) return;
-          if (!state.cfg.geminiApiKey.trim()) return;
+          if (!hasTextAi()) return;
           const segs = m.segments || [];
           if (!segs.length) return;
 
@@ -5333,7 +5442,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           return text;
         }
 
-        async function callGeminiApi({ systemPrompt, userParts, jsonMode = true, fastThinking = false, useGoogleSearch = false, apiKey, model, allowFailover = true, timeoutMs = 0 }) {
+        async function callGeminiApiCore({ systemPrompt, userParts, jsonMode = true, fastThinking = false, useGoogleSearch = false, apiKey, model, allowFailover = true, timeoutMs = 0 }) {
           const key = String(apiKey ?? state.cfg.geminiApiKey).replace(/\s+/g, '');
           const primaryMdl = model || state.cfg.geminiModel || 'gemini-3.5-flash-lite';
           if (!key) throw new Error('請先於設定填入 Gemini API Key。');
@@ -5391,6 +5500,185 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           }
           throw firstErr;
         }
+
+        // ---------- 備援 AI：Gemini 額度用完或連不上時，文字類工作自動改用 Groq / ChatGPT / Claude ----------
+        const BACKUP_AI = {
+          groq: { name: 'Groq', keyField: 'groqApiKey', base: 'https://api.groq.com/openai/v1' },
+          openai: { name: 'ChatGPT', keyField: 'openaiApiKey', base: 'https://api.openai.com/v1' },
+          claude: { name: 'Claude', keyField: 'claudeApiKey' },
+        };
+        const backupAiCooldown = new Map();
+        const backupAiModelCache = new Map();
+        const backupAiNotified = new Map();
+        let lastAiEngine = 'Gemini';
+
+        function backupAiKey(id) {
+          return String(state.cfg[BACKUP_AI[id]?.keyField] || '').replace(/\s+/g, '');
+        }
+        function backupAiOrder() {
+          return ['groq', 'openai', 'claude'].filter((id) => backupAiKey(id));
+        }
+        function hasBackupAiKey() {
+          return backupAiOrder().length > 0;
+        }
+        function hasTextAi() {
+          return Boolean(String(state.cfg.geminiApiKey || '').trim()) || hasBackupAiKey();
+        }
+
+        // OpenAI 相容（Groq / ChatGPT）：先問帳號有哪些模型，挑一個便宜、快速、能聊天的
+        async function pickOpenAiCompatModel(id, key) {
+          if (backupAiModelCache.has(id)) return backupAiModelCache.get(id);
+          const fallback = id === 'groq' ? 'openai/gpt-oss-120b' : 'gpt-5-mini';
+          let picked = fallback;
+          try {
+            const res = await fetch(`${BACKUP_AI[id].base}/models`, { headers: { Authorization: `Bearer ${key}` } });
+            if (res.ok) {
+              const data = await res.json();
+              const list = (data?.data || []).filter((m) => m && m.id);
+              const ids = list.map((m) => String(m.id));
+              if (id === 'groq') {
+                const prefer = ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'openai/gpt-oss-20b'];
+                picked = prefer.find((m) => ids.includes(m)) ||
+                  ids.find((m) => !/whisper|guard|tts|orpheus|playai|compound|vision/i.test(m)) || fallback;
+              } else {
+                const chat = list
+                  .filter((m) => /^gpt-/i.test(m.id) && !/audio|realtime|transcribe|tts|image|search|codex|instruct|preview|chat-latest|\d{4}-\d{2}-\d{2}/i.test(m.id))
+                  .sort((a, b) => (Number(b.created) || 0) - (Number(a.created) || 0));
+                const small = chat.find((m) => /mini|nano|luna|lite/i.test(m.id) && !/nano/i.test(m.id)) || chat.find((m) => /mini|nano|luna|lite/i.test(m.id));
+                picked = (small || chat[0])?.id || fallback;
+              }
+            }
+          } catch {}
+          backupAiModelCache.set(id, picked);
+          return picked;
+        }
+
+        async function callOneBackupAi(id, { systemPrompt, userText, jsonMode, timeoutMs, keyOverride, modelOverride }) {
+          const key = keyOverride || backupAiKey(id);
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), timeoutMs || 60000);
+          const jsonNote = jsonMode ? '\n\nReturn only valid JSON (no markdown fences, no commentary).' : '';
+          try {
+            let res;
+            if (id === 'claude') {
+              const model = modelOverride || state.cfg.claudeModel || 'claude-opus-5-5';
+              const body = {
+                model,
+                max_tokens: 16000,
+                system: String(systemPrompt || '') + jsonNote,
+                messages: [{ role: 'user', content: userText }],
+                output_config: { effort: 'low' },
+              };
+              const headers = {
+                'Content-Type': 'application/json',
+                'x-api-key': key,
+                'anthropic-version': '2026-10-21',
+                'anthropic-dangerous-direct-browser-access': 'true',
+              };
+              if (/opus-5-5|sonnet-5-5/.test(model)) {
+                // 被安全分類器擋下時，由伺服器自動改用合適的模型重試
+                headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+                body.fallbacks = 'default';
+              }
+              res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers, body: JSON.stringify(body), signal: ctrl.signal });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) throw Object.assign(new Error(data?.error?.message || `HTTP ${res.status}`), { status: res.status, retryAfter: Number(res.headers.get('retry-after')) || 0 });
+              if (data?.stop_reason === 'refusal') throw Object.assign(new Error('Claude 拒絕回答這段內容'), { status: 422 });
+              const text = (data?.content || []).filter((b) => b?.type === 'text').map((b) => b.text).join('').trim();
+              if (!text) throw Object.assign(new Error('Claude 沒有回傳內容'), { status: 502 });
+              return text;
+            }
+            const model = await pickOpenAiCompatModel(id, key);
+            const body = {
+              model,
+              messages: [
+                { role: 'system', content: String(systemPrompt || '') + jsonNote },
+                { role: 'user', content: userText },
+              ],
+            };
+            if (jsonMode) body.response_format = { type: 'json_object' };
+            res = await fetch(`${BACKUP_AI[id].base}/chat/completions`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+              body: JSON.stringify(body),
+              signal: ctrl.signal,
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              if (res.status === 404 || /model/i.test(String(data?.error?.code || ''))) backupAiModelCache.delete(id);
+              throw Object.assign(new Error(data?.error?.message || `HTTP ${res.status}`), { status: res.status, retryAfter: Number(res.headers.get('retry-after')) || 0 });
+            }
+            const text = String(data?.choices?.[0]?.message?.content || '').trim();
+            if (!text) throw Object.assign(new Error('沒有回傳內容'), { status: 502 });
+            return text;
+          } catch (err) {
+            if (err?.name === 'AbortError') throw Object.assign(new Error('回應逾時'), { status: 504, timedOut: true });
+            throw err;
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+
+        async function callBackupAi({ systemPrompt, userParts, jsonMode, timeoutMs }) {
+          const userText = (userParts || []).map((p) => p.text).join('\n\n');
+          const now = Date.now();
+          const order = backupAiOrder();
+          const ready = order.filter((id) => (backupAiCooldown.get(id) || 0) <= now);
+          let lastErr = null;
+          for (const id of ready.length ? ready : order.slice(0, 1)) {
+            try {
+              const text = await callOneBackupAi(id, { systemPrompt, userText, jsonMode, timeoutMs });
+              lastAiEngine = BACKUP_AI[id].name;
+              const prevNote = backupAiNotified.get(id) || 0;
+              if (Date.now() - prevNote > 10 * 60 * 1000) {
+                backupAiNotified.set(id, Date.now());
+                showNotice(t('backupAiSwitched', { name: BACKUP_AI[id].name }));
+              }
+              return text;
+            } catch (err) {
+              lastErr = err;
+              const st = Number(err?.status) || 0;
+              const wait = st === 401 || st === 403 ? 30 * 60 * 1000
+                : st === 429 ? Math.max(30000, (err.retryAfter || 0) * 1000)
+                : st >= 500 || err?.timedOut ? 60000
+                : 0;
+              if (wait) backupAiCooldown.set(id, Date.now() + wait);
+              if (st === 401 || st === 403) showNotice(t('backupAiKeyBad', { name: BACKUP_AI[id].name }), true);
+            }
+          }
+          throw lastErr || new Error('備援 AI 都無法使用');
+        }
+
+        // 所有文字類 AI 工作的入口：先用 Gemini，失敗再依序換備援 AI（只送文字的工作才換；聽音檔仍只能用 Gemini）
+        async function callGeminiApi(opts) {
+          const textOnly = (opts?.userParts || []).every((p) => p && typeof p.text === 'string' && !p.inlineData);
+          const canBackup = opts?.apiKey === undefined && textOnly && hasBackupAiKey();
+          if (!canBackup) {
+            const r = await callGeminiApiCore(opts);
+            lastAiEngine = 'Gemini';
+            return r;
+          }
+          let geminiErr = null;
+          if (String(state.cfg.geminiApiKey || '').trim()) {
+            try {
+              const r = await callGeminiApiCore(opts);
+              lastAiEngine = 'Gemini';
+              return r;
+            } catch (err) {
+              geminiErr = err;
+            }
+          }
+          try {
+            const r = await callBackupAi({ ...opts, jsonMode: opts.jsonMode !== false });
+            // 備援接手成功：不用再為 Gemini 的限流放慢翻譯節奏
+            geminiCooldownUntil = 0;
+            geminiSlowModeUntil = 0;
+            return r;
+          } catch (err) {
+            throw geminiErr || err;
+          }
+        }
+        window.lingoSpanAiDebug = () => ({ lastAiEngine, order: backupAiOrder(), cooldown: [...backupAiCooldown], models: [...backupAiModelCache] });
 
         function blobToBase64(blob) {
           return new Promise((resolve, reject) => {
@@ -5460,7 +5748,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           if (shouldSkipTranslation(text)) {
             return '';
           }
-          if (!state.cfg.geminiApiKey.trim()) {
+          if (!hasTextAi()) {
             return '（請先填入 Gemini API Key 以啟用即時商務口譯）';
           }
 
@@ -5753,7 +6041,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           btn.textContent = isEn() ? 'AI Analyzing...' : 'AI 分析中...';
 
           try {
-            const hasG = Boolean(state.cfg.geminiApiKey.trim());
+            const hasG = hasTextAi();
             if (!hasG) {
               await new Promise((r) => setTimeout(r, 350));
               state.meeting.summary = buildOfflineSummary(segs, tpl, meta);
@@ -5969,7 +6257,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             });
 
           try {
-            const hasGemini = Boolean((state.cfg.geminiApiKey || '').trim());
+            const hasGemini = hasTextAi();
             if (!hasGemini) {
               const recentLines = segments
                 .slice(-6)
@@ -6017,7 +6305,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               currentTopic: String(parsed?.currentTopic || '').trim() || (isEn() ? 'Ongoing discussion' : '會議進行中'),
               keyPoints: Array.isArray(parsed?.keyPoints) ? parsed.keyPoints : [],
               decisionsOrActions: Array.isArray(parsed?.decisionsOrActions) ? parsed.decisionsOrActions : [],
-              metaText: buildMeta(`Gemini (${state.cfg.geminiModel || 'gemini-3.5-flash-lite'})`),
+              metaText: buildMeta(lastAiEngine === 'Gemini' ? `Gemini (${state.cfg.geminiModel || 'gemini-3.5-flash-lite'})` : lastAiEngine),
               isOffline: false,
             });
           } catch (err) {
@@ -7477,8 +7765,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           targets.forEach((seg, idx) => {
             if (seg.original !== snap[idx]) { retry.push(seg.id); return; }
             const out = outs[idx];
-            if (out) seg.translation = out;
-            else if (shouldSkipTranslation(seg.original)) { if (seg.translation === '翻譯中...') seg.translation = ''; }
+            if (out) {
+              seg.translation = out;
+              if (seg.transEngine) seg.transEngine = lastAiEngine.toLowerCase();
+            } else if (shouldSkipTranslation(seg.original)) { if (seg.translation === '翻譯中...') seg.translation = ''; }
             else retry.push(seg.id);
           });
           return retry;
@@ -7497,7 +7787,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
           const schedule = () => {
             if (!pendingSegIds.length || transInFlight >= transMaxInflight()) return;
-            if (!String(state.cfg.geminiApiKey || '').trim()) {
+            if (!hasTextAi()) {
               pendingSegIds = [];
               transRetryCounts.clear();
               return;
@@ -7512,7 +7802,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             transTimerDue = now + delay;
             transBatchTimer = setTimeout(async () => {
               transBatchTimer = null;
-              if (!pendingSegIds.length || transInFlight >= transMaxInflight() || !String(state.cfg.geminiApiKey || '').trim()) return;
+              if (!pendingSegIds.length || transInFlight >= transMaxInflight() || !hasTextAi()) return;
               const batchIds = pendingSegIds.splice(0, transMaxBatch());
               pendingSince = pendingSegIds.length ? 1 : 0;
               transInFlight += 1;
@@ -7572,7 +7862,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
           return {
             enqueue(seg) {
-              if (!seg || !String(state.cfg.geminiApiKey || '').trim()) return;
+              if (!seg || !hasTextAi()) return;
               if (!pendingSegIds.includes(seg.id)) pendingSegIds.push(seg.id);
               schedule();
             },
@@ -7668,6 +7958,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         })();
         window.toTaiwanTraditional = toTaiwanTraditional;
 
+        const TR_ENGINE_NAMES = { soniox: 'Soniox', gemini: 'Gemini', groq: 'Groq', chatgpt: 'ChatGPT', claude: 'Claude' };
         function createSonioxLiveClient(apiKey) {
           let ws = null;
           let setupDone = false;
@@ -7710,7 +8001,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           };
           const fallbackToGemini = (seg) => {
             if (!seg || seg.translation !== '翻譯中...') return;
-            if (String(state.cfg.geminiApiKey || '').trim() && !shouldSkipTranslation(seg.original)) {
+            if (hasTextAi() && !shouldSkipTranslation(seg.original)) {
               seg.transEngine = 'gemini';
               translator.enqueue(seg);
             } else {
@@ -7770,7 +8061,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             const changedLikely = Boolean(lastCommittedSpeakerId && lastCommittedSpeakerId !== spkId);
             lastCommittedSpeakerId = spkId;
 
-            const hasGemini = Boolean(String(state.cfg.geminiApiKey || '').trim());
+            const hasGemini = hasTextAi();
             if (sxTr) {
               // 一個 Soniox 語句 = 一張卡片，譯文直接跟著原文放進去
               const trText = sxFixZh(blockTr.replace(/\s{2,}/g, ' ').trim());
@@ -8198,7 +8489,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             const changedLikely = Boolean(lastCommittedSpeakerId && lastCommittedSpeakerId !== spkId);
             lastCommittedSpeakerId = spkId;
 
-            const hasGemini = Boolean(String(state.cfg.geminiApiKey || '').trim());
+            const hasGemini = hasTextAi();
             const skipTrans = !hasGemini || shouldSkipTranslation(clean);
             const { seg, segs, skipped } = appendOrMergeSegment({
               idPrefix: 'dg',
@@ -10673,7 +10964,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                     <button type="button" data-edit-speaker="${escHtml(seg.id)}" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer hover:opacity-90" title="${escHtml(t('spkEditTip'))}">
                       ${escHtml(displayLabel)} ✎
                     </button>
-                    <span class="flex items-center gap-1.5">${hasTrans && seg.transEngine ? `<span class="bm-tr-engine" data-engine="${seg.transEngine === 'soniox' ? 'soniox' : 'gemini'}">${seg.transEngine === 'soniox' ? 'Soniox' : 'Gemini'}</span>` : ''}<span class="font-mono text-xs text-[var(--muted-foreground)]">${fmtTime(seg.timestampMs)}</span></span>
+                    <span class="flex items-center gap-1.5">${hasTrans && seg.transEngine ? `<span class="bm-tr-engine" data-engine="${escHtml(seg.transEngine)}">${escHtml(TR_ENGINE_NAMES[seg.transEngine] || seg.transEngine)}</span>` : ''}<span class="font-mono text-xs text-[var(--muted-foreground)]">${fmtTime(seg.timestampMs)}</span></span>
                   </div>
                   <div class="pl-1.5 space-y-1.5">
                     ${state.showTranslationFirst ? transBlock + origBlock : origBlock + transBlock}
@@ -11788,6 +12079,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           if ($('cfg-soniox-langs')) $('cfg-soniox-langs').value = state.cfg.sonioxLangHints || 'zh,en';
           if ($('cfg-soniox-region')) $('cfg-soniox-region').value = state.cfg.sonioxRegion || 'jp';
           if ($('cfg-deepgram-key')) $('cfg-deepgram-key').value = state.cfg.deepgramApiKey || '';
+          ['groq', 'openai', 'claude'].forEach((p) => { if ($(`cfg-${p}-key`)) $(`cfg-${p}-key`).value = state.cfg[`${p}ApiKey`] || ''; });
+          if ($('cfg-claude-model')) $('cfg-claude-model').value = state.cfg.claudeModel || 'claude-opus-5-5';
           if ($('cfg-deepgram-lang')) $('cfg-deepgram-lang').value = state.cfg.deepgramLang || 'multi';
           const kMode = ['device', 'passphrase', 'session'].includes(state.cfg.keyStorageMode) ? state.cfg.keyStorageMode : 'device';
           if ($('cfg-key-mode')) $('cfg-key-mode').value = kMode;
@@ -12118,6 +12411,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           $('cfg-gemini-key').type = nextType;
           if ($('cfg-soniox-key')) $('cfg-soniox-key').type = nextType;
           if ($('cfg-deepgram-key')) $('cfg-deepgram-key').type = nextType;
+          ['groq', 'openai', 'claude'].forEach((p) => { if ($(`cfg-${p}-key`)) $(`cfg-${p}-key`).type = nextType; });
           $('btn-toggle-keys').textContent = isPass ? t('btnHide') : t('btnShow');
         });
 
@@ -12249,6 +12543,40 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           }
         });
 
+        $('btn-test-backup-ai')?.addEventListener('click', async () => {
+          const msg = $('backup-ai-test-msg');
+          msg.classList.remove('hidden');
+          msg.style.background = 'var(--card)';
+          const ids = ['groq', 'openai', 'claude'].filter((id) => ($(`cfg-${id}-key`)?.value || '').trim());
+          if (!ids.length) { msg.textContent = t('backupAiTestNone'); return; }
+          msg.textContent = t('backupAiTesting');
+          const lines = [];
+          for (const id of ids) {
+            const key = $(`cfg-${id}-key`).value.replace(/\s+/g, '');
+            if (id !== 'claude') backupAiModelCache.delete(id);
+            try {
+              await callOneBackupAi(id, {
+                systemPrompt: 'Reply with JSON {"ok":true}.',
+                userText: 'ping',
+                jsonMode: true,
+                timeoutMs: 30000,
+                keyOverride: key,
+                modelOverride: id === 'claude' ? $('cfg-claude-model')?.value : undefined,
+              });
+              const mdl = id === 'claude' ? $('cfg-claude-model')?.value : backupAiModelCache.get(id);
+              lines.push(`✅ ${BACKUP_AI[id].name}${mdl ? `（${mdl}）` : ''}`);
+            } catch (err) {
+              lines.push(`❌ ${BACKUP_AI[id].name}：${err?.message || err}`);
+            }
+            msg.textContent = lines.join('\n');
+          }
+          const allOk = lines.every((l) => l.startsWith('✅'));
+          msg.style.background = allOk
+            ? 'color-mix(in srgb, var(--success) 18%, var(--content))'
+            : 'color-mix(in srgb, var(--error) 18%, var(--content))';
+          if (allOk) msg.textContent += '\n' + t('backupAiTestOk');
+        });
+
         $('btn-test-gemini').addEventListener('click', async () => {
           const msg = $('gemini-test-msg');
           msg.classList.remove('hidden');
@@ -12325,7 +12653,12 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           const cleanKey = $('cfg-gemini-key').value.replace(/\s+/g, '');
           const cleanSonioxKey = ($('cfg-soniox-key')?.value || '').replace(/\s+/g, '');
           const cleanDeepgramKey = ($('cfg-deepgram-key')?.value || '').replace(/\s+/g, '');
-          const hasAnyKey = Boolean(cleanKey || cleanSonioxKey || cleanDeepgramKey);
+          const cleanBackup = {
+            groqApiKey: ($('cfg-groq-key')?.value || '').replace(/\s+/g, ''),
+            openaiApiKey: ($('cfg-openai-key')?.value || '').replace(/\s+/g, ''),
+            claudeApiKey: ($('cfg-claude-key')?.value || '').replace(/\s+/g, ''),
+          };
+          const hasAnyKey = Boolean(cleanKey || cleanSonioxKey || cleanDeepgramKey || cleanBackup.groqApiKey || cleanBackup.openaiApiKey || cleanBackup.claudeApiKey);
           const mode = $('cfg-key-mode')?.value || 'device';
           const pass = $('cfg-key-passphrase')?.value || '';
           const existingVault = readStoredVaultSync();
@@ -12336,9 +12669,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             hasAnyKey &&
             cleanKey === (state.cfg.geminiApiKey || '') &&
             cleanSonioxKey === (state.cfg.sonioxApiKey || '') &&
-            cleanDeepgramKey === (state.cfg.deepgramApiKey || '');
+            cleanDeepgramKey === (state.cfg.deepgramApiKey || '') &&
+            Object.keys(cleanBackup).every((k) => cleanBackup[k] === (state.cfg[k] || ''));
 
           state.cfg.geminiModel = $('cfg-gemini-model').value;
+          if ($('cfg-claude-model')) state.cfg.claudeModel = $('cfg-claude-model').value || 'claude-opus-5-5';
           state.cfg.sttMode = $('cfg-stt-mode').value;
           const prevTrEngine = state.cfg.translateEngine === 'soniox' ? 'soniox' : 'gemini';
           state.cfg.translateEngine = $('cfg-translate-engine')?.value === 'soniox' ? 'soniox' : 'gemini';
@@ -12364,7 +12699,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           try {
             if (!keepExistingPassVault) {
               await persistSecretsBundleSecurely(
-                { geminiApiKey: cleanKey, sonioxApiKey: cleanSonioxKey, deepgramApiKey: cleanDeepgramKey },
+                { geminiApiKey: cleanKey, sonioxApiKey: cleanSonioxKey, deepgramApiKey: cleanDeepgramKey, ...cleanBackup },
                 mode,
                 pass
               );
@@ -12470,7 +12805,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         async function runEmergencyRescue(rawInput) {
           const text = String(rawInput || '').trim();
           if (!text) return;
-          if (!state.cfg.geminiApiKey.trim()) {
+          if (!hasTextAi()) {
             showNotice(isEn() ? 'Please add your Gemini API Key in Settings first.' : '請先於設定填入 Gemini API Key 才能使用救場即時翻譯。', true);
             return;
           }
@@ -12620,7 +12955,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             showNotice(isEn() ? 'Please enter an industry, role, or meeting agenda first.' : '請先輸入產業別、職稱關鍵字或貼上會議議程。', true);
             return;
           }
-          if (!state.cfg.geminiApiKey.trim()) {
+          if (!hasTextAi()) {
             showNotice(isEn() ? 'Please add your Gemini API Key in Settings first.' : '請先於設定填入 Gemini API Key。', true);
             return;
           }
@@ -13656,6 +13991,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               geminiApiKey: $('cfg-gemini-key').value.replace(/\s+/g, '') || state.cfg.geminiApiKey,
               sonioxApiKey: ($('cfg-soniox-key')?.value || '').replace(/\s+/g, '') || state.cfg.sonioxApiKey,
               deepgramApiKey: ($('cfg-deepgram-key')?.value || '').replace(/\s+/g, '') || state.cfg.deepgramApiKey,
+              groqApiKey: ($('cfg-groq-key')?.value || '').replace(/\s+/g, '') || state.cfg.groqApiKey,
+              openaiApiKey: ($('cfg-openai-key')?.value || '').replace(/\s+/g, '') || state.cfg.openaiApiKey,
+              claudeApiKey: ($('cfg-claude-key')?.value || '').replace(/\s+/g, '') || state.cfg.claudeApiKey,
               geminiModel: $('cfg-gemini-model').value || state.cfg.geminiModel,
               sonioxLangHints: $('cfg-soniox-langs')?.value || state.cfg.sonioxLangHints || 'zh,en',
               deepgramLang: $('cfg-deepgram-lang')?.value || state.cfg.deepgramLang || 'multi',
@@ -13679,10 +14017,12 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             let importedGeminiKey = '';
             let importedSonioxKey = '';
             let importedDeepgramKey = '';
+            const importedBackup = {};
             if (parsed.cfg && typeof parsed.cfg === 'object') {
               importedGeminiKey = String(parsed.cfg.geminiApiKey || '').replace(/\s+/g, '');
               importedSonioxKey = String(parsed.cfg.sonioxApiKey || '').replace(/\s+/g, '');
               importedDeepgramKey = String(parsed.cfg.deepgramApiKey || '').replace(/\s+/g, '');
+              for (const k of ['groqApiKey', 'openaiApiKey', 'claudeApiKey']) importedBackup[k] = String(parsed.cfg[k] || '').replace(/\s+/g, '');
               state.cfg = { ...state.cfg, ...stripSecretFromCfg(parsed.cfg) };
               if (!state.cfg.geminiModel || state.cfg.geminiModel.startsWith('gemini-2.5')) {
                 state.cfg.geminiModel = 'gemini-3.5-flash-lite';
@@ -13697,12 +14037,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             if (Array.isArray(parsed.glossary) && parsed.glossary.length > 0) {
               state.glossary = parsed.glossary;
             }
-            if (importedGeminiKey || importedSonioxKey || importedDeepgramKey) {
+            if (importedGeminiKey || importedSonioxKey || importedDeepgramKey || Object.values(importedBackup).some(Boolean)) {
               await persistSecretsBundleSecurely(
                 {
                   geminiApiKey: importedGeminiKey,
                   sonioxApiKey: importedSonioxKey,
                   deepgramApiKey: importedDeepgramKey,
+                  ...importedBackup,
                 },
                 state.cfg.keyStorageMode === 'session' ? 'session' : 'device'
               );
@@ -13712,6 +14053,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             $('cfg-gemini-key').value = state.cfg.geminiApiKey || '';
             if ($('cfg-soniox-key')) $('cfg-soniox-key').value = state.cfg.sonioxApiKey || '';
             if ($('cfg-deepgram-key')) $('cfg-deepgram-key').value = state.cfg.deepgramApiKey || '';
+          ['groq', 'openai', 'claude'].forEach((p) => { if ($(`cfg-${p}-key`)) $(`cfg-${p}-key`).value = state.cfg[`${p}ApiKey`] || ''; });
+          if ($('cfg-claude-model')) $('cfg-claude-model').value = state.cfg.claudeModel || 'claude-opus-5-5';
             $('cfg-gemini-model').value = state.cfg.geminiModel || 'gemini-3.5-flash-lite';
             if ($('cfg-soniox-langs')) $('cfg-soniox-langs').value = state.cfg.sonioxLangHints || 'zh,en';
             if ($('cfg-deepgram-lang')) $('cfg-deepgram-lang').value = state.cfg.deepgramLang || 'multi';
@@ -14853,7 +15196,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.18';
+        const APP_CLIENT_VERSION = '3.8.19';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
@@ -15398,7 +15741,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               $('bm-pause-label').textContent = paused ? tr('resume') : tr('pause');
               $('bm-pause-icon').innerHTML = paused ? ICON.play : ICON.pause;
               $('bm-engine-text').textContent = badge;
-              const hasKey = ['geminiApiKey', 'sonioxApiKey', 'deepgramApiKey'].some((k) => String(state.cfg[k] || '').trim());
+              const hasKey = ['geminiApiKey', 'sonioxApiKey', 'deepgramApiKey', 'groqApiKey', 'openaiApiKey', 'claudeApiKey'].some((k) => String(state.cfg[k] || '').trim());
               $('bm-engine').classList.toggle('ok', hasKey);
               $('bm-lang-sub').textContent = langSub;
               $('bm-uilang-sub').textContent = uiLang === 'en' ? 'English' : '繁體中文';
