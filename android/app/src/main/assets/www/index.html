@@ -14928,8 +14928,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             const accent = getSpeakerColor(sid, seg.role);
             const label = getSpeakerDisplayName(sid, seg.label);
             const isLatest = idx === segs.length - 1 && !hasInterim;
-            const mainText = state.showTranslationFirst ? (seg.translation || seg.original) : seg.original;
-            const secText = state.showTranslationFirst ? (seg.translation ? seg.original : '') : (seg.translation || '');
+            // 跟「即時」那句一致：譯文大字、原文小字；還沒有譯文時原文大字
+            const tr = seg.translation && seg.translation !== '翻譯中...' ? seg.translation : '';
+            const mainText = tr || seg.original;
+            const secText = tr ? seg.original : '';
             return `
               <div class="rounded-2xl p-4 sm:p-5 bg-[var(--card)] border border-[var(--card-border)]" style="border-left: 6px solid ${accent}; opacity: ${isLatest ? '1' : '0.78'};">
                 <div class="flex items-center justify-between gap-2 mb-2">
@@ -15017,14 +15019,16 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
           const { segs, hasInterim, interimText, interimTrans } = getLiveCaptionSnapshot(6);
           const subPx = Math.max(12, Math.round(pipFontPx * 0.78));
-          // 跟主畫面的排序一致：預設新的在上、舊的在下
-          const newestTop = state.cfg.sortOrder !== 'oldest-first';
+          // 浮動字幕固定新的在上、舊的在下（不跟主畫面的排序設定）
+          const newestTop = true;
           body.classList.toggle('newest-top', newestTop);
           const items = segs.map((seg) => {
             const sid = seg.speakerId || (seg.role === 'me' ? 'spk-me' : 'spk-1');
             const label = getSpeakerDisplayName(sid, seg.label);
-            const mainText = state.showTranslationFirst ? (seg.translation || seg.original) : seg.original;
-            const secText = state.showTranslationFirst ? (seg.translation ? seg.original : '') : (seg.translation || '');
+            // 跟「即時」那句一致：譯文大字、原文小字；還沒有譯文時原文大字
+            const tr = seg.translation && seg.translation !== '翻譯中...' ? seg.translation : '';
+            const mainText = tr || seg.original;
+            const secText = tr ? seg.original : '';
             return `<div style="background:${card};border:1px solid ${border};border-radius:10px;padding:8px 10px;">
               <div style="font-size:11px;font-weight:700;color:${accent};margin-bottom:3px;">${escHtml(label)} · ${fmtTime(seg.timestampMs)}</div>
               <div style="font-size:${pipFontPx}px;font-weight:700;line-height:1.35;">${escHtml(mainText)}</div>
@@ -15119,8 +15123,6 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         $('btn-sort-order')?.addEventListener('click', () => {
           state.cfg.sortOrder = state.cfg.sortOrder === 'oldest-first' ? 'newest-first' : 'oldest-first';
           saveState();
-          pipUserScrolledUp = false;
-          if (pipWindow && !pipWindow.closed) renderPipWindow();
           updatePhase4ToolbarLabels();
           renderTranscript();
           scrollToLatestDialogue();
@@ -15226,7 +15228,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.22';
+        const APP_CLIENT_VERSION = '3.8.23';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
