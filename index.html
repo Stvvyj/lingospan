@@ -14981,11 +14981,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               </div>`;
             // 字幕少時貼齊底部；字幕多時可往上捲（不用 justify-content:flex-end，那樣溢出的部分捲不到）
             const st = doc.createElement('style');
-            st.textContent = '#bm-pip-body > :first-child { margin-top: auto; } html, body { height: 100%; overflow: hidden; }';
+            st.textContent = '#bm-pip-body:not(.newest-top) > :first-child { margin-top: auto; } html, body { height: 100%; overflow: hidden; }';
             doc.head.appendChild(st);
             doc.getElementById('bm-pip-body')?.addEventListener('scroll', (e) => {
               const el = e.currentTarget;
-              pipUserScrolledUp = el.scrollHeight - el.scrollTop - el.clientHeight > 40;
+              // 「使用者離開最新位置」：新的在上時看是否往下捲，舊的在上時看是否往上捲
+              pipUserScrolledUp = el.classList.contains('newest-top')
+                ? el.scrollTop > 40
+                : el.scrollHeight - el.scrollTop - el.clientHeight > 40;
             }, { passive: true });
             doc.getElementById('pip-dec')?.addEventListener('click', () => {
               pipFontPx = Math.max(12, pipFontPx - 2);
@@ -15012,8 +15015,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             });
           }
 
-          const { segs, hasInterim, interimText, interimTrans } = getLiveCaptionSnapshot(3);
+          const { segs, hasInterim, interimText, interimTrans } = getLiveCaptionSnapshot(6);
           const subPx = Math.max(12, Math.round(pipFontPx * 0.78));
+          // 跟主畫面的排序一致：預設新的在上、舊的在下
+          const newestTop = state.cfg.sortOrder !== 'oldest-first';
+          body.classList.toggle('newest-top', newestTop);
           const items = segs.map((seg) => {
             const sid = seg.speakerId || (seg.role === 'me' ? 'spk-me' : 'spk-1');
             const label = getSpeakerDisplayName(sid, seg.label);
@@ -15032,11 +15038,12 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               ${interimText ? `<div style="font-size:${interimTrans ? subPx : pipFontPx}px;color:${interimTrans ? muted : fg};line-height:1.35;">${escHtml(interimText)}</div>` : ''}
             </div>`);
           }
+          if (newestTop) items.reverse();
           body.innerHTML = items.length
             ? items.join('')
             : `<div style="color:${muted};font-size:13px;text-align:center;margin:auto 0;">${escHtml(t('presentEmptyHint'))}</div>`;
           // 自動捲到最新；使用者自己往上捲時先不打擾
-          if (!pipUserScrolledUp) body.scrollTop = body.scrollHeight;
+          if (!pipUserScrolledUp) body.scrollTop = newestTop ? 0 : body.scrollHeight;
         }
 
         function syncLiveCaptionViews() {
@@ -15112,6 +15119,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         $('btn-sort-order')?.addEventListener('click', () => {
           state.cfg.sortOrder = state.cfg.sortOrder === 'oldest-first' ? 'newest-first' : 'oldest-first';
           saveState();
+          pipUserScrolledUp = false;
+          if (pipWindow && !pipWindow.closed) renderPipWindow();
           updatePhase4ToolbarLabels();
           renderTranscript();
           scrollToLatestDialogue();
@@ -15217,7 +15226,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.21';
+        const APP_CLIENT_VERSION = '3.8.22';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
