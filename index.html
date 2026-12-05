@@ -2116,8 +2116,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             enhanceNoisyTip: '餐廳、展場、工廠等吵雜環境用：開啟系統降噪，沒人說話時壓低背景聲',
             optEnhNoisy: '吵雜降噪（餐廳、展場、工廠）',
             enhanceSwitched: '已切換收音模式：{mode}',
-            transDelayQuota: '免費額度暫時用完，翻譯會放慢並自動補上，約一分鐘內恢復。',
+            transDelayQuota: '每分鐘的免費額度暫時用完，翻譯會放慢並自動補上，約一分鐘內恢復。',
             transDelayBusy: 'Google 伺服器暫時忙碌，譯文稍後自動補上。',
+            transDailyQuota: '今天的 Gemini 免費額度已用完，即時翻譯先暫停，約 {time} 恢復。逐字稿會繼續記錄；想不中斷可改用付費金鑰。',
             transRecovered: '✅ 已恢復，延遲的內容都補上了。',
             transErrorPrefix: '翻譯失敗：',
             btnUploadAudio: '上傳音檔轉譯',
@@ -2532,8 +2533,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             enhanceNoisyTip: 'For restaurants, expos, factories: system noise reduction + quiets background between speech',
             optEnhNoisy: 'Noisy place (restaurants, expos, factories)',
             enhanceSwitched: 'Mic mode switched: {mode}',
-            transDelayQuota: 'Free quota temporarily used up — translation slows down and catches up within about a minute.',
+            transDelayQuota: 'Per-minute free quota used up — translation slows down and catches up within about a minute.',
             transDelayBusy: 'Google servers are busy — translations will catch up shortly.',
+            transDailyQuota: 'Today\'s free Gemini quota is used up. Live translation is paused until about {time}; the transcript keeps recording. Use a paid key to avoid this.',
             transRecovered: '✅ Back to normal — delayed lines are filled in.',
             transErrorPrefix: 'Translation failed: ',
             btnUploadAudio: 'Upload Audio',
@@ -5184,8 +5186,17 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         let transBacklogSince = 0;
         let lastTransDelayNoticeAt = 0;
         function noteTranslationOk() { transBacklogSince = 0; }
+        let lastDailyNoticeAt = 0;
         function noteTranslationDelay(err) {
           const now = Date.now();
+          if (err?.isDailyQuota) {
+            if (now - lastDailyNoticeAt < 10 * 60 * 1000) return;
+            lastDailyNoticeAt = now;
+            const until = new Date(err.cooldownUntil || now + 3600000);
+            const hhmm = `${String(until.getHours()).padStart(2, '0')}:${String(until.getMinutes()).padStart(2, '0')}`;
+            showNotice(t('transDailyQuota', { time: hhmm }), true);
+            return;
+          }
           if (!transBacklogSince) transBacklogSince = now;
           if (now - transBacklogSince < 20000 || now - lastTransDelayNoticeAt < 60000) return;
           lastTransDelayNoticeAt = now;
@@ -5270,13 +5281,24 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             e.status = res.status;
             e.transient = isTransientGeminiError(res.status, errMsg);
             if (res.status === 429 || errMsg.toLowerCase().includes('quota')) {
-              const retryM = errMsg.match(/retry in\s+([\d.]+)s/i);
-              const waitSec = retryM ? Math.ceil(Number(retryM[1])) : 25;
+              // Google 回的等待時間可能是「45.3s」也可能是「16h47m7.8s」（每日額度用完）
+              const retryM = errMsg.match(/retry in\s+((?:\d+h)?\s*(?:\d+m(?!s))?\s*(?:[\d.]+s)?)/i);
+              let waitSec = 0;
+              if (retryM && retryM[1].trim()) {
+                const r = retryM[1];
+                waitSec = (Number(r.match(/(\d+)h/)?.[1] || 0) * 3600) + (Number(r.match(/(\d+)m(?!s)/)?.[1] || 0) * 60) + Math.ceil(Number(r.match(/([\d.]+)s/)?.[1] || 0));
+              }
+              const perDay = /per\s*day|perday|daily/i.test(errMsg);
+              const noFreeQuota = /limit:\s*0\b/.test(errMsg);
+              if (!waitSec) waitSec = noFreeQuota ? 6 * 3600 : perDay ? 3600 : 25;
               // 只把「這個模型」冷卻；callGeminiApi 會先換其他模型，全部都被限流才整體冷卻
               geminiModelCooldown.set(mdl, Date.now() + waitSec * 1000);
               e.cooldownUntil = Date.now() + waitSec * 1000;
-              e.message = `已達每分鐘額度上限（${mdl}），系統將自動冷卻 ${waitSec} 秒後繼續，語音片段已排隊不會遺漏。`;
               e.isRateLimit = true;
+              e.isDailyQuota = perDay || noFreeQuota || waitSec > 15 * 60;
+              e.message = e.isDailyQuota
+                ? `今天的免費額度已用完（${mdl}）。`
+                : `已達每分鐘額度上限（${mdl}），${waitSec} 秒後自動繼續。`;
             }
             throw e;
           }
@@ -5301,13 +5323,31 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           const now = Date.now();
           // 先用沒被限流的模型；全部都在冷卻中就照原順序試
           let candidates = order.filter((m) => (geminiModelCooldown.get(m) || 0) <= now);
-          if (!candidates.length) candidates = order.slice(0, 1);
+          if (!candidates.length) {
+            const soonest = Math.min(...order.map((m) => geminiModelCooldown.get(m) || 0));
+            if (soonest - now > 2 * 60 * 1000) {
+              // 所有模型的額度都用完了：不再送出請求白白撞牆
+              const e = new Error('今天的免費額度已用完。');
+              e.status = 429;
+              e.isRateLimit = true;
+              e.isDailyQuota = true;
+              e.transient = true;
+              e.cooldownUntil = soonest;
+              markGeminiRateLimited();
+              throw e;
+            }
+            candidates = order.slice(0, 1);
+          }
           let firstErr = null;
           let allRateLimited = true;
           for (const mdl of candidates) {
+            const isFailover = mdl !== candidates[0];
             try {
-              return await callGeminiSingleModel({ systemPrompt, userParts, jsonMode, fastThinking, useGoogleSearch, key, mdl, timeoutMs });
+              // 備用模型給比較短的等待時間，卡住就換下一個，不要每句都白等
+              const t = isFailover ? Math.min(timeoutMs || 12000, 12000) : timeoutMs;
+              return await callGeminiSingleModel({ systemPrompt, userParts, jsonMode, fastThinking, useGoogleSearch, key, mdl, timeoutMs: t });
             } catch (err) {
+              if (err?.timedOut && isFailover) geminiModelCooldown.set(mdl, Date.now() + 10 * 60 * 1000);
               if (!firstErr) firstErr = err;
               const isOverload =
                 err?.isRateLimit || err?.timedOut ||
@@ -5318,6 +5358,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             }
           }
           if (firstErr?.isRateLimit) markGeminiRateLimited();
+          if (firstErr?.isRateLimit && order.every((m) => (geminiModelCooldown.get(m) || 0) - Date.now() > 15 * 60 * 1000)) {
+            firstErr.isDailyQuota = true;
+            firstErr.cooldownUntil = Math.min(...order.map((m) => geminiModelCooldown.get(m) || 0));
+          }
           if (allRateLimited && firstErr?.isRateLimit) {
             const soonest = Math.min(...order.map((m) => geminiModelCooldown.get(m) || 0).filter((t) => t > Date.now()), Date.now() + 25000);
             geminiCooldownUntil = Math.max(geminiCooldownUntil, soonest);
@@ -6640,7 +6684,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               } catch (err) {
                 const msg = String(err?.message || err || '');
                 const transient = Boolean(err?.transient || isTransientGeminiError(err?.status, msg) || geminiCooldownUntil > Date.now());
-                if (transient) {
+                if (err?.isDailyQuota) {
+                  // 每日額度用完：不再重試，避免一直撞牆；會後可用精轉補上
+                  batchIds.forEach((id) => {
+                    const seg = state.meeting.segments.find((x) => x.id === id);
+                    if (seg && seg.translation === '翻譯中...') seg.translation = '';
+                  });
+                  renderTranscript();
+                } else if (transient) {
                   // Re-queue so translations are never stuck at "翻譯中..." during 503/429 spikes
                   const retryable = batchIds.filter((id) => {
                     const n = (transRetryCounts.get(id) || 0) + 1;
@@ -7468,7 +7519,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               } catch (err) {
                 const msg = String(err?.message || err || '');
                 const transient = Boolean(err?.transient || isTransientGeminiError(err?.status, msg) || geminiCooldownUntil > Date.now());
-                if (transient) {
+                if (err?.isDailyQuota) {
+                  // 每日額度用完：不再重試，避免一直撞牆；會後可用精轉補上
+                  batchIds.forEach((id) => {
+                    const seg = state.meeting.segments.find((x) => x.id === id);
+                    if (seg && seg.translation === '翻譯中...') seg.translation = '';
+                  });
+                  renderTranscript();
+                } else if (transient) {
                   const retryable = batchIds.filter((id) => {
                     const n = (transRetryCounts.get(id) || 0) + 1;
                     transRetryCounts.set(id, n);
@@ -14604,7 +14662,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.16';
+        const APP_CLIENT_VERSION = '3.8.17';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
