@@ -321,7 +321,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       #bm-dlg.open .bm-dlg-card { transform: none; }
       #bm-dlg .bm-dlg-icon { width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; background: color-mix(in srgb, var(--primary) 18%, transparent); }
       #bm-dlg h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
-      #bm-dlg p { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--muted-foreground); }
+      #bm-dlg p { white-space: pre-line; margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--muted-foreground); }
       #bm-dlg .bm-dlg-btns { display: flex; flex-direction: column; gap: 10px; }
       #bm-dlg .bm-dlg-btns button { min-height: 50px; border-radius: 14px; border: 0; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform .12s ease; }
       #bm-dlg .bm-dlg-btns button:active { transform: scale(.97); }
@@ -2341,6 +2341,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             optClaudeSonnet: 'Sonnet 5.5（較便宜）',
             optClaudeHaiku: 'Haiku 5.5（最便宜、最快）',
             backupAiSwitched: 'Gemini 暫時無法使用，已自動改用 {name}',
+            minutesQuotaTitle: 'AI 額度暫時用完',
+            minutesQuotaUntil: '今天的 Gemini 免費額度已用完，約 {time} 恢復。',
+            minutesQuotaBusy: 'Gemini 目前太忙或額度暫時用完，請過幾分鐘再試。',
+            minutesQuotaNoBackup: '想現在就產生：到「設定 → 進階 → 備援 AI」填一把 ChatGPT 或 Claude 金鑰，再按一次「產生會議紀錄」。長會議的逐字稿太長，Groq 免費版放不下。',
+            minutesQuotaBackupFailed: '備援 AI 也沒有成功（{err}）。長會議請用 ChatGPT 或 Claude，Groq 免費版放不下整場逐字稿。',
+            minutesQuotaSafe: '逐字稿都已保存，晚點再產生也不會遺失。',
+            minutesQuotaGoSettings: '去設定備援 AI',
             catchupAiFailedNote: 'AI 額度暫時用完，先列出最近幾句；可到設定填備援 AI，或稍後按重新整理。',
             backupAiKeyBad: '{name} 的 API Key 無效或沒有權限，請到設定檢查',
             backupAiTestNone: '請先填入至少一個備援 AI 的 API Key。',
@@ -2776,6 +2783,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             optClaudeSonnet: 'Sonnet 5.5 (cheaper)',
             optClaudeHaiku: 'Haiku 5.5 (cheapest, fastest)',
             backupAiSwitched: 'Gemini is unavailable for now, switched to {name}',
+            minutesQuotaTitle: 'AI quota used up for now',
+            minutesQuotaUntil: "Today's free Gemini quota is used up and resets around {time}.",
+            minutesQuotaBusy: 'Gemini is busy or out of quota for now. Try again in a few minutes.',
+            minutesQuotaNoBackup: 'To generate now, add a ChatGPT or Claude key under Settings → Advanced → Backup AI, then tap Generate again. Long meetings are too big for the free Groq tier.',
+            minutesQuotaBackupFailed: 'The backup AI did not succeed either ({err}). For long meetings use ChatGPT or Claude; the free Groq tier cannot take a whole transcript.',
+            minutesQuotaSafe: 'Your transcript is saved, so you can generate the minutes later.',
+            minutesQuotaGoSettings: 'Set up backup AI',
             catchupAiFailedNote: 'AI quota is used up for now, so here are the latest lines. Add a backup AI in Settings or refresh later.',
             backupAiKeyBad: 'The {name} API key is invalid or lacks access. Please check Settings.',
             backupAiTestNone: 'Enter at least one backup AI key first.',
@@ -5625,7 +5639,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           const userText = (userParts || []).map((p) => p.text).join('\n\n');
           const now = Date.now();
           const order = backupAiOrder();
-          const ready = order.filter((id) => (backupAiCooldown.get(id) || 0) <= now);
+          // Groq 免費版每分鐘只收約 8,000 tokens：很長的逐字稿（例如整場會議紀錄）直接交給下一家
+          const tooLongForGroq = userText.length + String(systemPrompt || '').length > 14000;
+          const ready = order.filter((id) => (backupAiCooldown.get(id) || 0) <= now && !(id === 'groq' && tooLongForGroq && order.length > 1));
           let lastErr = null;
           for (const id of ready.length ? ready : order.slice(0, 1)) {
             try {
@@ -6117,13 +6133,35 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 openQuestions: Array.isArray(parsed.openQuestions) ? parsed.openQuestions : [],
                 markdownBody: typeof parsed.markdownBody === 'string' ? parsed.markdownBody.trim() : '',
                 generatedAt: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }),
-                engine: `Gemini (${state.cfg.geminiModel})`,
+                engine: lastAiEngine === 'Gemini' ? `Gemini (${state.cfg.geminiModel})` : lastAiEngine,
               };
             }
             saveState();
             renderSummary();
             showNotice(isEn() ? 'AI meeting minutes updated!' : 'AI 會議紀錄已更新！');
           } catch (err) {
+            if (err?.isRateLimit || err?.isDailyQuota) {
+              // 額度用完：說清楚何時恢復、現在可以怎麼做，而不是只丟一行錯誤
+              const until = err.cooldownUntil ? new Date(err.cooldownUntil) : null;
+              const time = until ? `${String(until.getHours()).padStart(2, '0')}:${String(until.getMinutes()).padStart(2, '0')}` : '';
+              const hasBackup = hasBackupAiKey();
+              bmDialog({
+                icon: '⏳',
+                title: t('minutesQuotaTitle'),
+                message: [
+                  err.isDailyQuota && time ? t('minutesQuotaUntil', { time }) : t('minutesQuotaBusy'),
+                  hasBackup ? t('minutesQuotaBackupFailed', { err: String(err.message || err) }) : t('minutesQuotaNoBackup'),
+                  t('minutesQuotaSafe'),
+                ].join('\n\n'),
+                primary: t('minutesQuotaGoSettings'),
+                secondary: t('btnClose'),
+                onPrimary: () => {
+                  openSettings('audio');
+                  setTimeout(() => $('cfg-backup-ai-box')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+                },
+              });
+              return;
+            }
             showNotice((isEn() ? 'Minutes generation failed: ' : '會議紀錄生成失敗：') + (err.message || err), true);
           } finally {
             btn.disabled = false;
@@ -15231,7 +15269,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.24';
+        const APP_CLIENT_VERSION = '3.8.25';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
