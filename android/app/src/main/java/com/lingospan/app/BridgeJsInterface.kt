@@ -111,7 +111,7 @@ class BridgeJsInterface(
                             putExtra(Intent.EXTRA_SUBJECT, safeName)
                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
-                        activity.startActivity(Intent.createChooser(shareIntent, "分享或存入個人雲端"))
+                        activity.startActivity(Intent.createChooser(shareIntent, "分享"))
                     } else if (savedToDownloads) {
                         Toast.makeText(activity, "已存至「下載/LingoSpan/$safeName」", Toast.LENGTH_LONG).show()
                     } else {
