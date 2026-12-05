@@ -93,6 +93,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           if (window.AndroidBridge || q.has('app') || phone) {
             root.classList.add('bm-app');
             if (!window.AndroidBridge) root.classList.add('bm-browser');
+          } else {
+            root.classList.add('bm-web');
           }
           // Phones and the Android WebView cannot capture other apps' / tabs' audio: drop that option there.
           if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)) root.classList.add('bm-no-dual');
@@ -492,6 +494,247 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       .bm-fs-seg button { min-width: 44px; min-height: 36px; padding: 0 6px; border: 0; border-radius: 9px; background: transparent; color: var(--muted-foreground); font-size: 14px; font-weight: 600; cursor: pointer; }
       .bm-fs-seg button.on { background: var(--primary); color: var(--primary-foreground); }
       .bm-sheet-item .bm-sub { margin-left: auto; color: var(--muted-foreground); font-weight: 500; font-size: 14px; }
+    </style>
+    <style id="bm-web-design">
+      /* ================= 網頁版設計層（只套用在電腦／平板瀏覽器；App 不受影響） ================= */
+      html.bm-web body {
+        --background: #0a0d13; --content: #10141c; --card: #141922; --sidebar: #10141c;
+        --card-border: rgba(255,255,255,.065); --border: rgba(255,255,255,.10);
+        --foreground: #edf1f7; --muted-foreground: #8e98aa; --placeholder: #5f6a7d;
+        --primary: #3b82f6; --primary-foreground: #fff; --secondary: #1b212d; --secondary-foreground: #dfe5ee;
+        --link: #78b4ff; --success: #34c38f; --warning: #f5b83d; --error: #ef5f4c; --chart-1: #5aa2ff;
+        --surface-2: #19202b; --hover: rgba(255,255,255,.045);
+        --ring: color-mix(in srgb, var(--primary) 38%, transparent);
+        --shadow-1: 0 1px 0 rgba(255,255,255,.03) inset, 0 1px 2px rgba(0,0,0,.35), 0 8px 24px -12px rgba(0,0,0,.55);
+        --shadow-2: 0 1px 0 rgba(255,255,255,.04) inset, 0 24px 64px -16px rgba(0,0,0,.7);
+        --radius: 14px;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+        font-feature-settings: "cv11", "ss01";
+        letter-spacing: .005em;
+        background:
+          radial-gradient(1100px 520px at 12% -8%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 70%),
+          radial-gradient(900px 480px at 100% 0%, rgba(124, 92, 255, .07), transparent 70%),
+          var(--background);
+        background-attachment: fixed;
+      }
+      html.bm-web[data-theme="light"] body {
+        --background: #f4f6fa; --content: #ffffff; --card: #ffffff; --sidebar: #f7f9fc;
+        --card-border: rgba(15,23,42,.075); --border: rgba(15,23,42,.13);
+        --foreground: #0d1526; --muted-foreground: #5b667a; --placeholder: #9aa4b5;
+        --primary: #2563eb; --secondary: #f0f3f8; --secondary-foreground: #1c2638; --link: #2563eb;
+        --success: #12925c; --warning: #b7791f; --error: #d1432f; --chart-1: #2563eb;
+        --surface-2: #f6f8fb; --hover: rgba(15,23,42,.04);
+        --shadow-1: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px -14px rgba(15,23,42,.18);
+        --shadow-2: 0 24px 64px -18px rgba(15,23,42,.28);
+        background:
+          radial-gradient(1100px 520px at 12% -8%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 70%),
+          var(--background);
+      }
+      html.bm-web ::selection { background: color-mix(in srgb, var(--primary) 35%, transparent); }
+      html.bm-web * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--foreground) 18%, transparent) transparent; }
+
+      /* ---------- 頂部列：毛玻璃，兩列合成一個區塊 ---------- */
+      html.bm-web #app > header {
+        background: color-mix(in srgb, var(--background) 72%, transparent) !important;
+        -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
+        border-bottom: 1px solid var(--card-border) !important;
+        padding-top: 10px !important; padding-bottom: 10px !important;
+      }
+      html.bm-web #app > header > div { gap: 10px !important; }
+      html.bm-web .bm-logo { width: 38px !important; height: 38px !important; border-radius: 11px; box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--primary) 60%, transparent); }
+      html.bm-web #app > header .tracking-tight { font-size: 15px !important; letter-spacing: -.01em; }
+      html.bm-web #brand-subtitle { color: var(--muted-foreground) !important; font-weight: 500 !important; font-size: 12px !important; }
+      html.bm-web #bm-subbar {
+        background: color-mix(in srgb, var(--background) 55%, transparent) !important;
+        border-bottom: 1px solid var(--card-border) !important; padding-top: 10px !important; padding-bottom: 10px !important;
+      }
+      html.bm-web #meeting-title {
+        height: 38px; border-radius: 11px !important; font-size: 15px !important; font-weight: 600 !important;
+        background: transparent !important; border: 1px solid transparent !important; padding: 0 12px !important;
+        transition: background .15s, border-color .15s;
+      }
+      html.bm-web #meeting-title:hover { background: var(--hover) !important; }
+      html.bm-web #meeting-title:focus { background: var(--content) !important; border-color: var(--border) !important; box-shadow: 0 0 0 3px var(--ring); outline: none; }
+      html.bm-web #engine-badge { background: transparent !important; border-color: var(--card-border) !important; color: var(--muted-foreground) !important; padding: 4px 10px !important; font-weight: 500; }
+
+      /* ---------- 按鈕：統一高度、圓角、字重 ---------- */
+      html.bm-web :is(header, #bm-subbar, main, #settings-modal, footer) button:is(.rounded-lg, .rounded-md):not(.side-tab-btn):not(.mobile-tab-btn):not(.settings-tab-btn):not([data-source]):not([data-enhance]):not([data-edit-speaker]):not([data-lp-dir]) {
+        min-height: 34px; padding-left: 13px !important; padding-right: 13px !important;
+        border-radius: 10px !important; font-size: 13px !important; font-weight: 600 !important; line-height: 1.2;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .08s ease, color .15s ease;
+      }
+      html.bm-web :is(header, #bm-subbar, main, #settings-modal) button:active:not(:disabled) { transform: translateY(1px); }
+      /* 主要按鈕 */
+      html.bm-web :is(header, #bm-subbar, main, #settings-modal) button[class*="bg-[var(--primary)]"]:not(.side-tab-btn):not(.settings-tab-btn):not(.filter-btn),
+      html.bm-web #btn-start {
+        background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 88%, white), var(--primary)) !important;
+        color: #fff !important; border: 1px solid color-mix(in srgb, var(--primary) 70%, black) !important;
+        box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 6px 16px -8px color-mix(in srgb, var(--primary) 85%, transparent) !important;
+      }
+      html.bm-web :is(header, #bm-subbar, main, #settings-modal) button[class*="bg-[var(--primary)]"]:not(.side-tab-btn):not(.settings-tab-btn):not(.filter-btn):hover:not(:disabled),
+      html.bm-web #btn-start:hover { filter: brightness(1.07); opacity: 1 !important; }
+      /* 次要按鈕 */
+      html.bm-web :is(header, #bm-subbar, main, #settings-modal) button:is([class*="bg-[var(--secondary)]"], [class*="bg-[var(--content)]"], [class*="bg-[var(--card)]"]):not(.side-tab-btn):not(.settings-tab-btn):not(.filter-btn):not([data-source]):not([data-enhance]):not([data-edit-speaker]):not(#btn-catchup):not([data-lp-dir]) {
+        background: var(--secondary) !important; border: 1px solid var(--card-border) !important;
+        box-shadow: 0 1px 0 rgba(255,255,255,.03) inset;
+      }
+      html.bm-web :is(header, #bm-subbar, main, #settings-modal) button:is([class*="bg-[var(--secondary)]"], [class*="bg-[var(--content)]"], [class*="bg-[var(--card)]"]):not(.side-tab-btn):not(.settings-tab-btn):not(.filter-btn):not([data-source]):not([data-enhance]):not([data-edit-speaker]):not(#btn-catchup):not([data-lp-dir]):hover:not(:disabled) {
+        background: color-mix(in srgb, var(--secondary) 80%, var(--foreground) 8%) !important; border-color: var(--border) !important;
+      }
+      html.bm-web #btn-stop { background: var(--error) !important; color: #fff !important; border: 1px solid color-mix(in srgb, var(--error) 70%, black) !important; box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--error) 80%, transparent); }
+      html.bm-web #btn-settings { border-color: var(--card-border) !important; }
+      html.bm-web #timer-pill {
+        min-height: 34px; padding: 0 12px !important; border-radius: 10px !important; font-size: 13px !important;
+        background: var(--secondary) !important; border: 1px solid var(--card-border) !important; color: var(--foreground) !important; letter-spacing: .04em;
+      }
+      html.bm-web #btn-lang-toggle, html.bm-web #btn-theme-toggle { min-width: 34px; }
+      html.bm-web #header-history-count, html.bm-web #history-count { font-size: 11px !important; padding: 2px 6px !important; border-radius: 999px; font-family: inherit !important; font-weight: 700; }
+
+      /* 分神速覽：主打功能，黃字黑框、輕微底色 */
+      html.bm-web #btn-catchup {
+        background: color-mix(in srgb, #FFD60A 14%, transparent) !important; border: 1px solid color-mix(in srgb, #FFD60A 55%, transparent) !important;
+        box-shadow: 0 0 0 0 rgba(255,214,10,0); min-height: 34px; padding: 0 13px !important; border-radius: 10px !important; font-size: 13px !important;
+      }
+      html.bm-web #btn-catchup:hover { background: color-mix(in srgb, #FFD60A 22%, transparent) !important; box-shadow: 0 6px 18px -8px rgba(255,214,10,.55); }
+
+      /* ---------- 分段切換（收音模式、人聲加強、側欄分頁、設定分頁） ---------- */
+      html.bm-web #bm-subbar [role="group"], html.bm-web #pane-sidebar > div:first-child, html.bm-web #settings-modal .grid:has(> .settings-tab-btn) {
+        background: var(--secondary) !important; border: 1px solid var(--card-border) !important; border-radius: 12px !important; padding: 3px !important; gap: 2px;
+      }
+      html.bm-web #bm-subbar [role="group"] button, html.bm-web .side-tab-btn, html.bm-web .settings-tab-btn {
+        min-height: 30px; padding: 0 12px !important; border-radius: 9px !important; font-size: 12.5px !important; font-weight: 600 !important;
+        background: transparent !important; color: var(--muted-foreground) !important; border: 0 !important; transition: background .15s, color .15s, box-shadow .15s;
+      }
+      html.bm-web #bm-subbar [role="group"] button:hover, html.bm-web .side-tab-btn:hover, html.bm-web .settings-tab-btn:hover { color: var(--foreground) !important; }
+      html.bm-web #bm-subbar [role="group"] button[class*="bg-[var(--secondary)]"],
+      html.bm-web .side-tab-btn[class*="bg-[var(--primary)]"], html.bm-web .settings-tab-btn[class*="bg-[var(--primary)]"] {
+        background: var(--card) !important; color: var(--foreground) !important;
+        box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 0 0 1px var(--card-border) !important;
+      }
+      html.bm-web[data-theme="light"] #bm-subbar [role="group"] button[class*="bg-[var(--secondary)]"],
+      html.bm-web[data-theme="light"] .side-tab-btn[class*="bg-[var(--primary)]"], html.bm-web[data-theme="light"] .settings-tab-btn[class*="bg-[var(--primary)]"] { box-shadow: 0 1px 3px rgba(15,23,42,.12), 0 0 0 1px var(--card-border) !important; }
+
+      /* ---------- 篩選籤 ---------- */
+      html.bm-web .filter-btn, html.bm-web #speaker-filter-chips button {
+        min-height: 28px; padding: 0 11px !important; font-size: 12.5px !important; font-weight: 600 !important; border-radius: 999px !important;
+        background: transparent !important; border: 1px solid var(--card-border) !important; color: var(--muted-foreground) !important; transition: all .15s;
+      }
+      html.bm-web .filter-btn:hover, html.bm-web #speaker-filter-chips button:hover { color: var(--foreground) !important; border-color: var(--border) !important; }
+      html.bm-web .filter-btn[class*="bg-[var(--primary)]"], html.bm-web #speaker-filter-chips button[class*="bg-[var(--primary)]"] {
+        background: color-mix(in srgb, var(--primary) 16%, transparent) !important; color: var(--link) !important; border-color: color-mix(in srgb, var(--primary) 45%, transparent) !important;
+      }
+
+      /* ---------- 輸入框與下拉選單 ---------- */
+      html.bm-web :is(main, #settings-modal, #bm-subbar) :is(input[type="text"], input[type="password"], input:not([type]), select, textarea):not(#meeting-title) {
+        border-radius: 10px !important; background: var(--content) !important; border: 1px solid var(--border) !important;
+        font-size: 13px !important; transition: border-color .15s, box-shadow .15s;
+      }
+      html.bm-web :is(main, #settings-modal, #bm-subbar) :is(input[type="text"], input[type="password"], input:not([type]), select):not(#meeting-title) { min-height: 36px; padding-left: 12px !important; padding-right: 12px !important; }
+      html.bm-web :is(main, #settings-modal, #bm-subbar) :is(input, select, textarea):focus { outline: none !important; border-color: color-mix(in srgb, var(--primary) 65%, transparent) !important; box-shadow: 0 0 0 3px var(--ring) !important; }
+      html.bm-web ::placeholder { color: var(--placeholder) !important; }
+      html.bm-web #search-input { min-height: 30px !important; border-radius: 999px !important; padding-left: 14px !important; }
+
+      /* ---------- 卡片 ---------- */
+      html.bm-web main :is(#transcript-tools-card, #manual-form, #rescue-card, #gemini-setup-guide, #gemini-unlock-card),
+      html.bm-web #pane-sidebar > div:not(:first-child),
+      html.bm-web #pane-sidebar [id^="tab-"] > div.rounded-xl,
+      html.bm-web #empty-state > div {
+        border-radius: 18px !important; border: 1px solid var(--card-border) !important; background: var(--card) !important; box-shadow: var(--shadow-1);
+      }
+      html.bm-web #transcript-tools-card { padding: 12px !important; }
+      html.bm-web #transcript-tools-card > div + div { border-top-color: var(--card-border) !important; padding-top: 10px !important; margin-top: 10px !important; }
+
+      /* 首頁介紹卡 */
+      html.bm-web #empty-state > div:first-child {
+        position: relative; overflow: hidden; padding: 28px !important;
+        background:
+          radial-gradient(600px 240px at 0% 0%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%),
+          radial-gradient(500px 260px at 100% 100%, rgba(124, 92, 255, .12), transparent 70%),
+          var(--card) !important;
+        border-color: color-mix(in srgb, var(--primary) 22%, var(--card-border)) !important;
+      }
+      html.bm-web #empty-state > div:first-child h2, html.bm-web #empty-state > div:first-child h1 { font-size: 24px !important; letter-spacing: -.015em; line-height: 1.3; }
+      html.bm-web #empty-state h3, html.bm-web #empty-state .font-semibold { letter-spacing: -.005em; }
+      html.bm-web #empty-state > div:not(:first-child) { transition: transform .18s ease, border-color .18s ease; }
+      html.bm-web #empty-state > div:not(:first-child):hover { border-color: var(--border) !important; }
+      html.bm-web #empty-state .grid > div { border-radius: 16px !important; border: 1px solid var(--card-border) !important; background: var(--card) !important; box-shadow: var(--shadow-1); padding: 18px !important; transition: border-color .18s, transform .18s; }
+      html.bm-web #empty-state .grid > div:hover { border-color: var(--border) !important; transform: translateY(-1px); }
+      html.bm-web #btn-empty-start { min-height: 42px !important; padding: 0 22px !important; font-size: 14px !important; border-radius: 12px !important; }
+      html.bm-web #btn-empty-upload, html.bm-web #btn-empty-settings { min-height: 42px !important; border-radius: 12px !important; }
+
+      /* ---------- 逐字稿卡片 ---------- */
+      html.bm-web #transcript-list { gap: 12px !important; }
+      html.bm-web #transcript-list article {
+        border-radius: 16px !important; padding: 16px 18px 16px 22px !important;
+        background: var(--card) !important; border: 1px solid var(--card-border) !important; box-shadow: var(--shadow-1);
+        transition: border-color .18s ease, box-shadow .18s ease;
+      }
+      html.bm-web #transcript-list article:hover { border-color: var(--border) !important; }
+      html.bm-web #transcript-list article > span:first-child { width: 3px !important; top: 16px !important; bottom: 16px !important; left: 9px !important; border-radius: 3px !important; }
+      html.bm-web #transcript-list article [data-edit-speaker] {
+        background: transparent !important; padding: 2px 6px 2px 0 !important; font-size: 13px !important; font-weight: 700 !important; color: var(--foreground) !important; border-radius: 6px !important;
+      }
+      html.bm-web #transcript-list article [data-edit-speaker]:hover { color: var(--link) !important; }
+      html.bm-web #transcript-list article .font-mono { font-size: 12px !important; color: var(--placeholder) !important; letter-spacing: .02em; }
+      html.bm-web #transcript-list article p.text-xs, html.bm-web #transcript-list article p[class*="text-[var(--muted-foreground)]"] { font-size: 14px !important; line-height: 1.6 !important; }
+      html.bm-web #transcript-list article p[class*="text-[var(--foreground)]"] { font-size: 17px !important; line-height: 1.6 !important; font-weight: 500 !important; letter-spacing: .01em; }
+      html.bm-web #transcript-list article .pl-1\.5 { gap: 6px; }
+      /* 即時聽寫卡 */
+      html.bm-web #interim-card {
+        border-radius: 16px !important; border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent) !important;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 7%, var(--card)), var(--card)) !important;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 8%, transparent), var(--shadow-1); padding: 16px 18px !important;
+      }
+      html.bm-web #interim-badge { background: color-mix(in srgb, var(--primary) 16%, transparent) !important; color: var(--link) !important; font-weight: 700 !important; }
+      html.bm-web #interim-badge::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--error); margin-right: 6px; vertical-align: 1px; animation: recPulse 1.4s ease-in-out infinite; }
+      html.bm-web #interim-text { font-size: 14px !important; }
+      html.bm-web #interim-trans { font-size: 17px !important; }
+      html.bm-web .bm-tr-engine { font-size: 10.5px; padding: 3px 7px; }
+
+      /* ---------- 側欄 ---------- */
+      html.bm-web #pane-sidebar { gap: 14px !important; }
+      html.bm-web #pane-sidebar h2, html.bm-web #pane-sidebar h3 { letter-spacing: -.005em; }
+      html.bm-web #history-list > * { border-radius: 12px !important; transition: background .15s, border-color .15s; }
+      html.bm-web #history-list > *:hover { background: var(--hover) !important; }
+
+      /* ---------- 設定視窗與彈窗 ---------- */
+      html.bm-web :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) {
+        background: rgba(5, 8, 13, .55) !important; -webkit-backdrop-filter: blur(10px) saturate(120%); backdrop-filter: blur(10px) saturate(120%);
+      }
+      html.bm-web :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) > div {
+        border-radius: 22px !important; border: 1px solid var(--card-border) !important; box-shadow: var(--shadow-2) !important; background: var(--card) !important;
+      }
+      html.bm-web #settings-modal > div > div:first-child { padding: 18px 20px !important; }
+      html.bm-web #settings-modal > div > div:first-child h2, html.bm-web #settings-modal > div > div:first-child h3 { font-size: 18px !important; letter-spacing: -.01em; }
+      html.bm-web #settings-modal [id^="settings-pane-"] > div, html.bm-web #settings-modal [id^="cfg-"][id$="-box"] {
+        border-radius: 16px !important; background: var(--surface-2) !important; border: 1px solid var(--card-border) !important;
+      }
+      html.bm-web #settings-modal label.font-semibold, html.bm-web #settings-modal p.font-semibold { font-size: 13px !important; }
+
+      /* ---------- 通知列 ---------- */
+      html.bm-web #notice-banner {
+        position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 60; width: min(640px, calc(100vw - 32px));
+        border-radius: 14px; border: 1px solid var(--border) !important; box-shadow: var(--shadow-2); padding: 12px 16px !important; font-size: 13px !important;
+        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      }
+      html.bm-web #notice-banner > div { max-width: none !important; }
+
+      /* ---------- 頁尾 ---------- */
+      html.bm-web footer { border-top-color: var(--card-border) !important; color: var(--placeholder) !important; padding-top: 16px !important; padding-bottom: 16px !important; }
+
+      /* ---------- 線條圖示（取代 emoji） ---------- */
+      html.bm-web .bm-ic { width: 15px; height: 15px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: -2px; margin-right: 6px; }
+      html.bm-web :is(button, a) .bm-ic { margin-right: 0; }
+      html.bm-web :is(.settings-tab-btn, .side-tab-btn) .bm-ic { margin-right: 6px; }
+      html.bm-web #btn-catchup .bm-ic { fill: #FFD60A; stroke: #000; stroke-width: 1.4; }
+
+      @media (max-width: 1023px) {
+        html.bm-web #notice-banner { top: auto; bottom: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html.bm-web * { transition: none !important; }
+      }
     </style>
   </head>
   <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 overflow-x-hidden">
@@ -15269,7 +15512,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.25';
+        const APP_CLIENT_VERSION = '3.8.26';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
@@ -15837,5 +16080,106 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       })();
     
     </script>
-  </body>
+  <script id="bm-web-icons">
+  // 網頁版：把按鈕與標題前的 emoji 換成一致的線條圖示（App 版維持原樣）
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('bm-web')) return;
+    var P = {
+      globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+      pip: '<rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>',
+      zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+      upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+      sort: '<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/>',
+      message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+      help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+      moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+      sparkles: '<path d="M12 3l1.9 5.8 5.8 1.9-5.8 1.9L12 18.5l-1.9-5.9L4.3 10.7l5.8-1.9z"/><path d="M19 3v4M21 5h-4"/>',
+      folder: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2z"/>',
+      mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+      book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+      sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+      key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+      target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+      pin: '<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+      clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+      save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+      trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+      refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',
+      speaker: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+      edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+      phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+      bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+      lifebuoy: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/>',
+      inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+    };
+    var MAP = {
+      '🌍': 'globe', '🌐': 'globe', '📺': 'monitor', '🪟': 'pip', '⚡': 'zap', '⬇': 'download', '⬆': 'upload', '📤': 'upload', '📥': 'inbox',
+      '💬': 'message', '🕒': 'clock', '🕑': 'clock', '⏱': 'clock', '❓': 'help', '🌙': 'moon', '☀': 'sun', '🔆': 'sun', '✨': 'sparkles', '✦': 'sparkles',
+      '📂': 'folder', '📁': 'folder', '🗂': 'folder', '🎙': 'mic', '👥': 'users', '📖': 'book', '📄': 'file', '🔒': 'lock', '🛠': 'wrench', '⚙': 'sliders',
+      '🔑': 'key', '🎯': 'target', '📌': 'pin', '📋': 'clipboard', '💾': 'save', '🗑': 'trash', '🔄': 'refresh', '🔊': 'speaker', '✏': 'edit',
+      '🛡': 'shield', '📱': 'phone', '📲': 'phone', '💡': 'bulb', '🆘': 'lifebuoy',
+    };
+    var BY_ID = { 'btn-sort-order': 'sort' };
+    var SCOPE = '#app > header, #bm-subbar, #transcript-tools-card, #pane-sidebar, #empty-state, #manual-form, #settings-modal, #catchup-modal, #guide-modal, #rescue-card';
+    var RE = /^\s*([☀-➿⬀-⯿✦]|[\uD83C-\uD83E][\uDC00-\uDFFF])️?\s*/;
+    function svg(name) {
+      return '<svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true">' + P[name] + '</svg>';
+    }
+    function fix(el) {
+      // 只處理「第一個子節點是文字、開頭是 emoji」的按鈕／標題／小標籤
+      var tn = el.firstChild;
+      while (tn && tn.nodeType === 3 && !tn.nodeValue.trim()) tn = tn.nextSibling;
+      if (!tn) return;
+      if (tn.nodeType === 1 && tn.tagName === 'SPAN' && tn.children.length === 0 && RE.test(tn.textContent) && tn.textContent.trim().length <= 3) {
+        var m0 = tn.textContent.match(RE); var n0 = BY_ID[el.id] || MAP[m0[1]];
+        if (n0) { tn.outerHTML = svg(n0); }
+        return;
+      }
+      if (tn.nodeType !== 3) return;
+      var m = tn.nodeValue.match(RE);
+      if (!m) return;
+      var name = BY_ID[el.id] || MAP[m[1]];
+      if (!name) return;
+      tn.nodeValue = tn.nodeValue.slice(m[0].length);
+      var holder = document.createElement('span');
+      holder.innerHTML = svg(name);
+      el.insertBefore(holder.firstChild, tn);
+    }
+    var pending = false;
+    function run() {
+      pending = false;
+      document.querySelectorAll(SCOPE).forEach(function (scope) {
+        scope.querySelectorAll('button, label, h2, h3, h4, summary, a, [data-i18n], .font-semibold, .font-bold').forEach(fix);
+        scope.querySelectorAll('span[aria-hidden="true"]').forEach(function (sp) {
+          if (sp.children.length || sp.id) return;
+          var t = sp.textContent.trim(); var mm = t.match(RE);
+          if (mm && mm[0].trim() === t && MAP[mm[1]]) sp.outerHTML = svg(MAP[mm[1]]);
+        });
+      });
+      // 主題鈕：月亮／太陽
+      var ti = document.getElementById('theme-toggle-icon');
+      if (ti && !ti.querySelector('svg')) {
+        var tName = /☀|🔆/.test(ti.textContent) ? 'sun' : /🖥|💻/.test(ti.textContent) ? 'monitor' : 'moon';
+        ti.innerHTML = svg(tName);
+      }
+    }
+    function schedule() { if (!pending) { pending = true; requestAnimationFrame(run); } }
+    function start() {
+      run();
+      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
+</body>
 </html>
