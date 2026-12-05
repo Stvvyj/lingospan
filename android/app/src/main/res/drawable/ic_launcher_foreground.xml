@@ -6,7 +6,7 @@
     android:viewportWidth="1024"
     android:viewportHeight="1024">
     <!-- LingoSpan mark: two language nodes joined by an arch over a voice waveform (safe zone ≈ center 66/108) -->
-    <group android:scaleX="0.72" android:scaleY="0.72" android:pivotX="512" android:pivotY="560" android:translateY="-48">
+    <group android:scaleX="0.72" android:scaleY="0.72" android:pivotX="512" android:pivotY="560" android:translateY="-72">
         <path android:pathData="M232,700 C232,312 792,312 792,700"
             android:strokeWidth="84" android:strokeLineCap="round" android:fillColor="#00000000">
             <aapt:attr name="android:strokeColor">
