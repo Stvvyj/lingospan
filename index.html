@@ -324,6 +324,12 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       html.bm-app #bm-dlg { align-items: flex-end; padding: 0; }
       html.bm-app #bm-dlg .bm-dlg-card { max-width: none; border-radius: 26px 26px 0 0; border-width: 1px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateY(105%); }
       html.bm-app #bm-dlg.open .bm-dlg-card { transform: none; }
+      /* 語音引擎連線燈號：黃燈連線中、綠燈已連線 */
+      .engine-link-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: var(--border); }
+      .engine-link-dot[data-state="off"] { display: none; }
+      .engine-link-dot[data-state="connecting"] { background: #F5B301; animation: bm-link-pulse 1s ease-in-out infinite; }
+      .engine-link-dot[data-state="ok"] { background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.22); }
+      @keyframes bm-link-pulse { 50% { opacity: .35; } }
       html.bm-app #presentation-overlay { display: flex !important; opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s linear 0s; }
       html.bm-app #presentation-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility 0s linear .28s; }
       html.bm-app #bm-rename { display: flex !important; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .26s ease, visibility 0s linear .26s; }
@@ -603,6 +609,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 </div>
               </div>
               <div class="flex items-center gap-1">
+                <span id="engine-link-dot" class="engine-link-dot" data-state="off" aria-hidden="true"></span>
                 <span data-i18n="meterMic">收音</span>
                 <div class="w-10 h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
                   <div id="meter-mic-bar" class="h-full bg-[var(--success)] rounded-full transition-all duration-75" style="width: 0%"></div>
@@ -6793,7 +6800,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 if (msg.setupComplete) {
                   setupDone = true;
                   flushPreConnectBuffer();
-                  showNotice(`Gemini 3.5 Transcribe Live 已連線（低延遲逐句即時翻譯＋即時聲紋校對＋${Math.min(300, state.glossary.length)} 筆術語）！`);
+                  setEngineLink('ok');
                   // Planned session refresh: wait for a pause in speech so no word is cut off mid-utterance
                   refreshTimer = setTimeout(() => refreshWhenQuiet(45000), 9 * 60 * 1000);
                   return;
@@ -6886,8 +6893,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               }
               if (ev.code === 1007 || ev.code === 1008) {
                 running = false;
+                setEngineLink('off');
                 showNotice(
-                  `Gemini 3.5 Transcribe Live 拒絕連線 (${ev.code}${ev.reason ? '：' + ev.reason : ''})，請於設定切換為「Gemini 智慧斷句（16kHz 無損 WAV）」模式即可使用。`,
+                  (/api key/i.test(String(ev.reason || '')) ? '語音引擎連線失敗：API Key 可能不正確，請到「設定 → 基本」重新貼上並測試。' : '語音引擎連線失敗，請到「設定 → 進階」把辨識引擎換成「Gemini 分段辨識」再試一次。'),
                   true
                 );
                 return;
@@ -7189,7 +7197,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 if (msg.setupComplete) {
                   setupDone = true;
                   flushPreConnectBuffer();
-                  showNotice('Gemini Live 同步口譯已連線（防早斷句＋續連緩衝防漏字＋繁體中文輸出）！');
+                  setEngineLink('ok');
                   refreshTimer = setTimeout(() => {
                     if (running && ws) {
                       commitTurn();
@@ -7249,8 +7257,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               }
               if (ev.code === 1007 || ev.code === 1008) {
                 running = false;
+                setEngineLink('off');
                 showNotice(
-                  `Gemini Live 拒絕連線 (${ev.code}${ev.reason ? '：' + ev.reason : ''})。建議於設定改切「Gemini 智慧斷句（16kHz 無損 WAV）」模式，準確度更高。`,
+                  (/api key/i.test(String(ev.reason || '')) ? '語音引擎連線失敗：API Key 可能不正確，請到「設定 → 基本」重新貼上並測試。' : '語音引擎連線失敗，請到「設定 → 進階」把辨識引擎換成「Gemini 分段辨識」再試一次。'),
                   true
                 );
                 return;
@@ -7698,10 +7707,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 }
               }, 10000);
 
-              const hasGem = Boolean(String(state.cfg.geminiApiKey || '').trim());
-              showNotice(
-                `Soniox STT v6 已連線（原生多人語者分離＋${vocabTerms.length} 筆術語強化${hasGem ? '＋Gemini 即時繁中翻譯' : '｜純原文逐字稿模式'}）！`
-              );
+              setEngineLink('ok');
             };
 
             ws.onmessage = (ev) => {
@@ -8047,11 +8053,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 }
               }, 7000);
 
-              const hasGem = Boolean(String(state.cfg.geminiApiKey || '').trim());
-              const langTag = state.cfg.deepgramLang || 'multi';
-              showNotice(
-                `Deepgram Nova-3 已連線（語言：${langTag}｜原生多人語者分離${useKeyterms ? '＋術語 Keyterms' : ''}${hasGem ? '＋Gemini 即時繁中翻譯' : '｜純原文逐字稿模式'}）！`
-              );
+              setEngineLink('ok');
             };
 
             ws.onmessage = (ev) => {
@@ -8215,7 +8217,17 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           };
         }
 
+        let engineLinkState = 'off';
+        function setEngineLink(next) {
+          engineLinkState = next;
+          const dot = document.getElementById('engine-link-dot');
+          if (!dot) return;
+          dot.dataset.state = next;
+          dot.title = next === 'ok' ? (isEn() ? 'Connected' : '已連線') : next === 'connecting' ? (isEn() ? 'Connecting…' : '連線中…') : '';
+        }
+
         async function startSession(overrideSource, opts = {}) {
+          setEngineLink('off');
           if (overrideSource) state.cfg.captureSource = overrideSource;
           if (state.cfg.captureSource !== 'mic' && state.cfg.captureSource !== 'dual') {
             state.cfg.captureSource = 'mic';
@@ -8446,7 +8458,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                       : state.cfg.sttMode === 'gemini-audio'
                         ? `智慧斷句 16kHz WAV (${state.cfg.geminiModel})`
                         : 'Web Speech';
-            showNotice(`已啟動即時錄音｜引擎：${modeTag}｜收音：${enhTag}｜已啟用即時發言者辨識`);
+            void modeTag; void enhTag;
+            // 不再跳出技術性的「已連線」通知，改由「收音」旁的燈號表示：黃燈連線中、綠燈已連線
+            if (engineLinkState !== 'ok') {
+              setEngineLink(['gemini-transcribe-live', 'gemini-live', 'soniox-live', 'deepgram-live'].includes(state.cfg.sttMode) ? 'connecting' : 'ok');
+            }
           } catch (err) {
             await stopStreams();
             const raw = String(err?.message || err || '');
@@ -8492,7 +8508,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         function startWebSpeech() {
           const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
           if (!Ctor) {
-            showNotice('此瀏覽器不支援 Web Speech API，請改用「Gemini Live」或「Gemini 智慧斷句」模式。', true);
+            showNotice('此瀏覽器不支援 Web Speech API，請到「設定 → 進階」改用其他辨識引擎。', true);
             return;
           }
           wsBufferedFinal = '';
@@ -14560,7 +14576,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.14';
+        const APP_CLIENT_VERSION = '3.8.15';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
