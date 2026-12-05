@@ -71,7 +71,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 .focus\:bg-\[var\(--content\)\]:focus{background-color:var(--content)}.focus\:border-\[var\(--primary\)\]:focus{border-color:var(--primary)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}
 @media (min-width:640px){.sm\:inline{display:inline}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:w-auto{width:auto}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:w-40{width:10rem}}
 @media (min-width:1024px){.lg\:flex{display:flex}.lg\:inline-flex{display:inline-flex}.lg\:grid{display:grid}.lg\:hidden{display:none}.lg\:grid-cols-\[minmax\(0\,1fr\)_390px\]{grid-template-columns:minmax(0,1fr) 390px}}
-    </style>
+          .bm-tr-engine { font-size: 10px; line-height: 1; font-weight: 700; padding: 3px 6px; border-radius: 999px; letter-spacing: .02em; }
+      .bm-tr-engine[data-engine="soniox"] { background: rgba(10, 132, 255, .14); color: #0A84FF; }
+      .bm-tr-engine[data-engine="gemini"] { background: rgba(175, 82, 222, .14); color: #AF52DE; }
+</style>
     <script id="bm-app-detect">
       (function () {
         try {
@@ -1213,6 +1216,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                   </select>
                 </div>
               <div class="space-y-1">
+                <label for="cfg-translate-engine" data-i18n="cfgTranslateEngineLabel" class="font-semibold block">翻譯引擎</label>
+                <select id="cfg-translate-engine" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+                  <option value="gemini" data-i18n="optTrEngineGemini">Gemini（可套用詞彙表與語氣，較慢）</option>
+                  <option value="soniox" data-i18n="optTrEngineSoniox">Soniox 內建翻譯（較快，跟字幕一起出來）</option>
+                </select>
+                <p data-i18n="cfgTranslateEngineHint" class="m-0 text-[var(--muted-foreground)] leading-relaxed">只在辨識引擎是 Soniox 時有效。會議中可以隨時切換來比較，每張卡片時間旁會標示是哪個引擎翻的。</p>
+              </div>
+              <div class="space-y-1">
                 <label for="cfg-gemini-model" data-i18n="cfgGeminiModelLabel" class="text-[var(--muted-foreground)] block">Gemini 模型</label>
               <div class="flex gap-2">
                 <select id="cfg-gemini-model" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
@@ -2265,6 +2276,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgPassHint: '密碼不會存於本機；忘記密碼時可點擊上方「清除本機金鑰」重新輸入 API Key。',
             cfgKeySecurityDesc: '金鑰一律加密保存，只會直接傳給對應的 AI 服務，不經其他伺服器。',
             cfgSttModeLabel: '語音辨識引擎',
+            cfgTranslateEngineLabel: '翻譯引擎',
+            optTrEngineGemini: 'Gemini（可套用詞彙表與語氣，較慢）',
+            optTrEngineSoniox: 'Soniox 內建翻譯（較快，跟字幕一起出來）',
+            cfgTranslateEngineHint: '只在辨識引擎是 Soniox 時有效。會議中可以隨時切換來比較，每張卡片時間旁會標示是哪個引擎翻的。',
+            trEngineSwitched: '翻譯引擎已切換為 {name}，從下一句開始生效',
             optSttGeminiLive: 'Gemini 即時聽寫＋翻譯',
             optSttSoniox: 'Soniox（擅長中英夾雜、區分發言者）',
             optSttDeepgram: 'Deepgram（可區分發言者）',
@@ -2682,6 +2698,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgPassHint: 'Passphrase is never saved locally. If forgotten, click "Clear Local Keys" above to reset.',
             cfgKeySecurityDesc: 'Keys are always stored encrypted and sent only to the AI service they belong to.',
             cfgSttModeLabel: 'Speech engine',
+            cfgTranslateEngineLabel: 'Translation engine',
+            optTrEngineGemini: 'Gemini (uses glossary and tone, slower)',
+            optTrEngineSoniox: 'Soniox built-in (faster, arrives with captions)',
+            cfgTranslateEngineHint: 'Only applies when the speech engine is Soniox. You can switch during a meeting to compare; a tag next to each card\'s time shows which engine translated it.',
+            trEngineSwitched: 'Translation engine switched to {name}, starting with the next sentence',
             optSttGeminiLive: 'Gemini live transcription + translation',
             optSttSoniox: 'Soniox (mixed languages, speaker labels)',
             optSttDeepgram: 'Deepgram (speaker labels)',
@@ -7607,6 +7628,46 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         }
 
         // ---------- Soniox Real-Time STT v6 WebSocket (Native Speaker Diarization + Best ZH/EN Code-Switching) ----------
+        // ---------- 簡體 → 台灣繁體（Soniox 翻成中文時可能是簡體）----------
+        // 字元與台灣用語對照取自 OpenCC（Apache-2.0, https://github.com/BYVoid/OpenCC），並修正台灣常見誤轉
+        const toTaiwanTraditional = (() => {
+          const PAIRS = "里裡㐷傌㐹㑶㐽偑㑇㑳㑈倲㑔㑯㑩儸㓆𠗣㓥劏㓰劃㔉劚㖊噚㖞喎㘎㘚㚯㜄㛀媰㛟𡞵㛠𡢃㛣㜏㛤孋㛿𡠹㟆㠏㟜𡾱㟥嵾㡎幓㤘㥮㤽懤㥪慺㧏掆㧐㩳㧑撝㧟擓㧰擽㨫㩜㭎棡㭏椲㭣𣙎㭤樢㭴樫㱩殰㱮殨㲿瀇㳔濧㳕灡㳠澾㳡濄㳢𣾷㳽瀰㴋潚㶉鸂㶶燶㶽煱㺍獱㻅璯㻏𤫩㻘𤪺䀥䁻䁖瞜䂵碽䃅磾䅉稏䅟穇䅪𥢢䇲筴䉤籔䌶䊷䌷紬䌸縳䌹絅䌺䋙䌻䋚䌼綐䌽綵䌾䋻䌿䋹䍀繿䍁繸䍠䍦䎬䎱䏝膞䑽𦪙䓓薵䓕薳䓖藭䓨罃䗖螮䘛𧝞䘞𧜗䙊𧜵䙌䙡䙓襬䜣訢䜤鿁䜥𧩙䜧䜀䜩讌䝙貙䞌𧵳䞍䝼䞎𧶧䞐賰䟢躎䢀𨊰䢁𨊸䢂𨋢䥺釾䥽鏺䥾䥱䥿𨯅䦀𨦫䦁𨧜䦂䥇䦃鐯䦅鐥䦆钁䦶䦛䦷䦟䩄靦䭪𩞯䯃𩣑䯄騧䯅䯀䲝䱽䲞𩶘䲟鮣䲠鰆䲡鰌䲢鰧䲣䱷䴓鳾䴔鵁䴕鴷䴖鶄䴗鶪䴘鷉䴙鸊䶮龑万萬与與丑醜专專业業丛叢东東丝絲丢丟两兩严嚴丧喪个個丰豐临臨为為丽麗举舉么麼义義乌烏乐樂乔喬习習乡鄉书書买買乱亂争爭于於亏虧云雲亘亙亚亞产產亩畝亲親亵褻亸嚲亿億仅僅仆僕从從仑侖仓倉仪儀们們价價众眾优優伙夥会會伛傴伞傘伟偉传傳伡俥伣俔伤傷伥倀伦倫伧傖伪偽伫佇体體余餘佣傭佥僉侠俠侣侶侥僥侦偵侧側侨僑侩儈侪儕侬儂侭儘俣俁俦儔俨儼俩倆俪儷俫倈俭儉债債倾傾偬傯偻僂偾僨偿償傤儎傥儻傧儐储儲傩儺儿兒兑兌兖兗党黨兰蘭关關兴興兹茲养養兽獸冁囅内內冈岡册冊写寫军軍农農冯馮冲衝决決况況冻凍净淨凄悽凉涼减減凑湊凛凜几幾凤鳳凫鳧凭憑凯凱凶兇击擊凿鑿刍芻划劃刘劉则則刚剛创創删刪别別刬剗刭剄刹剎刽劊刾㓨刿劌剀剴剂劑剐剮剑劍剥剝剧劇劝勸办辦务務劢勱动動励勵劲勁劳勞势勢勋勳勚勩匀勻匦匭匮匱区區医醫华華协協单單卖賣占佔卢盧卤滷卧臥卫衛却卻卺巹厂廠厅廳历歷厉厲压壓厌厭厍厙厐龎厕廁厘釐厢廂厣厴厦廈厨廚厩廄厮廝县縣叁叄参參叆靉叇靆双雙发發变變叙敘叠疊叶葉号號叹嘆叽嘰吁籲后後吓嚇吕呂吗嗎吨噸听聽启啟吴吳呐吶呒嘸呓囈呕嘔呖嚦呗唄员員呙咼呛嗆呜嗚咏詠咙嚨咛嚀咝噝咤吒咨諮咸鹹响響哑啞哒噠哓嘵哔嗶哕噦哗譁哙噲哜嚌哝噥哟喲唛嘜唝嗊唠嘮唡啢唢嗩唤喚啧嘖啬嗇啭囀啮齧啯嘓啰囉啴嘽啸嘯喷噴喽嘍喾嚳嗫囁嗳噯嘘噓嘤嚶嘱囑噜嚕嚣囂团團园園囱囪围圍囵圇国國图圖圆圓圣聖圹壙场場坏壞块塊坚堅坛壇坜壢坝壩坞塢坟墳坠墜垄壟垅壠垆壚垒壘垦墾垩堊垫墊垭埡垯墶垱壋垲塏垴堖埘塒埙壎埚堝堑塹堕墮塆壪墙牆壮壯声聲壳殼壶壺壸壼处處备備复複够夠头頭夸誇夹夾夺奪奁奩奂奐奋奮奖獎奥奧妆妝妇婦妈媽妩嫵妪嫗妫媯姗姍姹奼娄婁娅婭娆嬈娇嬌娈孌娱娛娲媧娴嫻婳嫿婴嬰婵嬋婶嬸媪媼媭嬃嫒嬡嫔嬪嫱嬙嬷嬤孙孫学學孪孿宁寧宝寶实實宠寵审審宪憲宫宮宽寬宾賓寝寢对對寻尋导導寿壽将將尔爾尘塵尝嘗尧堯尴尷尸屍尽盡层層屃屓屉屜届屆属屬屡屢屦屨屿嶼岁歲岂豈岖嶇岗崗岘峴岚嵐岛島岩巖岭嶺岳嶽岽崬岿巋峃嶨峄嶧峡峽峣嶢峤嶠峥崢峦巒崂嶗崃崍崄嶮崭嶄嵘嶸嵚嶔嵝嶁巅巔巩鞏巯巰币幣帅帥师師帏幃帐帳帘簾帜幟带帶帧幀帮幫帱幬帻幘帼幗幂冪并並广廣庄莊庆慶庐廬庑廡库庫应應庙廟庞龐废廢庼廎廪廩开開异異弃棄弑弒张張弥彌弪弳弯彎弹彈强強归歸当當录錄彟彠彦彥彨彲彻徹征徵径徑徕徠忆憶忏懺忧憂忾愾怀懷态態怂慫怃憮怄慪怅悵怆愴怜憐总總怼懟怿懌恋戀恒恆恳懇恶惡恸慟恹懨恺愷恻惻恼惱恽惲悦悅悫愨悬懸悭慳悮悞悯憫惊驚惧懼惨慘惩懲惫憊惬愜惭慚惮憚惯慣愠慍愤憤愦憒愿願慑懾慭憖懑懣懒懶懔懍戆戇戋戔戏戲戗戧战戰戬戩戯戱户戶扑撲执執扩擴扪捫扫掃扬揚扰擾抚撫抛拋抟摶抠摳抡掄抢搶护護报報担擔拟擬拢攏拣揀拥擁拦攔拧擰拨撥择擇挂掛挚摯挛攣挜掗挝撾挞撻挟挾挠撓挡擋挢撟挣掙挤擠挥揮挦撏捝挩捞撈损損捡撿换換捣搗据據掳擄掴摑掷擲掸撣掺摻掼摜揽攬揾搵揿撳搀攙搁擱搂摟搄揯搅攪携攜摄攝摅攄摆擺摇搖摈擯摊攤撄攖撑撐撵攆撷擷撸擼撺攛擜㩵擞擻攒攢敌敵敚敓敛斂敩斆数數斋齋斓斕斗鬥斩斬断斷无無旧舊时時旷曠旸暘昙曇昵暱昼晝昽曨显顯晋晉晒曬晓曉晔曄晕暈晖暉暂暫暅𣈶暧曖术術朴樸机機杀殺杂雜权權杠槓条條来來杨楊杩榪杰傑极極构構枞樅枢樞枣棗枥櫪枧梘枨棖枪槍枫楓枭梟柜櫃柠檸柽檉栀梔栅柵标標栈棧栉櫛栊櫳栋棟栌櫨栎櫟栏欄树樹栖棲样樣栾欒桠椏桡橈桢楨档檔桤榿桥橋桦樺桧檜桨槳桩樁桪樳梦夢梼檮梾棶梿槤检檢棁梲棂欞椁槨椝槼椟櫝椠槧椢槶椤欏椫樿椭橢椮槮楼樓榄欖榅榲榇櫬榈櫚榉櫸榝樧槚檟槛檻槟檳槠櫧横橫樯檣樱櫻橥櫫橱櫥橹櫓橼櫞檩檁欢歡欤歟欧歐歼殲殁歿殇殤残殘殒殞殓殮殚殫殡殯殴毆毁毀毂轂毕畢毙斃毡氈毵毿毶𣯶氇氌气氣氢氫氩氬氲氳汇匯汉漢汤湯汹洶沄澐沟溝没沒沣灃沤漚沥瀝沦淪沧滄沨渢沩溈沪滬泞濘泪淚泶澩泷瀧泸瀘泺濼泻瀉泼潑泽澤泾涇洁潔洒灑洼窪浃浹浅淺浆漿浇澆浈湞浉溮浊濁测測浍澮济濟浏瀏浐滻浑渾浒滸浓濃浔潯浕濜涂塗涌湧涚涗涛濤涝澇涞淶涟漣涠潿涡渦涢溳涣渙涤滌润潤涧澗涨漲涩澀淀澱渊淵渌淥渍漬渎瀆渐漸渑澠渔漁渖瀋渗滲温溫游遊湾灣湿溼溁濚溃潰溅濺溆漵溇漊滗潷滚滾滞滯滟灩滠灄满滿滢瀅滤濾滥濫滦灤滨濱滩灘滪澦潆瀠潇瀟潋瀲潍濰潜潛潴瀦澛瀂澜瀾濑瀨濒瀕灏灝灭滅灯燈灵靈灾災灿燦炀煬炉爐炖燉炜煒炝熗点點炼煉炽熾烁爍烂爛烃烴烛燭烟煙烦煩烧燒烨燁烩燴烫燙烬燼热熱焕煥焖燜焘燾煴熅熏燻爱愛爷爺牍牘牦犛牵牽牺犧犊犢状狀犷獷犸獁犹猶狈狽狝獮狞獰独獨狭狹狮獅狯獪狰猙狱獄狲猻猃獫猎獵猕獼猡玀猪豬猫貓猬蝟献獻獭獺玑璣玙璵玚瑒玛瑪玮瑋环環现現玱瑲玺璽珐琺珑瓏珰璫珲琿琎璡琏璉琐瑣琼瓊瑶瑤瑷璦瑸璸璎瓔瓒瓚瓮甕瓯甌电電画畫畅暢畴疇疖癤疗療疟瘧疠癘疡瘍疬癧疭瘲疮瘡疯瘋疱皰疴痾痈癰痉痙痒癢痖瘂痨癆痪瘓痫癇瘅癉瘆瘮瘗瘞瘘瘻瘪癟瘫癱瘾癮瘿癭癞癩癣癬癫癲皑皚皱皺皲皸盏盞盐鹽监監盖蓋盗盜盘盤眍瞘眦眥眬矓睁睜睐睞睑瞼瞆瞶瞒瞞瞩矚矫矯矶磯矾礬矿礦砀碭码碼砖磚砗硨砚硯砜碸砺礪砻礱砾礫础礎硁硜硕碩硖硤硗磽硙磑硚礄确確硵磠碍礙碛磧碜磣碱鹼礼禮祃禡祎禕祢禰祯禎祷禱祸禍禀稟禄祿禅禪离離秃禿秆稈种種积積称稱秽穢秾穠稆穭税稅稣穌稳穩穑穡穞穭穷窮窃竊窍竅窎窵窑窯窜竄窝窩窥窺窦竇窭窶竖豎竞競笃篤笋筍笔筆笕筧笺箋笼籠笾籩筑築筚篳筛篩筜簹筝箏筹籌筼篔签簽筿篠简簡箓籙箦簀箧篋箨籜箩籮箪簞箫簫篑簣篓簍篮籃篯籛篱籬簖籪籁籟籴糴类類籼秈粜糶粝糲粤粵粪糞粮糧糁糝糇餱糍餈紧緊絷縶緼縕縆緪纟糹纠糾纡紆红紅纣紂纤纖纥紇约約级級纨紈纩纊纪紀纫紉纬緯纭紜纮紘纯純纰紕纱紗纲綱纳納纴紝纵縱纶綸纷紛纸紙纹紋纺紡纻紵纼紖纽紐纾紓线線绀紺绁紲绂紱练練组組绅紳细細织織终終绉縐绊絆绋紼绌絀绍紹绎繹经經绐紿绑綁绒絨结結绔絝绕繞绖絰绗絎绘繪给給绚絢绛絳络絡绝絕绞絞统統绠綆绡綃绢絹绣繡绤綌绥綏绦絛继繼绨綈绩績绪緒绫綾绬緓续續绮綺绯緋绰綽绱鞝绲緄绳繩维維绵綿绶綬绷繃绸綢绹綯绺綹绻綣综綜绽綻绾綰绿綠缀綴缁緇缂緙缃緗缄緘缅緬缆纜缇緹缈緲缉緝缊縕缋繢缌緦缍綞缎緞缏緶缐線缑緱缒縋缓緩缔締缕縷编編缗緡缘緣缙縉缚縛缛縟缜縝缝縫缞縗缟縞缠纏缡縭缢縊缣縑缤繽缥縹缦縵缧縲缨纓缩縮缪繆缫繅缬纈缭繚缮繕缯繒缰韁缱繾缲繰缳繯缴繳缵纘罂罌网網罗羅罚罰罢罷罴羆羁羈羟羥羡羨翘翹翙翽翚翬耢耮耧耬耸聳耻恥聂聶聋聾职職聍聹联聯聩聵聪聰肃肅肠腸肤膚肮骯肴餚肾腎肿腫胀脹胁脅胆膽胜勝胧朧胨腖胪臚胫脛胶膠脉脈脍膾脏髒脐臍脑腦脓膿脔臠脚腳脱脫脶腡脸臉腊臘腌醃腘膕腭顎腻膩腼靦腽膃腾騰膑臏膻羶臜臢舆輿舣艤舰艦舱艙舻艫艰艱艳豔艺藝节節芈羋芗薌芜蕪芦蘆苁蓯苇葦苈藶苋莧苌萇苍蒼苎苧苏蘇苧薴苹蘋范範茎莖茏蘢茑蔦茔塋茕煢茧繭荆荊荐薦荙薘荚莢荛蕘荜蓽荝萴荞蕎荟薈荠薺荡蕩荣榮荤葷荥滎荦犖荧熒荨蕁荩藎荪蓀荫蔭荬蕒荭葒荮葤药藥莅蒞莱萊莲蓮莳蒔莴萵莶薟获獲莸蕕莹瑩莺鶯莼蓴萚蘀萝蘿萤螢营營萦縈萧蕭萨薩葱蔥蒀蒕蒇蕆蒉蕢蒋蔣蒌蔞蒏醟蓝藍蓟薊蓠蘺蓣蕷蓥鎣蓦驀蔂虆蔷薔蔹蘞蔺藺蔼藹蕰薀蕲蘄蕴蘊薮藪藓蘚藴蘊蘖櫱虏虜虑慮虚虛虫蟲虬虯虮蟣虱蝨虽雖虾蝦虿蠆蚀蝕蚁蟻蚂螞蚃蠁蚕蠶蚝蠔蚬蜆蛊蠱蛎蠣蛏蟶蛮蠻蛰蟄蛱蛺蛲蟯蛳螄蛴蠐蜕蛻蜗蝸蜡蠟蝇蠅蝈蟈蝉蟬蝎蠍蝼螻蝾蠑螀螿螨蟎蟏蠨衅釁衔銜补補衬襯衮袞袄襖袅嫋袆褘袜襪袭襲袯襏装裝裆襠裈褌裢褳裣襝裤褲裥襉褛褸褴襤襕襴见見观觀觃覎规規觅覓视視觇覘览覽觉覺觊覬觋覡觌覿觍覥觎覦觏覯觐覲觑覷觞觴触觸觯觶訚誾詟讋誉譽誊謄讠訁计計订訂讣訃认認讥譏讦訐讧訌讨討让讓讪訕讫訖讬託训訓议議讯訊记記讱訒讲講讳諱讴謳讵詎讶訝讷訥许許讹訛论論讻訩讼訟讽諷设設访訪诀訣证證诂詁诃訶评評诅詛识識诇詗诈詐诉訴诊診诋詆诌謅词詞诎詘诏詔诐詖译譯诒詒诓誆诔誄试試诖詿诗詩诘詰诙詼诚誠诛誅诜詵话話诞誕诟詬诠詮诡詭询詢诣詣诤諍该該详詳诧詫诨諢诩詡诪譸诫誡诬誣语語诮誚误誤诰誥诱誘诲誨诳誑说說诵誦诶誒请請诸諸诹諏诺諾读讀诼諑诽誹课課诿諉谀諛谁誰谂諗调調谄諂谅諒谆諄谇誶谈談谉讅谊誼谋謀谌諶谍諜谎謊谏諫谐諧谑謔谒謁谓謂谔諤谕諭谖諼谗讒谘諮谙諳谚諺谛諦谜謎谝諞谞諝谟謨谠讜谡謖谢謝谣謠谤謗谥諡谦謙谧謐谨謹谩謾谪謫谫譾谬謬谭譚谮譖谯譙谰讕谱譜谲譎谳讞谴譴谵譫谶讖豮豶贝貝贞貞负負贠貟贡貢财財责責贤賢败敗账賬货貨质質贩販贪貪贫貧贬貶购購贮貯贯貫贰貳贱賤贲賁贳貰贴貼贵貴贶貺贷貸贸貿费費贺賀贻貽贼賊贽贄贾賈贿賄赀貲赁賃赂賂赃贓资資赅賅赆贐赇賕赈賑赉賚赊賒赋賦赌賭赍齎赎贖赏賞赐賜赑贔赒賙赓賡赔賠赕賧赖賴赗賵赘贅赙賻赚賺赛賽赜賾赝贗赞贊赟贇赠贈赡贍赢贏赣贛赪赬赵趙赶趕趋趨趱趲趸躉跃躍跄蹌跖蹠跞躒践踐跶躂跷蹺跸蹕跹躚跻躋踌躊踪蹤踬躓踯躑蹑躡蹒蹣蹰躕蹿躥躏躪躜躦躯軀輼轀车車轧軋轨軌轩軒轪軑轫軔转轉轭軛轮輪软軟轰轟轱軲轲軻轳轤轴軸轵軹轶軼轷軤轸軫轹轢轺軺轻輕轼軾载載轾輊轿轎辀輈辁輇辂輅较較辄輒辅輔辆輛辇輦辈輩辉輝辊輥辋輞辌輬辍輟辎輜辏輳辐輻辑輯辒轀输輸辔轡辕轅辖轄辗輾辘轆辙轍辚轔辞辭辟闢辩辯辫辮边邊辽遼达達迁遷过過迈邁运運还還这這进進远遠违違连連迟遲迩邇迳逕迹跡适適选選逊遜递遞逦邐逻邏遗遺遥遙邓鄧邝鄺邬鄔邮郵邹鄒邺鄴邻鄰郁鬱郏郟郐鄶郑鄭郓鄆郦酈郧鄖郸鄲酂酇酝醞酦醱酱醬酽釅酾釃酿釀醖醞采採释釋鉴鑑銮鑾錾鏨钅釒钆釓钇釔针針钉釘钊釗钋釙钌釕钍釷钎釺钏釧钐釤钑鈒钒釩钓釣钔鍆钕釹钖鍚钗釵钘鈃钙鈣钚鈈钛鈦钜鉅钝鈍钞鈔钟鍾钠鈉钡鋇钢鋼钣鈑钤鈐钥鑰钦欽钧鈞钨鎢钩鉤钪鈧钫鈁钬鈥钭鈄钮鈕钯鈀钰鈺钱錢钲鉦钳鉗钴鈷钵缽钶鈳钷鉕钸鈽钹鈸钺鉞钻鑽钼鉬钽鉭钾鉀钿鈿铀鈾铁鐵铂鉑铃鈴铄鑠铅鉛铆鉚铇鉋铈鈰铉鉉铊鉈铋鉍铌鈮铍鈹铎鐸铏鉶铐銬铑銠铒鉺铓鋩铔錏铕銪铖鋮铗鋏铘鋣铙鐃铚銍铛鐺铜銅铝鋁铞銱铟銦铠鎧铡鍘铢銖铣銑铤鋌铥銩铦銛铧鏵铨銓铩鎩铪鉿铫銚铬鉻铭銘铮錚铯銫铰鉸铱銥铲鏟铳銃铴鐋铵銨银銀铷銣铸鑄铹鐒铺鋪铻鋙铼錸铽鋱链鏈铿鏗销銷锁鎖锂鋰锃鋥锄鋤锅鍋锆鋯锇鋨锈鏽锉銼锊鋝锋鋒锌鋅锍鋶锎鐦锏鐧锐銳锑銻锒鋃锓鋟锔鋦锕錒锖錆锗鍺锘鍩错錯锚錨锛錛锜錡锝鍀锞錁锟錕锠錩锡錫锢錮锣鑼锤錘锥錐锦錦锧鑕锨鍁锩錈锪鍃锫錇锬錟锭錠键鍵锯鋸锰錳锱錙锲鍥锳鍈锴鍇锵鏘锶鍶锷鍔锸鍤锹鍬锺鍾锻鍛锼鎪锽鍠锾鍰锿鎄镀鍍镁鎂镂鏤镃鎡镄鐨镅鎇镆鏌镇鎮镈鎛镉鎘镊鑷镋钂镌鐫镍鎳镎鎿镏鎦镐鎬镑鎊镒鎰镓鎵镔鑌镕鎔镖鏢镗鏜镘鏝镙鏍镚鏰镛鏞镜鏡镝鏑镞鏃镟鏇镠鏐镡鐔镢钁镣鐐镤鏷镥鑥镦鐓镧鑭镨鐠镩鑹镪鏹镫鐙镬鑊镭鐳镮鐶镯鐲镰鐮镱鐿镲鑔镳鑣镴鑞镵鑱镶鑲长長门門闩閂闪閃闫閆闬閈闭閉问問闯闖闰閏闱闈闲閒闳閎间間闵閔闶閌闷悶闸閘闹鬧闺閨闻聞闼闥闽閩闾閭闿闓阀閥阁閣阂閡阃閫阄鬮阅閱阆閬阇闍阈閾阉閹阊閶阋鬩阌閿阍閽阎閻阏閼阐闡阑闌阒闃阓闠阔闊阕闋阖闔阗闐阘闒阙闕阚闞阛闤队隊阳陽阴陰阵陣阶階际際陆陸陇隴陈陳陉陘陕陝陦隯陧隉陨隕险險随隨隐隱隶隸隽雋难難雇僱雏雛雠讎雳靂雾霧霁霽霉黴霡霢霭靄靓靚靔靝静靜靥靨鞑韃鞒鞽鞯韉鞲韝韦韋韧韌韨韍韩韓韪韙韫韞韬韜韵韻页頁顶頂顷頃顸頇项項顺順须須顼頊顽頑顾顧顿頓颀頎颁頒颂頌颃頏预預颅顱领領颇頗颈頸颉頡颊頰颋頲颌頜颍潁颎熲颏頦颐頤频頻颒頮颓頹颔頷颕頴颖穎颗顆题題颙顒颚顎颛顓颜顏额額颞顳颟顢颠顛颡顙颢顥颣纇颤顫颥顬颦顰颧顴风風飏颺飐颭飑颮飒颯飓颶飔颸飕颼飖颻飗飀飘飄飙飆飚飈飞飛飨饗餍饜饣飠饤飣饥飢饦飥饧餳饨飩饩餼饪飪饫飫饬飭饭飯饮飲饯餞饰飾饱飽饲飼饳飿饴飴饵餌饶饒饷餉饸餄饹餎饺餃饻餏饼餅饽餑饾餖饿餓馀餘馁餒馂餕馃餜馄餛馅餡馆館馇餷馈饋馉餶馊餿馋饞馌饁馍饃馎餺馏餾馐饈馑饉馒饅馓饊馔饌馕饢马馬驭馭驮馱驯馴驰馳驱驅驲馹驳駁驴驢驵駔驶駛驷駟驸駙驹駒驺騶驻駐驼駝驽駑驾駕驿驛骀駘骁驍骂罵骃駰骄驕骅驊骆駱骇駭骈駢骉驫骊驪骋騁验驗骍騂骎駸骏駿骐騏骑騎骒騍骓騅骔騌骕驌骖驂骗騙骘騭骙騤骚騷骛騖骜驁骝騮骞騫骟騸骠驃骡騾骢驄骣驏骤驟骥驥骦驦骧驤髅髏髋髖髌髕鬓鬢鬶鬹魇魘魉魎鱼魚鱽魛鱾魢鱿魷鲀魨鲁魯鲂魴鲃䰾鲄魺鲅鮁鲆鮃鲇鯰鲈鱸鲉鮋鲊鮓鲋鮒鲌鮊鲍鮑鲎鱟鲏鮍鲐鮐鲑鮭鲒鮚鲓鮳鲔鮪鲕鮞鲖鮦鲗鰂鲘鮜鲙鱠鲚鱭鲛鮫鲜鮮鲝鮺鲞鯗鲟鱘鲠鯁鲡鱺鲢鰱鲣鰹鲤鯉鲥鰣鲦鰷鲧鯀鲨鯊鲩鯇鲪鮶鲫鯽鲬鯒鲭鯖鲮鯪鲯鯕鲰鯫鲱鯡鲲鯤鲳鯧鲴鯝鲵鯢鲶鯰鲷鯛鲸鯨鲹鰺鲺鯴鲻鯔鲼鱝鲽鰈鲾鰏鲿鱨鳀鯷鳁鰮鳂鰃鳃鰓鳄鱷鳅鰍鳆鰒鳇鰉鳈鰁鳉鱂鳊鯿鳋鰠鳌鰲鳍鰭鳎鰨鳏鰥鳐鰩鳑鰟鳒鰜鳓鰳鳔鰾鳕鱈鳖鱉鳗鰻鳘鰵鳙鱅鳚䲁鳛鰼鳜鱖鳝鱔鳞鱗鳟鱒鳠鱯鳡鱤鳢鱧鳣鱣鳤䲘鸟鳥鸠鳩鸡雞鸢鳶鸣鳴鸤鳲鸥鷗鸦鴉鸧鶬鸨鴇鸩鴆鸪鴣鸫鶇鸬鸕鸭鴨鸮鴞鸯鴦鸰鴒鸱鴟鸲鴝鸳鴛鸴鷽鸵鴕鸶鷥鸷鷙鸸鴯鸹鴰鸺鵂鸻鴴鸼鵃鸽鴿鸾鸞鸿鴻鹀鵐鹁鵓鹂鸝鹃鵑鹄鵠鹅鵝鹆鵒鹇鷳鹈鵜鹉鵡鹊鵲鹋鶓鹌鵪鹍鵾鹎鵯鹏鵬鹐鵮鹑鶉鹒鶊鹓鵷鹔鷫鹕鶘鹖鶡鹗鶚鹘鶻鹙鶖鹚鷀鹛鶥鹜鶩鹝鷊鹞鷂鹟鶲鹠鶹鹡鶺鹢鷁鹣鶼鹤鶴鹥鷖鹦鸚鹧鷓鹨鷚鹩鷯鹪鷦鹫鷲鹬鷸鹭鷺鹮䴉鹯鸇鹰鷹鹱鸌鹲鸏鹳鸛鹴鸘鹾鹺麦麥麸麩麹麴麺麵麽麼黄黃黉黌黡黶黩黷黪黲黾黽鼋黿鼌鼂鼍鼉鼹鼴齐齊齑齏齿齒龀齔龁齕龂齗龃齟龄齡龅齙龆齠龇齜龈齦龉齬龊齪龋齲龌齷龙龍龚龔龛龕龟龜鿎䃮鿏䥑鿒鿓鿔鎶𠀾𠁞𠆲儣𠆿𠌥𠇹俓𠉂㒓𠉗𠏢𠋆儭𠚳𠠎𠛅剾𠛆𠞆𠛾𪟖𠡠勑𠮶嗰𠯟哯𠯠噅𠰱㘉𠰷嚧𠱞囃𠲥𡅏𠴛𡃕𠴢𡄔𠵸𡄣𠵾㗲𡋀𡓾𡋗𡑭𡋤壗𡍣𡔖𡒄壈𡝠㜷𡞋㜗𡞱㜢𡠟孎𡥧孻𡭜𡮉𡭬𡮣𡳃𡳳𡳒𦘧𡶴嵼𡸃𡽗𡺃嶈𡺄嶘𢋈㢝𢗓㦛𢘙𢤱𢘝𢣚𢘞𢣭𢙏愻𢙐憹𢙑𢠼𢙒憢𢙓懀𢛯㦎𢠁懎𢢐𤢻𢧐戰𢫊𢷮𢫞𢶫𢫬摋𢬍擫𢬦𢹿𢭏擣𢽾斅𣃁斸𣆐曥𣈣𣋋𣍨𦢈𣍯腪𣍰脥𣎑臗𣏢槫𣐕桱𣐤欍𣑶𣠲𣒌楇𣓿橯𣔌樤𣗊樠𣗋欓𣗙㰙𣘐㯤𣘓𣞻𣘴檭𣘷𣝕𣚚欘𣞎𣠩𣨼殢𣭤𣯴𣯣𣯩𣱝氭𣲗湋𣲘潕𣳆㵗𣶩澅𣶫𣿉𣶭𪷓𣷷𤅶𣸣濆𣺼灙𣺽𤁣𣽷瀃𤆡熓𤆢㷍𤇃爄𤇄熌𤇭爖𤇹熚𤈶熉𤈷㷿𤊀𤒎𤊰𤓩𤋏熡𤎺𤓎𤎻𤑳𤙯𤛮𤝢𤢟𤞃獩𤞤玁𤠋㺏𤦀瓕𤩽瓛𤳄𤳸𤶊癐𤶧𤸫𤻊㿗𤽯㿧𤾀皟𤿲麬𥁢䀉𥅘𥌃𥅴䀹𥅿𥊝𥆧瞤𥇢䁪𥎝䂎𥐟礒𥐯𥖅𥐰𥕥𥐻碙𥞦𥞵𥧂𥨐𥩟竚𥩺𥪂𥫣籅𥬀䉙𥬞籋𥬠篘𥭉𥵊𥮋𥸠𥮜䉲𥮾篸𥱔𥵃𥹥𥼽𥺅䊭𥺇𥽖𦈈𥿊𦈉緷𦈋綇𦈌綀𦈎繟𦈏緍𦈐縺𦈑緸𦈒𦂅𦈓䋿𦈔縎𦈕緰𦈖䌈𦈗𦃄𦈘䌋𦈙䌰𦈚縬𦈛繓𦈜䌖𦈝繏𦈞䌟𦈟䌝𦈠䌥𦈡繻𦍠䍽𦛨朥𦝼膢𦟗𦣎𦨩𦪽𦰏蓧𦰴䕳𦶟爇𦶻𦾟𦻕蘟𧉐𧕟𧉞䗿𧌥𧎈𧏖蠙𧏗蠀𧑏蠾𧒭𧔥𧜭䙱𧝝襰𧝧𧟀𧮪詀𧳕𧳟𧹑䞈𧹒買𧹓𧶔𧹔賬𧹕䝻𧹖賟𧹗贃𧿈𨇁𨀁躘𨀱𨄣𨁴𨅍𨂺𨈊𨄄𨈌𨅛䠱𨅫𨇞𨅬躝𨉗軉𨐅軗𨐆𨊻𨐇𨏠𨐈輄𨐉𨎮𨐊𨏥𨑹䢨𨟳𨣞𨠨𨣧𨡙𨢿𨡺𨣈𨤰𨤻𨰾鎷𨰿釳𨱀𨥛𨱁鈠𨱂鈋𨱃鈲𨱄鈯𨱅鉁𨱆龯𨱇銶𨱈鋉𨱉鍄𨱊𨧱𨱋錂𨱌鏆𨱍鎯𨱎鍮𨱏鎝𨱐𨫒𨱑鐄𨱒鏉𨱓鐎𨱔鐏𨱕𨮂𨱖䥩𨷿䦳𨸀𨳕𨸁𨳑𨸂閍𨸃閐𨸄䦘𨸅𨴗𨸆𨵩𨸇𨵸𨸉𨶀𨸊𨶏𨸋𨶲𨸌𨶮𨸎𨷲𨸘𨽏𨸟䧢𩏼䪏𩏽𩏪𩏾𩎢𩏿䪘𩐀䪗𩓋顂𩖕𩓣𩖖顃𩖗䫴𩙥颰𩙦𩗀𩙧䬞𩙨𩘹𩙩𩘀𩙪颷𩙫颾𩙬𩘺𩙭𩘝𩙮䬘𩙯䬝𩙰𩙈𩟿𩚛𩠀𩚥𩠁𩚵𩠂𩛆𩠃𩛩𩠅𩟐𩠆𩜦𩠇䭀𩠈䭃𩠉𩜇𩠊𩜵𩠋𩝔𩠌餸𩠎𩞄𩠏𩞦𩠠𩠴𩡖𩡣𩧦𩡺𩧨駎𩧩𩤊𩧪䮾𩧫駚𩧬𩢡𩧭䭿𩧮𩢾𩧯驋𩧰䮝𩧱𩥉𩧲駧𩧳𩢸𩧴駩𩧵𩢴𩧶𩣏𩧸𩣫𩧺駶𩧻𩣵𩧼𩣺𩧿䮠𩨀騔𩨁䮞𩨂驄𩨃騝𩨄騪𩨅𩤸𩨆𩤙𩨇䮫𩨈騟𩨉𩤲𩨊騚𩨋𩥄𩨌𩥑𩨍𩥇𩨎龭𩨏䮳𩨐𩧆𩩈䯤𩬣𩭙𩬤𩰀𩭹鬖𩯒𩯳𩰰𩰹𩲒𩳤𩴌𩴵𩽹魥𩽺𩵩𩽻𩵹𩽼鯶𩽽𩶱𩽾鮟𩽿𩶰𩾁鯄𩾂䲖𩾃鮸𩾄𩷰𩾅𩸃𩾆𩸦𩾇鯱𩾈䱙𩾊䱬𩾋䱰𩾌鱇𩾎𩽇𪉂䲰𪉃鳼𪉄𩿪𪉅𪀦𪉆鴲𪉈鴜𪉉𪁈𪉊鷨𪉋𪀾𪉌𪁖𪉍鵚𪉎𪂆𪉏𪃏𪉐𪃍𪉑鷔𪉒𪄕𪉔𪄆𪉕𪇳𪎈䴬𪎉麲𪎊麨𪎋䴴𪎌麳𪑅䵳𪔭𪔵𪚏𪘀𪚐𪘯𪜎𠿕𪞝凙𪟎㔋𪟝勣𪠀𧷎𪠟㓄𪠡𠬙𪠳唓𪠵㖮𪠸嚛𪠺𠽃𪠽噹𪡀嘺𪡃嘪𪡋噞𪡏嗹𪡛㗿𪡞嘳𪡺𡃄𪢌㘓𪢐𡃤𪢒𡂡𪢕嚽𪢖𡅯𪢠囒𪢮圞𪢸墲𪣆埬𪣒堚𪣻塿𪤄𡓁𪤚壣𪥠𧹈𪥫孇𪥰嬣𪥿嬻𪧀孾𪧘寠𪨊㞞𪨗屩𪨧崙𪨩𡸗𪨶輋𪨷巗𪨹𡹬𪩇㟺𪩎巊𪩘巘𪩛𡿖𪩷幝𪩸幩𪪏廬𪪑㢗𪪞廧𪪴𢍰𪪼彃𪫌徿𪫡𢤩𪫷㦞𪫺憸𪬚𢣐𪬯𢤿𪭝𢯷𪭢摐𪭧擟𪭯𢶒𪭵掚𪭾撊𪮃㨻𪮋㩋𪮖撧𪮳𢺳𪮶攋𪯋㪎𪰶曊𪱥膹𪱷梖𪲎櫅𪲔欐𪲛檵𪲮櫠𪳍欇𪳗𣜬𪴙欑𪵑毊𪵣霼𪵱濿𪶄溡𪶒𤄷𪶮𣽏𪷍㵾𪷽灒𪸕熂𪸩煇𪹀𤑹𪹠𤓌𪹳爥𪹹𤒻𪺣𤘀𪺪𤜆𪺭犞𪺷獊𪺸𤠮𪺻㺜𪺽猌𪻐瑽𪻨瓄𪻲瑻𪻺璝𪼋㻶𪼴𤬅𪽈畼𪽝𤳷𪽪痮𪽭𤷃𪽮㿖𪽴𤺔𪽷瘱𪾔盨𪾢睍𪾣眝𪾦矑𪾸矉𪿊𥏝𪿞𥖲𪿫礮𪿵𥗇𫀌𥜰𫀓𥜐𫀨䅐𫀬䅳𫀮𥢷𫁂䆉𫁟竱𫁡鴗𫁱𥶽𫁲䉑𫁳𥯤𫁷䉶𫁺𥴼𫂃簢𫂆簂𫂈䉬𫂖𥴨𫂿𥻦𫃗𩏷𫄙糺𫄚䊺𫄛紟𫄜䋃𫄝𥾯𫄞䋔𫄟絁𫄠絙𫄡絧𫄢絥𫄣繷𫄤繨𫄥纚𫄦𦀖𫄧綖𫄨絺𫄩䋦𫄪𦅇𫄫綟𫄬緤𫄭緮𫄮䋼𫄯𦃩𫄰縍𫄱繬𫄲縸𫄳縰𫄴繂𫄵𦅈𫄶繈𫄷繶𫄸纁𫄹纗𫅅䍤𫅗羵𫅥𦒀𫅭䎙𫅼𦔖𫆏聻𫆝𦟼𫆫𦡝𫇘𦧺𫇛艣𫇪𦱌𫇭蒍𫇴蒭𫇽蕽𫈉蕳𫈎葝𫈟蔯𫈵蕝𫉁薆𫉄藷𫊪䗅𫊮蠦𫊸蟜𫊹𧒯𫊻蟳𫋇蟂𫋌蟘𫋲䙔𫋷襗𫋹襓𫋻襘𫌀襀𫌇襵𫌋𧞫𫌨覼𫌪覛𫌫𧡴𫌬𧢄𫌭覹𫌯䚩𫍐𧭹𫍙訑𫍚訞𫍛訜𫍜詓𫍝諫𫍞𧦝𫍟𧦧𫍠䛄𫍡詑𫍢譊𫍣詷𫍤譑𫍥誂𫍦譨𫍧誺𫍨誫𫍩諣𫍪誋𫍫䛳𫍬誷𫍭𧩕𫍮誳𫍯諴𫍰諰𫍱諯𫍲謏𫍳諥𫍴謱𫍵謸𫍶𧩼𫍷謉𫍸謆𫍹謯𫍺𧫝𫍻譆𫍼𧬤𫍽譞𫍾𧭈𫍿譾𫎆豵𫎌貗𫎦贚𫎧䝭𫎨𧸘𫎩賝𫎪䞋𫎫贉𫎬贑𫎭䞓𫎱䟐𫎳䟆𫎸𧽯𫎺䟃𫏃䠆𫏆蹳𫏋蹻𫏌𨂐𫏐蹔𫏑𨇽𫏕𨆪𫏞𨇰𫏨𨇤𫐄軏𫐅軕𫐆轣𫐇軜𫐈軷𫐉軨𫐊軬𫐋𨎌𫐌軿𫐍𨌈𫐎輢𫐏輖𫐐輗𫐑輨𫐒輷𫐓輮𫐔𨍰𫐕轊𫐖轇𫐗轐𫐘轗𫐙轠𫐷遱𫑘鄟𫑡鄳𫑷醶𫓥釟𫓦釨𫓧鈇𫓨鈛𫓩鏦𫓪鈆𫓫𨥟𫓬鉔𫓭鉠𫓮𨪕𫓯銈𫓰銊𫓱鐈𫓲銁𫓳𨰋𫓴鉾𫓵鋠𫓶鋗𫓷𫒡𫓸錽𫓹錤𫓺鐪𫓻錜𫓼𨨛𫓽錝𫓾錥𫓿𨨢𫔀鍊𫔁鐼𫔂鍉𫔃𨰲𫔄鍒𫔅鎍𫔆䥯𫔇鎞𫔈鎙𫔉𨰃𫔊鏥𫔋䥗𫔌鏾𫔍鐇𫔎鐍𫔏𨬖𫔐𨭸𫔑𨭖𫔒𨮳𫔓𨯟𫔔鑴𫔕𨰥𫔖𨲳𫔭開𫔮閒𫔯閗𫔰閞𫔲𨴹𫔴閵𫔵䦯𫔶闑𫔽𨼳𫕚𩀨𫕥霣𫕨𩅙𫖃靧𫖅䪊𫖇鞾𫖑𩎖𫖒韠𫖓𩏂𫖔韛𫖕韝𫖖𩏠𫖪𩑔𫖫䪴𫖬䪾𫖭𩒎𫖮顗𫖯頫𫖰䫂𫖱䫀𫖲䫟𫖳頵𫖴𩔳𫖵𩓥𫖶顅𫖷𩔑𫖸願𫖹顣𫖺䫶𫗇䫻𫗈𩗓𫗉𩗴𫗊䬓𫗋飋𫗚𩟗𫗞飦𫗟䬧𫗠餦𫗡𩚩𫗢飵𫗣飶𫗤𩛌𫗥餫𫗦餔𫗧餗𫗨𩛡𫗩饠𫗪餧𫗫餬𫗬餪𫗭餵𫗮餭𫗯餱𫗰䭔𫗱䭑𫗳𩝽𫗴饘𫗵饟𫘛馯𫘜馼𫘝駃𫘞駞𫘟駊𫘠駤𫘡駫𫘣駻𫘤騃𫘥騉𫘦騊𫘧騄𫘨騠𫘩騜𫘪騵𫘫騴𫘬騱𫘭騻𫘮䮰𫘯驓𫘰驙𫘱驨𫘽鬠𫙂𩯁𫚈鱮𫚉魟𫚊鰑𫚋鱄𫚌魦𫚍魵𫚎𩶁𫚏䱁𫚐䱀𫚑鮅𫚒鮄𫚓鮤𫚔鮰𫚕鰤𫚖鮆𫚗鮯𫚘𩻮𫚙鯆𫚚鮿𫚛鮵𫚜䲅𫚝𩸄𫚞鯬𫚟𩸡𫚠䱧𫚡鯞𫚢鰋𫚣鯾𫚤鰦𫚥鰕𫚦鰫𫚧鰽𫚨𩻗𫚩𩻬𫚪鱊𫚫鱢𫚬𩼶𫚭鱲𫛚鳽𫛛鳷𫛜鴀𫛝鴅𫛞鴃𫛟鸗𫛠𩿤𫛡鴔𫛢鸋𫛣鴥𫛤鴐𫛥鵊𫛦鴮𫛧𪀖𫛨鵧𫛩鴳𫛪鴽𫛫鶰𫛬䳜𫛭鵟𫛮䳤𫛯鶭𫛰䳢𫛱鵫𫛲鵰𫛳鵩𫛴鷤𫛵鶌𫛶鶒𫛷鶦𫛸鶗𫛹𪃧𫛺䳧𫛻𪃒𫛼䳫𫛽鷅𫛾𪆷𫜀鷐𫜁鷩𫜂𪅂𫜃鷣𫜄鷷𫜅䴋𫜊𪉸𫜑麷𫜒䴱𫜓𪌭𫜔䴽𫜕𪍠𫜙䵴𫜟𪓰𫜨䶕𫜩齧𫜪齩𫜫𫜦𫜬齰𫜭齭𫜮齴𫜯𪙏𫜰齾𫜲龓𫜳䶲𫝈㑮𫝋𠐊𫝦㛝𫝧㜐𫝨媈𫝩嬦𫝪𡟫𫝫婡𫝬嬇𫝭孆𫝮孄𫝵嶹𫞅𦠅𫞗潣𫞚澬𫞛㶆𫞝灍𫞠爧𫞡爃𫞢𤛱𫞣㹽𫞥珼𫞦璾𫞧𤩂𫞨璼𫞩璊𫞷𥢶𫟃絍𫟄綋𫟅綡𫟆緟𫟇𦆲𫟑䖅𫟕䕤𫟞訨𫟟詊𫟠譂𫟡誴𫟢䜖𫟤䡐𫟥䡩𫟦䡵𫟫𨞺𫟬𨟊𫟲釚𫟳釲𫟴鈖𫟵鈗𫟶銏𫟷鉝𫟸鉽𫟹鉷𫟺䤤𫟻銂𫟼鐽𫟽𨧰𫟾𨩰𫟿鎈𫠀䥄𫠁鑉𫠂閝𫠅韚𫠆頍𫠇𩖰𫠈䫾𫠊䮄𫠋騼𫠌𩦠𫠏𩵦𫠐魽𫠑䱸𫠒鱆𫠖𩿅𫠜齯𫢸僤𫧃𣍐𫧮𪋿𫫇噁𫬐㘔𫭟塸𫭢埨𫭼𡑍𫮃墠𫰛娙𫵷㠣𫶇嵽𫷷廞𫸩彄𬀩暐𬀪晛𬂩梜𬃊櫍𬇕澫𬇙浿𬇹漍𬉼熰𬊈燖𬊤燀𬍛瓅𬍡璗𬍤璕𬒈礐𬒗𥗽𬕂篢𬘓紃𬘘紞𬘡絪𬘩綎𬘫綄𬘬綪𬘭綝𬘯綧𬙂縯𬙊纆𬙋纕𬜬蔄𬜯䓣𬞟蘋𬟁虉𬟽蝀𬣙訏𬣞詝𬣡諓𬣳詪𬤇諲𬤊諟𬤝譓𬨂軝𬨎輶𬩽鄩𬪩醲𬬩釴𬬭錀𬬮鋹𬬱釿𬬸鉥𬬹鉮𬬻鑪𬬿鉊𬭁鉧𬭊𨧀𬭎鋐𬭚錞𬭛𨨏𬭤鍭𬭩鎓𬭬鏏𬭭鏚𬭯䥕𬭳𨭎𬭶𨭆𬭸鏻𬭼鐩𬮱闉𬮿隑𬯀隮𬯎隤𬱖頔𬱟頠𬳵駓𬳶駉𬳽駪𬳿駼𬴂騑𬴃騞𬴊驎𬶋鮈𬶍鮀𬶏鮠𬶐鮡𬶟鯻𬶠鰊𬶨鱀𬶭鰶𬶮鱚𬷕鵏𬸘鶠𬸚鸑𬸣鶱𬸦鷟𬸪鷭𬸯鷿𬹼齘𬺈齮𬺓齼𰬸繐𰰨菕𰶎譅𰻝𰻞𰾄鋂𰾭鑀𱊜𪈼僞偽啓啟喫吃嫺嫻嬀媯峯峰幺么棱稜樑梁檐簷污汙泄洩潙溈潨潀爲為牀床痹痺癡痴皁皂着著睾睪祕秘竈灶糉粽繮韁纔才羣群脣唇蔘參蔿蒍衆眾裏裡覈核踊踴鉢缽鍼針鮎鯰麪麵齶顎";
+          const PHRASES = "公裡 公里|英裡 英里|海裡 海里|千裡 千里|萬裡 萬里|鄰裡 鄰里|故裡 故里|鄉裡 鄉里|裡程 里程|裡長 里長|裡約 里約|華裡 華里|百裡 百里|裡數 里數|裡民 里民|裡拉 里拉|裡斯本 里斯本|裡昂 里昂|克裡斯 克里斯|裡奇 里奇|奧裡 奧里|加裡 加里|瑪裡 瑪里|裡德 里德|阿裡 阿里|布裡 布里|裡克 里克|裡程碑 里程碑|B超 超音波|PN結 PN接面|SQL注入 SQL隱碼攻擊|SQL注入攻擊 SQL隱碼攻擊|U盤 隨身碟|丁丁當 叮叮噹|丁丁當當 叮叮噹噹|丁型肝炎 D型肝炎|丁當 叮噹|丁肝 D肝|三極管 三極體|下拉列表 下拉式清單|丙型肝炎 C型肝炎|丙氨酸 丙胺酸|丙肝 C肝|並行計算 平行計算|中間件 中介軟體|串口 序列埠|串行 序列|串行端口 序列埠|丹尼·博伊爾 丹尼·鮑伊|主引導記錄 主開機記錄|主板 主機板|乍得 查德|乙型肝炎 B型肝炎|乙肝 B肝|也門 葉門|二噁英 戴奧辛|二極管 二極體|互聯網 網際網路|互聯網絡 網際網路|亞歷杭德羅·岡薩雷斯·伊納裏圖 阿利安卓·崗札雷·伊納利圖|交互 互動|交互式 互動式|亨德爾 韓德爾|亮氨酸 白胺酸|人工智能 人工智慧|他汀類 史他汀類|仙童半導體 快捷半導體|代碼 程式碼|代碼頁 內碼表|代謝綜合徵 代謝症候群|以太網 乙太網路|以太網絡 乙太網路|以太網路 乙太網路|以太網路由器 乙太網路路由器|任務欄 工作列|任務管理器 工作管理員|仿真 模擬|伊利亞·卡贊 伊力·卡山|伊利諾伊 伊利諾|伊利諾伊州 伊利諾州|伯克希爾-哈撒韋 波克夏海瑟威|伯克希爾-哈撒韋公司 波克夏海瑟威公司|伯克希爾哈撒韋 波克夏海瑟威|伯克希爾哈撒韋公司 波克夏海瑟威公司|伯利茲 貝里斯|位圖 點陣圖|低級 低階|佐治亞 喬治亞|佐治亞州 喬治亞州|佛得角 維德角|便攜式 行動式|俄克拉何馬 奧克拉荷馬|俄克拉何馬城 奧克拉荷馬城|俄克拉何馬州 奧克拉荷馬州|俄克拉何馬市 奧克拉荷馬市|俄克拉荷馬 奧克拉荷馬|俄克拉荷馬城 奧克拉荷馬城|俄克拉荷馬州 奧克拉荷馬州|俄克拉荷馬市 奧克拉荷馬市|俄勒岡 奧勒岡|俄勒岡州 奧勒岡州|保存 儲存|保羅·哈吉斯 保羅·海吉斯|信噪比 訊雜比|信息 資訊|信息安全 資訊安全|信息技術 資訊科技|信息論 資訊理論|信號 訊號|信道 通道|借記卡 簽帳金融卡|傅里葉 傅立葉|傳感 感測|像素 畫素|僞代碼 虛擬碼|優先級 優先順序|優化 最佳化|元數據 後設資料|元編程 超程式設計|元音 母音|光標 游標|光盤 光碟|光驅 光碟機|克列門蒂 克萊門第|克林特·伊斯特伍德 克林·伊斯威特|克羅地亞 克羅埃西亞|克萊門蒂 克萊門第|克里斯托弗·諾蘭 克里斯多福·諾蘭|免提 擴音|內存 記憶體|內存條 記憶體模組|內核 核心|內置 內建|內聯函數 行內函數|全局 全域性|全角 全形|公元 西元|公元紀年 公元紀年|兼容 相容|冒泡排序 氣泡排序|冰棍 冰棒|凱奇 凱吉|凱文·科斯特納 凱文·科斯納|凱瑟琳·畢格羅 凱薩琳·畢格羅|出租車 計程車|函數 函式|函數式編程 函數語言程式設計|刀片服務器 刀鋒伺服器|分佈式 分散式|分區 分割槽|分辨率 解析度|列支敦士登 列支敦斯登|利比里亞 賴比瑞亞|利蓋蒂 利蓋悌|刷新 重新整理|刻錄 燒錄|前列腺 攝護腺|前綴 字首|剪切 剪下|剪貼板 剪貼簿|創建 建立|加納 迦納|加蓬 加彭|加載 載入|勃拉姆斯 布拉姆斯|勳伯格 荀白克|北卡羅來納 北卡羅萊納|北卡羅來納州 北卡羅萊納州|北馬里亞納 北馬利安納|北馬里亞納羣島 北馬利安納群島|半角 半形|南卡羅來納 南卡羅萊納|南卡羅來納州 南卡羅萊納州|博凱里尼 波凱里尼|博客 部落格|博茨瓦納 波札那|卡塔爾 卡達|危地馬拉 瓜地馬拉|卸載 解除安裝|厄瓜多爾 厄瓜多|厄立特里亞 厄利垂亞|原代碼 原始碼|參數 引數|參數表 參數列|古爾德 顧爾德|句柄 控制代碼|可執行文件 執行檔|可視化 視覺化|史蒂夫·麥奎因 史提夫·麥昆|司法程序 司法程序|吉列爾莫·德爾托羅 吉勒摩·戴托羅|吉布堤 吉布地|呼出 撥出|呼叫轉移 來電轉接|命令式編程 指令式程式設計|命令行 命令列|命名空間 名稱空間|咖喱 咖哩|哈希 雜湊|哈薩克斯坦 哈薩克|哥斯達黎加 哥斯大黎加|唐氏綜合徵 唐氏症|唐氏綜合症 唐氏症|喬治·克魯尼 喬治·克隆尼|喬治亞 喬治亞|單片機 微控制器|回調 回撥|固件 韌體|圖像 影像|圖庫 相簿|圖標 圖示|圖瓦盧 吐瓦魯|圖雷特綜合徵 妥瑞氏症|土庫曼斯坦 土庫曼|在線 線上|圭亞那 蓋亞那|地址 地址|地址欄 位址列|坦桑尼亞 坦尚尼亞|埃克森美孚 艾克森美孚|埃塞俄比亞 衣索比亞|埃爾加 艾爾加|城域網 都會網路|基里巴斯 吉里巴斯|堆棧 堆疊|場效應管 場效電晶體|塑料 塑膠|塔吉克斯坦 塔吉克|塞拉利昂 獅子山|塞浦路斯 塞普勒斯|塞舌爾 塞席爾|壁紙 桌布|外置 外接|外鍵 外部索引鍵|多任務 多工|多動症 過動症|多囊卵巢綜合徵 多囊性卵巢症候群|多尼采蒂 多尼采第|多態 多型|多米尼加 多明尼加|多線程 多執行緒|大數據 大數據|大衆公司 福斯汽車|大衆汽車 福斯汽車|大衆汽車集團 福斯汽車集團|大衆集團 福斯集團|天冬氨酸 天冬胺酸|天冬酰胺 天冬醯胺|天門冬氨酸 天門冬胺酸|天門冬酰胺 天門冬醯胺|奔馳 賓士|奧利弗·斯通 奧利佛·史東|奧巴馬 歐巴馬|奧爾夫 奧福|奶酪 乳酪|威廉·弗萊德金 威廉·佛雷金|威斯康星 威斯康辛|威斯康星州 威斯康辛州|孕酮 黃體素|字庫 字型檔|字段 欄位|字符 字元|字符串 字串|字符集 字元集|字節 位元組|字節跳動 字節跳動|字體 字型|存儲 儲存|存盤 存檔|孤獨症 自閉症|安提瓜和巴布達 安地卡及巴布達|宏內核 單核心|宏函數 巨集函式|宏命令 巨集命令|宏定義 巨集定義|宏展開 巨集展開|宏指令 巨集指令|宏替換 巨集替換|宏編程 巨集程式設計|宏處理 巨集處理|宏語言 巨集語言|宏調用 巨集呼叫|室顫 心室顫動|寄存器 暫存器|密歇根 密西根|密歇根州 密西根州|密鑰 金鑰|實例 例項|實時 即時|實模式 真實模式|審覈 稽核|寫保護 防寫|寬帶 寬頻|寶潔 寶僑|寶潔公司 寶僑公司|寶馬集團 BMW集團|尋址 定址|對乙酰氨基酚 對乙醯胺基酚|對話框 對話方塊|對象 物件|導入 匯入|導出 匯出|尼日利亞 奈及利亞|尼日爾 尼日|局域網 區域網|局部 區域性|屏幕 螢幕|屏蔽 遮蔽|岡比亞 甘比亞|嵌套 巢狀|巴巴多斯 巴貝多|巴布亞新幾內亞 巴布亞紐幾內亞|市場營銷 市場行銷|布列茲 布萊茲|布基納法索 布吉納法索|布拉德·皮特 布萊德·彼特|布爾 布林|布里頓 布瑞頓|布隆迪 蒲隆地|布雷頓 布列敦|布雷頓森林 布列敦森林|布雷頓森林體系 布列敦森林制度|帕勞 帛琉|帕金森病 帕金森氏症|帶寬 頻寬|幾內亞比紹 幾內亞比索|幾率 機率|庫欣綜合徵 庫欣氏症候群|康涅狄格 康乃狄克|康涅狄格州 康乃狄克州|引導程序 載入程式|弗吉尼亞 維吉尼亞|弗吉尼亞州 維吉尼亞州|弗朗西絲·麥克多曼德 法蘭西絲·麥朵曼|強生公司 嬌生公司|彙編 彙編|彙編器 組譯器|彙編語言 組合語言|彩超 彩色超音波|彼得·傑克遜 彼得·傑克森|後綴 字尾|循環 迴圈|德彪西 德布西|德沃夏克 德弗札克|心室顫動 心室顫動|心房撲動 心房撲動|心房顫動 心房顫動|心梗 心肌梗塞|心肌梗死 心肌梗塞|快閃存儲器 快閃記憶體|急性呼吸窘迫綜合徵 急性呼吸窘迫症候群|性價比 價效比|性能 效能|意大利 義大利|慢性疲勞綜合徵 慢性疲勞症候群|戊型肝炎 E型肝炎|戊肝 E肝|戒斷綜合徵 戒斷症候群|截取 擷取|截屏 截圖|戴留斯 戴流士|房撲 心房撲動|房顫 心房顫動|所羅門羣島 索羅門群島|打印 列印|打印機 印表機|打開 開啟|批量 批次|抑鬱症 憂鬱症|抽動穢語綜合徵 妥瑞氏症|拉洛 拉羅|拉莫 拉摩|拉赫瑪尼諾夫 拉赫曼尼諾夫|拋出 丟擲|拷貝 複製|持久性 永續性|指針 指標|捲積 摺積|掃描儀 掃描器|掛斷 結束通話|採樣 取樣|採樣率 取樣率|接口 介面|控件 控制元件|插件 外掛|搜索 搜尋|摩爾線程 摩爾線程|撲熱息痛 對乙醯胺基酚|操作數 運算元|操作符 運算子|操作系統 作業系統|擴展 擴充套件|擴展名 副檔名|支持 支援|支持者 支持者|散列 雜湊|數字 數字|數字人文 數位人文|數字印刷 數位印刷|數字電子 數位電子|數字電路 數位電路|數據 資料|數據倉庫 資料倉儲|數據報 資料包|數據庫 資料庫|數據挖掘 資料探勘|數據源 資料來源|數組 陣列|文件 檔案|文件名 檔名|文件夾 資料夾|文件擴展名 副檔名|文字處理 文書處理|文檔 文件|文萊 汶萊|斯克里亞賓 史克里亞賓|斯卡拉蒂 史卡拉第|斯威士蘭 史瓦濟蘭|斯洛文尼亞 斯洛維尼亞|斯特拉文斯基 史特拉汶斯基|斯美塔那 史麥塔納|斯蒂芬·斯皮爾伯格 史蒂芬·史匹柏|新澤西 紐澤西|新澤西州 紐澤西州|新罕布什爾 新罕布夏|新罕布什爾州 新罕布夏州|新西蘭 紐西蘭|方便麪 泡麵|方程式 方程式|施托克豪森 史托克豪森|施特勞斯 史特勞斯|映射 對映|時分多址 分時多重進接|時分複用 分時多工|時鐘頻率 時脈頻率|普羅科菲耶夫 普羅高菲夫|晶閘管 閘流體|晶體管 電晶體|智能 智慧|最終用戶 終端使用者|有損壓縮 有失真壓縮|服務器 伺服器|朗·霍華德 朗·霍華|本·阿弗萊克 班·艾佛列克|本地代碼 原生代碼|析構函數 解構函式|枚舉 列舉|柏遼茲 白遼士|查找 查詢|查看 檢視|格什溫 蓋希文|格拉斯 葛拉斯|格林卡 葛令卡|格林納達 格瑞那達|格里格 葛利格|格魯吉亞 喬治亞|格魯吉亞共和國 喬治亞共和國|桌面型 桌上型|梅爾·吉布森 梅爾·吉勃遜|梅西安 梅湘|概率 機率|榴蓮 榴槤|構造函數 建構函式|構造器 建構子|標識符 識別符號|模塊 模組|模擬 模擬|模擬電子 類比電子|模擬電路 類比電路|權限 許可權|欣德米特 興德密特|歐拉 尤拉|歐萊雅 萊雅|歐萊雅集團 萊雅集團|正則表達式 正規表示式|正當程序 正當程序|正電子 正子|正電子發射計算機斷層 正子斷層造影|死機 宕機|殺毒 防毒|比特 位元|比特幣 比特幣|比特率 位元率|毛里塔尼亞 茅利塔尼亞|毛里求斯 模里西斯|氨基酸 胺基酸|氨苄西林 安比西林|沃倫·比蒂 華倫·比提|沃恩·威廉斯 佛漢·威廉斯|沃爾頓 華爾頓|沙特阿拉伯 沙烏地阿拉伯|沙特阿美 沙烏地阿美|沙特阿美公司 沙烏地阿美公司|波分複用 波長分波多工|波斯尼亞黑塞哥維那 波士尼亞赫塞哥維納|津巴布韋 辛巴威|洪都拉斯 宏都拉斯|海內存知己 海內存知己|海菲茨 海飛茲|消息 訊息|涼菜 冷盤|添加 新增|源代碼 原始碼|源文件 原始檔|源碼 原始碼|溢出 溢位|溫納圖萬 那杜|滾動條 捲軸|演示文稿 簡報|演算法 演算法|漢坦病毒 漢他病毒|潘德列茨基 潘德列茲基|激光 雷射|激活 啟用|烏茲別克斯坦 烏茲別克|無損壓縮 無失真壓縮|物理內存 實體記憶體|物理地址 實體地址|特拉華 德拉瓦|特拉華州 德拉瓦州|特立尼達和多巴哥 千里達及托巴哥|狀態欄 狀態列|獲得性免疫缺陷綜合徵 後天免疫缺乏症候群|珀塞爾 普賽爾|瑙魯 諾魯|瓦努阿圖 萬那杜|瓦格納 華格納|甘氨酸 甘胺酸|用戶 使用者|用戶名 使用者名稱|甲型肝炎 A型肝炎|甲硫氨酸 甲硫胺酸|甲肝 A肝|界面 介面|異亮氨酸 異白胺酸|異步 非同步|癡呆症 失智症|登錄 登入|發佈 釋出|發送 傳送|白細胞 白血球|的士 計程車|盤片 碟片|盤符 磁碟機代號|盧旺達 盧安達|目標代碼 目的碼|相冊 相簿|睡眠呼吸暫停綜合徵 睡眠呼吸中止症|矢量 向量|知識產權 智慧財產權|短信 簡訊|砹 砈|硅 矽|硬件 硬體|硬盤 硬碟|碼分多址 分碼多重進接|碼率 位元速率|磁盤 磁碟|磁道 磁軌|社區 社群|禁用 停用|福雷 佛瑞|科恩兄弟 柯恩兄弟|科摩羅 葛摩|科普蘭 柯普蘭|科特迪瓦 象牙海岸|科雷利 柯雷利|移動數據 行動數據|移動硬盤 行動硬碟|移動網絡 行動網路|移動通信 行動通訊|移動電話 行動電話|程序 程式|程序不正義 程序不正義|程序員 程式設計師|程序正義 程序正義|穀氨酰胺 麩醯胺酸|穀氨酸 麩胺酸|穆索爾斯基 穆索斯基|空分多址 分空間多重進接|空分複用 空間多工|空氣淨化器 空氣清淨機|突尼斯 突尼西亞|窗口 視窗|端口 埠|筆記本電腦 筆記型電腦|算子 運算元|算法 演算法|範式 範式|簡·坎皮恩 珍·康萍|米歇爾·阿扎納維西於斯 米歇爾·哈札納維西斯|粘貼 貼上|精氨酸 精胺酸|約瑟夫·曼凱維奇 約瑟夫·孟威茲|紅心大戰 傷心小棧|紅細胞 紅血球|納米 奈米|納米比亞 納米比亞|索馬里 索馬利亞|組件 元件|組氨酸 組胺酸|絲氨酸 絲胺酸|綁定 繫結|綁架丁丁當 綁架丁丁當|經前期綜合徵 經前症候群|維瓦爾第 韋瓦第|網上鄰居 網路上的芳鄰|網卡 網絡卡|網吧 網咖|網絡 網路|網關 閘道器|線程 執行緒|編程 程式設計|編程語言 程式語言|緩存 快取|縮略圖 縮圖|縮進 縮排|總線 匯流排|纈氨酸 纈胺酸|缺省 預設|羅伯特·懷斯 勞勃·懷斯|羅伯特·本頓 勞勃·班頓|羅伯特·澤米吉斯 羅勃·辛密克斯|羅伯特·雷德福 勞勃·瑞福|羅得島 羅德島|羅得島州 羅德島州|美屬維爾京羣島 美屬維京群島|老人癡呆症 老年失智症|老年性癡呆症 老年失智症|老年癡呆症 老年失智症|老撾 寮國|老撾人民民主共和國 寮人民民主共和國|聖基茨和尼維斯 聖克里斯多福及尼維斯|聖文森特和格林納丁斯 聖文森及格瑞那丁|聖盧西亞 聖露西亞|聖馬力諾 聖馬利諾|聯繫 聯絡|聯繫歷史 通話記錄|聲卡 音效卡|聲明 宣告|肖恩·貝克 西恩·貝克|肖斯塔科維奇 蕭士塔高維契|肖邦 蕭邦|肯尼亞 肯亞|胰腺 胰臟|胱氨酸 胱胺酸|脫機 離線|脯氨酸 脯胺酸|腎病綜合徵 腎病症候群|腕管綜合徵 腕隧道症候群|腦梗 腦梗塞|腦梗死 腦梗塞|腳本 指令碼|腸易激綜合徵 大腸激躁症|自動轉屏 自動旋轉螢幕|自行車 腳踏車|臺式機 桌上型電腦|臺積公司 台積公司|臺積電 台積電|航天飛機 太空梭|色氨酸 色胺酸|艾奧瓦 愛荷華|艾奧瓦州 愛荷華州|艾滋病 愛滋病|艾滋病人 愛滋病患|艾滋病毒 愛滋病毒|艾瑪·托馬斯 艾瑪·湯瑪斯|芯片 晶片|花屏 破圖|苯丙氨酸 苯丙胺酸|英偉達 輝達|莫扎特 莫札特|莫桑比克 莫三比克|菜單 選單|萊索托 賴索托|萬維網 全球資訊網|萬象 永珍|蒂佩特 提佩特|薩拉薩蒂 薩拉沙泰|薩蒂 薩提|藍屏 藍色畫面|蘇氨酸 蘇胺酸|蘇里南 蘇利南|處理程序 處理程序|虛函數 虛擬函式|虛擬機 虛擬機器|虛擬機器 虛擬機器|血紅蛋白 血紅素|表達式 表示式|複印 影印|複選按鈕 核取按鈕|複選框 核取方塊|西弗吉尼亞 西維吉尼亞|西弗吉尼亞州 西維吉尼亞州|西德尼·波拉克 薛尼·波拉克|西貝柳斯 西貝流士|視圖 檢視|視頻 影片|視頻會議 視訊會議|視頻通話 視訊通話|解釋器 直譯器|觸摸 觸控|觸摸屏 觸控式螢幕|計算機安全 電腦保安|計算機斷層 電腦斷層|計算機科學 電腦科學|訪問 訪問|設備 裝置|設置 設定|訴訟程序 訴訟程序|註冊機 序號產生器|註冊表 登錄檔|註銷 登出|詞組 片語|詹姆斯·卡梅隆 詹姆斯·卡麥隆|調度 排程|調用 呼叫|調色板 調色盤|調色盤 調色盤|調製 調變|調製解調器 數據機|調試 除錯|調試器 偵錯程式|諾蘭 諾蘭|變量 變數|貝利尼 貝里尼|貝寧 貝南|賴希 萊許|賴氨酸 離胺酸|贊比亞 尚比亞|超聲波 超音波|蹦極 高空彈跳|軟件 軟體|軟驅 軟碟機|軟體動物 軟體動物|輔音 子音|轉義字符 跳脫字元|通信 通訊|通訊卡 通話卡|通道 通道|通配符 萬用字元|連接 連線|連接器 聯結器|進制 進位制|進程 程序|運算符 運算子|運行 執行|過程式編程 程序式程式設計|遞歸 遞迴|遠程 遠端|適配器 介面卡|邁克·尼科爾斯 麥克·尼可斯|邁克爾·道格拉斯 麥克·道格拉斯|邏輯門 邏輯閘|酪氨酸 酪胺酸|酰 醯|里姆斯基-科薩科夫 林姆斯基-高沙可夫|重命名 重新命名|重裝 重灌|重載 過載|金屬氧化物半導體 金氧半導體|鈁 鍅|鈈 鈽|錄像 錄影|錇 鉳|鍀 鎝|鎄 鑀|鎇 鋂|鎿 錼|鏈接 連結|鏈表 連結串列|鏡像 映象|鐦 鉲|鑥 鎦|門德爾松 孟德爾頌|門戶網站 入口網站|門電路 閘電路|閃存 快閃記憶體|開市客 好市多|開市客公司 好市多公司|關係數據庫 關聯式資料庫|阻滯劑 阻斷劑|阿司匹林 阿斯匹靈|阿塞拜疆 亞塞拜然|阿拉伯聯合酋長國 阿拉伯聯合大公國|阿斯利康 阿斯特捷利康|阿斯利康公司 阿斯特捷利康公司|阿爾茨海默氏症 阿茲海默氏症|阿爾茨海默病 阿茲海默症|阿爾茨海默症 阿茲海默症|阿莫西林 阿莫西林|阿黛爾·羅曼斯基 愛黛兒·羅曼斯基|隊列 佇列|雅納切克 楊納傑克|集成 整合|集成電路 積體電路|集羣 叢集|雲存儲 雲端儲存|雲計算 雲端計算|雷諾綜合徵 雷諾氏症候群|霍洛維茨 霍洛維茲|面向對象 物件導向|面向過程 程序導向|韋伯恩 韋本|音頻 音訊|頁眉 頁首|頁腳 頁尾|項目 專案|預處理器 前處理器|預設 預設|頭文件 標頭檔案|頻分多址 分頻多重進接|頻分複用 分頻多工|類型 型別|類模板 類别範本|顯像管 映象管|顯卡 顯示卡|顯存 視訊記憶體|飛行模式 飛航模式|首席信息官 資訊長|首席執行官 執行長|首席技術官 技術長|首席運營官 營運長|香農 夏農|馬丁·斯科塞斯 馬丁·史柯西斯|馬凡綜合徵 馬凡氏症候群|馬方綜合徵 馬凡氏症候群|馬爾代夫 馬爾地夫|馬薩諸塞 麻薩諸塞|馬薩諸塞州 麻薩諸塞州|馬里共和國 馬利共和國|高性能計算 高效能運算|高清 高畫質|高端 高階|高級 高階|高級設置 進階設定|高級選項 進階選項|高速緩存 快取記憶體|鮑羅丁 包羅定|黃體酮 黃體素|黑客 駭客|默認 預設|默認值 預設值|點擊 點選|鼠標 滑鼠|恢複 恢復|回複 回覆|答複 答覆|複興 復興|往複 往復|康複 康復|報複 報復|複活 復活|複原 復原|修複 修復|複工 復工|光複 光復|反複 反覆|制造 製造|制作 製作|制品 製品|制成 製成|研制 研製|繪制 繪製|定制 訂製|制圖 製圖|制藥 製藥|印制 印製|錄制 錄製|複制 複製|監制 監製|攝制 攝製|縫制 縫製|釀制 釀製|特制 特製|面條 麵條|面包 麵包|方便面 泡麵|面粉 麵粉|拉面 拉麵|湯面 湯麵|這里 這裡|那里 那裡|哪里 哪裡|心里 心裡|里面 裡面|家里 家裡|手里 手裡|城里 城裡|夜里 夜裡|屋里 屋裡|眼里 眼裡|公司里 公司裡|里頭 裡頭|里邊 裡邊|頭發 頭髮|理發 理髮|白發 白髮|發型 髮型|假發 假髮|干淨 乾淨|干部 幹部|干活 幹活|干什麼 幹什麼|能干 能幹|干燥 乾燥|餅干 餅乾|干杯 乾杯|干脆 乾脆|骨干 骨幹|干嘛 幹嘛|苦干 苦幹|實干 實幹|主干 主幹|樹干 樹幹|干貨 乾貨|曬干 曬乾|烘干 烘乾|若干 若干|干擾 干擾|干預 干預|干涉 干涉|標准 標準|准確 準確|准備 準備|水准 水準|准時 準時|精准 精準|瞄准 瞄準|准則 準則|對准 對準|校准 校準|基准 基準|准點 準點|批准 批准|准許 准許";
+          let cmap = null;
+          let pmap = null;
+          let maxLen = 2;
+          const init = () => {
+            cmap = new Map();
+            const a = [...PAIRS];
+            for (let i = 0; i + 1 < a.length; i += 2) cmap.set(a[i], a[i + 1]);
+            pmap = new Map();
+            for (const item of PHRASES.split('|')) {
+              const sp = item.indexOf(' ');
+              if (sp <= 0) continue;
+              const k = item.slice(0, sp);
+              pmap.set(k, item.slice(sp + 1));
+              maxLen = Math.max(maxLen, [...k].length);
+            }
+          };
+          return (str) => {
+            const src = String(str || '');
+            if (!src || !/[\u3400-\u9FFF]/.test(src)) return src;
+            if (!cmap) init();
+            const chars = [...src].map((ch) => cmap.get(ch) || ch);
+            let out = '';
+            for (let i = 0; i < chars.length;) {
+              let hit = false;
+              for (let L = Math.min(maxLen, chars.length - i); L >= 2; L--) {
+                const v = pmap.get(chars.slice(i, i + L).join(''));
+                if (v !== undefined) { out += v; i += L; hit = true; break; }
+              }
+              if (!hit) { out += chars[i]; i += 1; }
+            }
+            return out;
+          };
+        })();
+        window.toTaiwanTraditional = toTaiwanTraditional;
+
         function createSonioxLiveClient(apiKey) {
           let ws = null;
           let setupDone = false;
@@ -7631,11 +7692,38 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           let noiseFloor = 0.004;
           let lastVoiceAt = 0;
           const translator = createOptionalGeminiBatchTranslator();
+          // Soniox 內建翻譯：同一條連線同時回傳原文與譯文，以句尾標記 <end> 把譯文對回同一段原文
+          let sxTr = false;
+          let blockTr = '';
+          let blockTrInterim = '';
+          let awaitingSeg = null;
+          let awaitingTimer = null;
+          const sxFixZh = (txt) => (state.cfg.targetLang === 'zh-CN' ? txt : toTaiwanTraditional(txt));
+          const buildSonioxTranslationCfg = () => {
+            const tgt = getLangMeta(state.cfg.targetLang || 'zh-TW')?.soniox;
+            const src = getLangMeta(state.cfg.sourceLang || 'en')?.soniox;
+            if (!tgt) return null;
+            if ((state.cfg.translationMode || 'one-way') === 'two-way' && src && src !== tgt) {
+              return { type: 'two_way', language_a: src, language_b: tgt };
+            }
+            return { type: 'one_way', target_language: tgt };
+          };
+          const fallbackToGemini = (seg) => {
+            if (!seg || seg.translation !== '翻譯中...') return;
+            if (String(state.cfg.geminiApiKey || '').trim() && !shouldSkipTranslation(seg.original)) {
+              seg.transEngine = 'gemini';
+              translator.enqueue(seg);
+            } else {
+              seg.translation = '';
+            }
+            renderTranscript();
+          };
 
           const clearTimers = () => {
             clearTimeout(reconnectTimer);
             clearInterval(keepaliveTimer);
             clearTimeout(commitTimer);
+            clearTimeout(awaitingTimer);
             keepaliveTimer = null;
             commitTimer = null;
           };
@@ -7652,7 +7740,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               ? `Soniox v6 即時聽寫中${spkName ? ' · ' + spkName : ''}...`
               : `等待語句完整${spkName ? ' · ' + spkName : ''}...`;
             $('interim-text').textContent = combined;
-            $('interim-trans').classList.add('hidden');
+            const trPreview = sxTr ? sxFixZh((blockTr + blockTrInterim).trim()) : '';
+            if (trPreview) {
+              $('interim-trans').textContent = trPreview;
+              $('interim-trans').classList.remove('hidden');
+            } else {
+              $('interim-trans').classList.add('hidden');
+            }
           };
 
           const commitUtterance = (includeInterim = false) => {
@@ -7677,6 +7771,42 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             lastCommittedSpeakerId = spkId;
 
             const hasGemini = Boolean(String(state.cfg.geminiApiKey || '').trim());
+            if (sxTr) {
+              // 一個 Soniox 語句 = 一張卡片，譯文直接跟著原文放進去
+              const trText = sxFixZh(blockTr.replace(/\s{2,}/g, ' ').trim());
+              blockTr = '';
+              blockTrInterim = '';
+              const needTr = !shouldSkipTranslation(clean);
+              const res = appendOrMergeSegment({
+                idPrefix: 'sx',
+                role: 'client',
+                speakerId: spkId,
+                label: getSpeakerDisplayName(spkId),
+                original: clean,
+                translation: trText || (needTr ? '翻譯中...' : ''),
+                timestampMs: ts,
+                startEpoch: startEp,
+                endEpoch: endEp,
+                changedLikely,
+                forceNew: true,
+                noSplit: true,
+              });
+              if (!res.seg || res.skipped) return;
+              res.seg.aiCalibrated = true;
+              res.seg.transEngine = 'soniox';
+              clearTimeout(awaitingTimer);
+              if (awaitingSeg && awaitingSeg !== res.seg) fallbackToGemini(awaitingSeg);
+              awaitingSeg = null;
+              if (res.seg.translation === '翻譯中...') {
+                // 譯文稍晚才到：先等；一直沒來就交給 Gemini 補翻（有 Gemini 金鑰時）
+                awaitingSeg = res.seg;
+                awaitingTimer = setTimeout(() => { const sg = awaitingSeg; awaitingSeg = null; fallbackToGemini(sg); }, 6000);
+              }
+              renderTranscript();
+              return;
+            }
+            blockTr = '';
+            blockTrInterim = '';
             const skipTrans = !hasGemini || shouldSkipTranslation(clean);
             const { seg, segs, skipped } = appendOrMergeSegment({
               idPrefix: 'sx',
@@ -7693,6 +7823,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             if (!seg || skipped) return;
             for (const sg of segs) {
               sg.aiCalibrated = true; // Native neural diarization from Soniox v6
+              sg.transEngine = 'gemini';
               const finalSkip = !hasGemini || shouldSkipTranslation(sg.original);
               if (finalSkip) sg.translation = '';
               else translator.enqueue(sg);
@@ -7782,6 +7913,22 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                   terms: vocabTerms,
                 };
               }
+              const trCfg = state.cfg.translateEngine === 'soniox' ? buildSonioxTranslationCfg() : null;
+              sxTr = Boolean(trCfg);
+              blockTr = '';
+              blockTrInterim = '';
+              if (trCfg) {
+                startCfg.translation = trCfg;
+                startCfg.enable_endpoint_detection = true;
+                const trTerms = getActiveVisibleGlossary()
+                  .filter((g) => String(g.term || '').trim() && String(g.translation || '').trim())
+                  .slice(0, 100)
+                  .map((g) => ({ source: String(g.term).trim(), target: String(g.translation).trim() }));
+                if (trTerms.length) {
+                  startCfg.context = startCfg.context || {};
+                  startCfg.context.translation_terms = trTerms;
+                }
+              }
               ws.send(JSON.stringify(startCfg));
               setupDone = true;
               flushPreConnectBuffer();
@@ -7827,10 +7974,29 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 let interimBuf = '';
                 let interimSpk = '';
                 let gotFinal = false;
+                let endSeen = false;
+                let trInterimBuf = '';
 
                 for (const tok of msg.tokens) {
                   const txt = String(tok.text || '');
-                  if (!txt || txt === '<end>' || txt === '<fin>') continue;
+                  if (txt === '<end>') { endSeen = true; continue; }
+                  if (!txt || txt === '<fin>') continue;
+                  if (tok.translation_status === 'translation') {
+                    if (!sxTr) continue;
+                    if (tok.is_final) {
+                      if (!bufferedFinal.trim() && awaitingSeg) {
+                        // 上一句的譯文晚到：直接補進那張卡片
+                        const prevTr = awaitingSeg.translation === '翻譯中...' ? '' : awaitingSeg.translation;
+                        awaitingSeg.translation = sxFixZh((prevTr + txt).replace(/\s{2,}/g, ' ').trimStart());
+                        renderTranscript();
+                      } else {
+                        blockTr += txt;
+                      }
+                    } else {
+                      trInterimBuf += txt;
+                    }
+                    continue;
+                  }
                   const tokSpk = tok.speaker ? mapNativeSpeakerId(tok.speaker, false) : (activeSpeakerId || 'spk-1');
                   if (tok.is_final) {
                     // Speaker switch detected -> immediately flush previous speaker's utterance!
@@ -7849,6 +8015,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 }
 
                 currentInterim = interimBuf;
+                if (sxTr) blockTrInterim = trInterimBuf;
                 if (interimBuf.trim()) {
                   if (!utteranceStartMs) utteranceStartMs = getCurrentElapsed();
                   if (!utteranceStartEpoch) utteranceStartEpoch = Date.now() - 300;
@@ -7856,7 +8023,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                   lastVoiceAt = Date.now();
                   clearTimeout(commitTimer);
                 }
-                if (gotFinal) {
+                if (sxTr) {
+                  // 等句尾標記 <end> 才收成一張卡片，原文與譯文才對得上；一直沒停頓時過長就先收
+                  if (endSeen || bufferedFinal.length > 420) commitUtterance(false);
+                } else if (gotFinal) {
                   scheduleUtteranceCommit();
                 }
                 updateInterimUI();
@@ -7921,6 +8091,19 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                   try { ws.send(JSON.stringify({ type: 'finalize' })); } catch {}
                 }
                 commitUtterance(true);
+              }
+            },
+            // 會議中切換翻譯引擎：收掉目前這句，用新設定重新連線（錄音不中斷，期間音訊先緩衝）
+            reconfigure: () => {
+              if (!running) return;
+              const want = state.cfg.translateEngine === 'soniox' && Boolean(buildSonioxTranslationCfg());
+              if (want === sxTr) return;
+              commitUtterance(true);
+              setupDone = false; // 新連線就緒前，音訊先放進緩衝
+              if (ws) {
+                const sock = ws;
+                try { if (sock.readyState === WebSocket.OPEN) sock.send(''); } catch {}
+                setTimeout(() => { try { sock.close(1000, 'reconfigure'); } catch {} }, 300);
               }
             },
             stop: () => {
@@ -10490,7 +10673,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                     <button type="button" data-edit-speaker="${escHtml(seg.id)}" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer hover:opacity-90" title="${escHtml(t('spkEditTip'))}">
                       ${escHtml(displayLabel)} ✎
                     </button>
-                    <span class="font-mono text-xs text-[var(--muted-foreground)]">${fmtTime(seg.timestampMs)}</span>
+                    <span class="flex items-center gap-1.5">${hasTrans && seg.transEngine ? `<span class="bm-tr-engine" data-engine="${seg.transEngine === 'soniox' ? 'soniox' : 'gemini'}">${seg.transEngine === 'soniox' ? 'Soniox' : 'Gemini'}</span>` : ''}<span class="font-mono text-xs text-[var(--muted-foreground)]">${fmtTime(seg.timestampMs)}</span></span>
                   </div>
                   <div class="pl-1.5 space-y-1.5">
                     ${state.showTranslationFirst ? transBlock + origBlock : origBlock + transBlock}
@@ -11611,6 +11794,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           if ($('cfg-key-passphrase')) $('cfg-key-passphrase').value = '';
           if ($('cfg-key-passphrase-wrap')) $('cfg-key-passphrase-wrap').classList.toggle('hidden', kMode !== 'passphrase');
           $('cfg-stt-mode').value = state.cfg.sttMode || 'gemini-transcribe-live';
+          if ($('cfg-translate-engine')) $('cfg-translate-engine').value = state.cfg.translateEngine === 'soniox' ? 'soniox' : 'gemini';
           syncSttBoxHighlight();
           if ($('cfg-lang-search')) $('cfg-lang-search').value = '';
           renderCfgLangSearchResults('');
@@ -12156,6 +12340,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
           state.cfg.geminiModel = $('cfg-gemini-model').value;
           state.cfg.sttMode = $('cfg-stt-mode').value;
+          const prevTrEngine = state.cfg.translateEngine === 'soniox' ? 'soniox' : 'gemini';
+          state.cfg.translateEngine = $('cfg-translate-engine')?.value === 'soniox' ? 'soniox' : 'gemini';
           state.cfg.sonioxLangHints = $('cfg-soniox-langs')?.value || 'zh,en';
           state.cfg.sonioxRegion = ['jp', 'us', 'eu'].includes($('cfg-soniox-region')?.value) ? $('cfg-soniox-region').value : 'jp';
           state.cfg.deepgramLang = $('cfg-deepgram-lang')?.value || 'multi';
@@ -12205,6 +12391,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           }
           updateHeaderState();
           closeSettings();
+          if (state.cfg.translateEngine !== prevTrEngine && liveClient?.reconfigure && state.cfg.sttMode === 'soniox-live') {
+            liveClient.reconfigure();
+            showNotice(t('trEngineSwitched').replace('{name}', state.cfg.translateEngine === 'soniox' ? 'Soniox' : 'Gemini'));
+            return;
+          }
           showNotice(
             hasAnyKey
               ? mode === 'session'
@@ -14662,7 +14853,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.17';
+        const APP_CLIENT_VERSION = '3.8.18';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
