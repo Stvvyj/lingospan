@@ -219,14 +219,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       html.bm-app #pane-sidebar > div > div { border-radius: 16px; }
 
       /* Bottom nav + recording dock */
-      #bm-nav, #bm-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); border-top: 1px solid var(--card-border); padding-bottom: env(safe-area-inset-bottom); }
+      #bm-nav, #bm-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); border-top: 1px solid var(--card-border); padding-bottom: max(4px, calc(env(safe-area-inset-bottom) - 16px)); }
       #bm-nav { display: grid; grid-template-columns: repeat(4, 1fr); }
       html.bm-rec #bm-nav { display: none; }
-      .bm-nav-btn { min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: transparent; border: 0; color: var(--muted-foreground); font-size: 11px; font-weight: 600; cursor: pointer; }
+      .bm-nav-btn { min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: transparent; border: 0; color: var(--muted-foreground); font-size: 11px; font-weight: 600; cursor: pointer; }
       .bm-nav-btn i { display: inline-flex; width: 48px; height: 24px; border-radius: 12px; align-items: center; justify-content: center; }
       .bm-nav-btn.on { color: var(--link); }
       .bm-nav-btn.on i { background: var(--secondary); }
-      #bm-dock { display: none; grid-template-columns: 1fr 1fr 70px 1fr 1fr; align-items: center; padding-top: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+      #bm-dock { display: none; grid-template-columns: 1fr 1fr 70px 1fr 1fr; align-items: center; padding-top: 6px; padding-bottom: max(8px, calc(env(safe-area-inset-bottom) - 12px)); }
       html.bm-rec #bm-dock { display: grid; }
       .bm-dock-btn { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: transparent; border: 0; color: var(--foreground); font-size: 11px; font-weight: 600; cursor: pointer; }
       .bm-dock-btn.bm-stop { justify-self: center; width: 57px; height: 57px; min-height: 0; border-radius: 50%; background: var(--error); color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
@@ -14376,7 +14376,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.8';
+        const APP_CLIENT_VERSION = '3.8.9';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
