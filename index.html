@@ -2185,7 +2185,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             enhanceSwitched: '已切換收音模式：{mode}',
             transDelayQuota: '每分鐘的免費額度暫時用完，翻譯會放慢並自動補上，約一分鐘內恢復。',
             transDelayBusy: 'Google 伺服器暫時忙碌，譯文稍後自動補上。',
-            transDailyQuota: '今天的 Gemini 免費額度已用完，即時翻譯先暫停，約 {time} 恢復。逐字稿會繼續記錄；想不中斷可改用付費金鑰。',
+            transDailyQuota: '今天的 Gemini 免費額度已用完，即時翻譯先暫停，約 {time} 恢復。逐字稿會繼續記錄；想不中斷可改用付費金鑰，或到設定填「備援 AI」。',
             transRecovered: '✅ 已恢復，延遲的內容都補上了。',
             transErrorPrefix: '翻譯失敗：',
             btnUploadAudio: '上傳音檔轉譯',
@@ -2341,6 +2341,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             optClaudeSonnet: 'Sonnet 5.5（較便宜）',
             optClaudeHaiku: 'Haiku 5.5（最便宜、最快）',
             backupAiSwitched: 'Gemini 暫時無法使用，已自動改用 {name}',
+            catchupAiFailedNote: 'AI 額度暫時用完，先列出最近幾句；可到設定填備援 AI，或稍後按重新整理。',
             backupAiKeyBad: '{name} 的 API Key 無效或沒有權限，請到設定檢查',
             backupAiTestNone: '請先填入至少一個備援 AI 的 API Key。',
             backupAiTesting: '測試中…',
@@ -2619,7 +2620,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             enhanceSwitched: 'Mic mode switched: {mode}',
             transDelayQuota: 'Per-minute free quota used up — translation slows down and catches up within about a minute.',
             transDelayBusy: 'Google servers are busy — translations will catch up shortly.',
-            transDailyQuota: 'Today\'s free Gemini quota is used up. Live translation is paused until about {time}; the transcript keeps recording. Use a paid key to avoid this.',
+            transDailyQuota: 'Today\'s free Gemini quota is used up. Live translation is paused until about {time}; the transcript keeps recording. Use a paid key or add a backup AI in Settings to avoid this.',
             transRecovered: '✅ Back to normal — delayed lines are filled in.',
             transErrorPrefix: 'Translation failed: ',
             btnUploadAudio: 'Upload Audio',
@@ -2775,6 +2776,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             optClaudeSonnet: 'Sonnet 5.5 (cheaper)',
             optClaudeHaiku: 'Haiku 5.5 (cheapest, fastest)',
             backupAiSwitched: 'Gemini is unavailable for now, switched to {name}',
+            catchupAiFailedNote: 'AI quota is used up for now, so here are the latest lines. Add a backup AI in Settings or refresh later.',
             backupAiKeyBad: 'The {name} API key is invalid or lacks access. Please check Settings.',
             backupAiTestNone: 'Enter at least one backup AI key first.',
             backupAiTesting: 'Testing…',
@@ -6183,7 +6185,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           });
         }
 
-        function renderCatchupResult({ currentTopic, keyPoints, decisionsOrActions, metaText, isOffline }) {
+        function renderCatchupResult({ currentTopic, keyPoints, decisionsOrActions, metaText, isOffline, offlineNote = '' }) {
           const body = $('catchup-body');
           if (!body) return;
           const pts = Array.isArray(keyPoints) ? keyPoints.filter((x) => String(x || '').trim()) : [];
@@ -6193,7 +6195,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--primary)] space-y-1.5">
               <div class="text-xs font-bold text-[var(--link)]">${escHtml(t('catchupTopicLabel'))}</div>
               <div class="text-sm font-semibold text-[var(--foreground)] leading-relaxed">${escHtml(currentTopic || '')}</div>
-              ${isOffline ? `<div class="text-xs text-[var(--muted-foreground)]">${escHtml(t('catchupOfflineNote'))}</div>` : ''}
+              ${isOffline ? `<div class="text-xs text-[var(--muted-foreground)]">${escHtml(offlineNote || t('catchupOfflineNote'))}</div>` : ''}
             </div>
             <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
               <div class="text-xs font-bold text-[var(--muted-foreground)]">${escHtml(t('catchupPointsLabel', { m: catchupWindowMin }))}</div>
@@ -6225,7 +6227,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           ].join('\n');
         }
 
-        async function runCatchupSummary(windowMin = catchupWindowMin) {
+        async function runCatchupSummary(windowMin = catchupWindowMin, forceLocal = false) {
           catchupWindowMin = Number(windowMin) || 5;
           renderCatchupMinButtons();
           const body = $('catchup-body');
@@ -6258,18 +6260,19 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
           try {
             const hasGemini = hasTextAi();
-            if (!hasGemini) {
+            if (!hasGemini || forceLocal) {
               const recentLines = segments
                 .slice(-6)
-                .map((s) => `[${fmtTime(s.timestampMs)}] ${getSpeakerDisplayName(s.speakerId, s.label)}: ${s.translation || s.original}`);
+                .map((s) => `[${fmtTime(s.timestampMs)}] ${getSpeakerDisplayName(s.speakerId, s.label)}: ${s.translation && s.translation !== '翻譯中...' ? s.translation : s.original}`);
               const lastSeg = segments[segments.length - 1];
               if (mySeq !== catchupReqSeq) return;
               renderCatchupResult({
-                currentTopic: `${getSpeakerDisplayName(lastSeg.speakerId, lastSeg.label)}: ${lastSeg.translation || lastSeg.original}`,
+                currentTopic: `${getSpeakerDisplayName(lastSeg.speakerId, lastSeg.label)}: ${lastSeg.translation && lastSeg.translation !== '翻譯中...' ? lastSeg.translation : lastSeg.original}`,
                 keyPoints: recentLines,
                 decisionsOrActions: [],
                 metaText: buildMeta(isEn() ? 'Local Recap' : '本機快覽'),
                 isOffline: true,
+                offlineNote: forceLocal ? t('catchupAiFailedNote') : '',
               });
               return;
             }
@@ -6310,6 +6313,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             });
           } catch (err) {
             if (mySeq !== catchupReqSeq) return;
+            if (!forceLocal) {
+              // AI 都失敗（例如額度用完）：改顯示最近幾句，不讓使用者對著錯誤訊息乾等
+              if (refreshBtn) refreshBtn.disabled = false;
+              return runCatchupSummary(windowMin, true);
+            }
             body.innerHTML = `<div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--error)] text-xs text-[var(--error)] leading-relaxed">${escHtml(t('catchupError', { err: err?.message || err }))}</div>`;
           } finally {
             if (mySeq === catchupReqSeq && refreshBtn) refreshBtn.disabled = false;
@@ -15196,7 +15204,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.19';
+        const APP_CLIENT_VERSION = '3.8.20';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
