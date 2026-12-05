@@ -524,9 +524,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             <div class="grid grid-cols-5 gap-1">
               <button type="button" data-mobile-tab="transcript" data-i18n="mTabTranscript" class="mobile-tab-btn py-1.5 rounded-md text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">會議</button>
               <button type="button" data-mobile-tab="history" class="mobile-tab-btn py-1.5 rounded-md text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]"><span data-i18n="mTabHistory">歷史</span> <span id="mobile-history-count" class="font-mono opacity-70">(0)</span></button>
-              <button type="button" data-mobile-tab="insights" data-i18n="mTabInsights" class="mobile-tab-btn py-1.5 rounded-md text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">AI摘要</button>
+              <button type="button" data-mobile-tab="insights" data-i18n="mTabInsights" class="mobile-tab-btn py-1.5 rounded-md text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">會議紀錄</button>
               <button type="button" data-mobile-tab="glossary" data-i18n="mTabGlossary" class="mobile-tab-btn py-1.5 rounded-md text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">術語表</button>
-              <button type="button" data-mobile-tab="export" data-i18n="mTabExport" style="font-size:11px;letter-spacing:-0.4px;white-space:nowrap" class="mobile-tab-btn py-1.5 rounded-md text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">匯出與錄音檔</button>
+              <button type="button" data-mobile-tab="export" data-i18n="mTabExport" style="font-size:11px;letter-spacing:-0.4px;white-space:nowrap" class="mobile-tab-btn py-1.5 rounded-md text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">匯出與錄音</button>
             </div>
           </nav>
         </div>
@@ -634,7 +634,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               <button id="btn-retranscribe-final" type="button" data-i18n="btnRetranscribeFinal" data-i18n-title="btnRetranscribeFinalTip" class="hidden px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)] text-xs font-semibold whitespace-nowrap cursor-pointer hover:border-[var(--primary)]" title="用完整錄音重新轉錄整場會議，漏字更少、發言者更準">
                 ✨會後精轉對話紀錄✨ (AI精緻轉錄，建議會後執行)
               </button>
-              <button id="btn-quick-download-transcript" type="button" data-i18n="btnQuickDownload" data-i18n-title="btnQuickDownloadTip" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold whitespace-nowrap cursor-pointer hover:opacity-90" title="一鍵下載完整原語言逐字稿（依時間順序 .txt）">
+              <button id="btn-quick-download-transcript" type="button" data-i18n="btnQuickDownload" data-i18n-title="btnQuickDownloadTip" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold whitespace-nowrap cursor-pointer hover:opacity-90" title="一鍵下載完整逐字稿（依時間順序 .txt）">
                 ⬇ 下載逐字稿
               </button>
             </div>
@@ -785,8 +785,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 <div data-i18n="feat3Desc" class="text-[var(--muted-foreground)] leading-relaxed">把你所屬行業的專有名詞、產品名與易錯詞加進術語表（可匯入 CSV、搜尋、隨時修改），即時注入語音辨識與翻譯。</div>
               </div>
               <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] space-y-1">
-                <div data-i18n="feat4Title" class="font-semibold text-[var(--foreground)]">📄 一鍵匯出原語言逐字稿</div>
-                <div data-i18n="feat4Desc" class="text-[var(--muted-foreground)] leading-relaxed">最新對話置頂免下拉；下載與複製自動依時間正序輸出純原語言逐字稿，方便自行整理會議紀要與待辦。</div>
+                <div data-i18n="feat4Title" class="font-semibold text-[var(--foreground)]">📄 一鍵匯出逐字稿</div>
+                <div data-i18n="feat4Desc" class="text-[var(--muted-foreground)] leading-relaxed">最新對話置頂免下拉；下載與複製自動依時間正序輸出純逐字稿，方便自行整理會議紀要與待辦。</div>
               </div>
             </div>
           </div>
@@ -833,9 +833,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           <!-- Desktop Sidebar Tabs -->
           <div class="hidden lg:grid grid-cols-4 gap-1 p-1 bg-[var(--card)] border border-[var(--card-border)] rounded-xl">
             <button type="button" data-side-tab="history" class="side-tab-btn py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]"><span data-i18n="sideTabHistory">歷史</span> (<span id="side-history-count">0</span>)</button>
-            <button type="button" data-side-tab="insights" data-i18n="sideTabInsights" class="side-tab-btn py-1.5 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">AI摘要</button>
+            <button type="button" data-side-tab="insights" data-i18n="sideTabInsights" class="side-tab-btn py-1.5 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">會議紀錄</button>
             <button type="button" data-side-tab="glossary" class="side-tab-btn py-1.5 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]"><span data-i18n="sideTabGlossary">術語表</span> (<span id="glossary-count">0</span>)</button>
-            <button type="button" data-side-tab="export" data-i18n="sideTabExport" class="side-tab-btn py-1.5 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">匯出與錄音檔</button>
+            <button type="button" data-side-tab="export" data-i18n="sideTabExport" class="side-tab-btn py-1.5 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">匯出與錄音</button>
           </div>
 
           <!-- Tab 0: Prominent Saved Meeting History -->
@@ -896,14 +896,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
               <div class="grid grid-cols-2 gap-2">
                 <button id="btn-generate-summary" type="button" data-i18n="btnGenerateSummary" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">
-                  生成AI摘要
+                  產生會議紀錄
                 </button>
                 <button id="btn-copy-summary" type="button" data-i18n="btnCopySummary" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
                   複製會議紀錄
                 </button>
               </div>
               <button id="btn-export-docx-insights" type="button" data-i18n="btnExportDocx" class="w-full py-2 rounded-lg bg-[var(--content)] text-[var(--link)] border border-[var(--primary)] text-xs font-semibold cursor-pointer hover:bg-[var(--secondary)]">
-                📄 匯出正式 Word 會議紀錄 (.docx)
+                📄 匯出 Word 會議紀錄
               </button>
             </div>
 
@@ -1000,26 +1000,26 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             </div>
 
             <div class="bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 space-y-2.5">
-              <div data-i18n="exportDocxHeading" class="text-xs font-semibold text-[var(--foreground)]">正式 Word 會議紀錄 (.docx)</div>
+              <div data-i18n="exportDocxHeading" class="text-xs font-semibold text-[var(--foreground)]">Word 會議紀錄</div>
               <p data-i18n="exportDocxDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">含會議資訊、重點、決議與待辦清單，可附上完整逐字稿。</p>
               <label class="flex items-center gap-2 cursor-pointer text-xs text-[var(--foreground)]">
                 <input id="chk-docx-appendix" type="checkbox" checked class="accent-[var(--primary)]">
-                <span data-i18n="chkDocxAppendix">附錄完整原語言逐字稿（依時間正序）</span>
+                <span data-i18n="chkDocxAppendix">附錄完整逐字稿（依時間正序）</span>
               </label>
               <button id="btn-export-docx" type="button" data-i18n="btnExportDocx" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">
-                📄 匯出正式 Word 會議紀錄 (.docx)
+                📄 匯出 Word 會議紀錄
               </button>
             </div>
 
             <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-2.5">
-              <div data-i18n="exportTxtHeading" class="text-xs font-semibold">匯出原語言逐字稿（依時間正序）</div>
+              <div data-i18n="exportTxtHeading" class="text-xs font-semibold">匯出逐字稿（依時間正序）</div>
               <button id="btn-export-txt" type="button" data-i18n="btnExportTxt" class="w-full py-2.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)]">
-                ⬇ 匯出並複製原語言逐字稿 (.txt)
+                ⬇ 匯出逐字稿 (.txt)
               </button>
             </div>
 
             <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-2.5">
-              <div data-i18n="exportCloudHeading" class="text-xs font-semibold">雲端同步資料夾與系統原生分享</div>
+              <div data-i18n="exportCloudHeading" class="text-xs font-semibold">存到雲端／分享</div>
               <p data-i18n="exportCloudDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">電腦可存進 OneDrive／Google Drive／iCloud 資料夾；手機可用分享選單傳出。</p>
               <div class="space-y-2">
                 <button id="btn-export-folder" type="button" data-i18n="btnExportFolder" class="hidden w-full py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)]">
@@ -1043,15 +1043,15 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 <div id="settings-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 hidden">
       <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-xl">
         <div class="flex items-center justify-between px-4 py-3.5 border-b border-[var(--card-border)]">
-          <h2 data-i18n="settingsTitle" class="text-sm font-bold m-0">語音引擎與口譯設定</h2>
+          <h2 data-i18n="settingsTitle" class="text-sm font-bold m-0">設定</h2>
           <button id="btn-close-settings" type="button" data-i18n="btnClose" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">關閉</button>
         </div>
 
         <!-- 3-Tab Navigation Bar -->
         <div class="px-4 pt-3">
           <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-            <button type="button" data-settings-tab="engines" data-i18n="settingsTabEngines" class="settings-tab-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">🔑 引擎與金鑰</button>
-            <button type="button" data-settings-tab="audio" data-i18n="settingsTabAudio" class="settings-tab-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">🎙 收音與靜音</button>
+            <button type="button" data-settings-tab="engines" data-i18n="settingsTabEngines" class="settings-tab-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">⚙️ 基本</button>
+            <button type="button" data-settings-tab="audio" data-i18n="settingsTabAudio" class="settings-tab-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">🛠 進階</button>
             <button type="button" data-settings-tab="security" data-i18n="settingsTabSecurity" class="settings-tab-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">🔒 安全與備份</button>
           </div>
         </div>
@@ -1061,48 +1061,37 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           <div id="settings-pane-engines" class="space-y-3">
             <!-- Engine & 60+ Language Translation Direction -->
             <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="grid grid-cols-1 gap-2.5">
                 <div class="space-y-1">
-                  <label for="cfg-stt-mode" data-i18n="cfgSttModeLabel" class="font-semibold block">即時語音引擎模式</label>
-                  <select id="cfg-stt-mode" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
-                    <option value="gemini-transcribe-live" data-i18n="optSttGeminiLive">Gemini 即時聽寫＋翻譯</option>
-                    <option value="soniox-live" data-i18n="optSttSoniox">Soniox STT v6 即時串流（原生多人區分＋中英夾雜最強）</option>
-                    <option value="deepgram-live" data-i18n="optSttDeepgram">Deepgram Nova-3 即時串流（原生多人區分・送 $200 額度）</option>
-                    <option value="gemini-audio" data-i18n="optSttGeminiAudio">Gemini 智慧斷句（16kHz 無損 WAV・重疊防漏字）</option>
-                    <option value="gemini-live" data-i18n="optSttGeminiSync">Gemini Live 同步口譯（超低延遲串流）</option>
-                    <option value="webspeech-gemini" data-i18n="optSttWebSpeech">Web Speech + Gemini</option>
-                  </select>
-                </div>
-                <div class="space-y-1">
-                  <label for="cfg-translation-mode" data-i18n="cfgTransModeLabel" class="font-semibold block">翻譯方向模式</label>
+                  <label for="cfg-translation-mode" data-i18n="cfgTransModeLabel" class="font-semibold block">翻譯方向</label>
                   <select id="cfg-translation-mode" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
                     <option value="one-way" data-i18n="optTransOneWay">→ 單向（只翻外語）</option>
-                    <option value="two-way" data-i18n="optTransTwoWay">⇄ 雙向互譯（外語 ⇄ 目標語言）</option>
+                    <option value="two-way" data-i18n="optTransTwoWay">⇄ 雙向互譯</option>
                   </select>
                 </div>
               </div>
 
               <div class="pt-2 border-t border-[var(--card-border)] space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span data-i18n="cfgLangPairHeading" class="font-semibold text-xs">🌍 多國語言設定（支援 70 國語言）</span>
+                  <span data-i18n="cfgLangPairHeading" class="font-semibold text-xs">🌍 語言（支援 70 種）</span>
                   <input id="cfg-lang-search" type="text" data-i18n-placeholder="cfgLangSearchPh" placeholder="🔍 搜尋語言（例：日文、英文、vi）..." class="w-full sm:w-40 px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]">
                 </div>
                 <div id="cfg-lang-search-results" class="hidden p-2 rounded-lg bg-[var(--card)] border border-[var(--primary)] space-y-1.5 overflow-y-auto" style="max-height: 160px;"></div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div class="space-y-1">
-                    <label for="cfg-source-mode" data-i18n="cfgSourceModeLabel" class="text-[var(--muted-foreground)] block">對方外語偵測方式</label>
+                    <label for="cfg-source-mode" data-i18n="cfgSourceModeLabel" class="text-[var(--muted-foreground)] block">對方說的語言</label>
                     <select id="cfg-source-mode" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
-                      <option value="auto" data-i18n="optSourceAuto">自動偵測所有外語（60+ 語）</option>
-                      <option value="fixed" data-i18n="optSourceFixed">鎖定指定外語（重口音／特定語種準度↑）</option>
+                      <option value="auto" data-i18n="optSourceAuto">自動偵測</option>
+                      <option value="fixed" data-i18n="optSourceFixed">指定語言（口音重時較準）</option>
                     </select>
                   </div>
                   <div class="space-y-1">
-                    <label for="cfg-source-lang" data-i18n="cfgSourceLangLabel" class="text-[var(--muted-foreground)] block">指定外語／雙向對方語言</label>
+                    <label for="cfg-source-lang" data-i18n="cfgSourceLangLabel" class="text-[var(--muted-foreground)] block">指定的對方語言</label>
                     <select id="cfg-source-lang" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]"></select>
                   </div>
                 </div>
                 <div class="space-y-1">
-                  <label for="cfg-target-lang" data-i18n="cfgTargetLangLabel" class="text-[var(--muted-foreground)] block">我的目標輸出語言（譯文顯示語言）</label>
+                  <label for="cfg-target-lang" data-i18n="cfgTargetLangLabel" class="text-[var(--muted-foreground)] block">翻譯成</label>
                   <select id="cfg-target-lang" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]"></select>
                 </div>
               </div>
@@ -1111,23 +1100,81 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             <!-- Gemini Key -->
             <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <label for="cfg-gemini-key" data-i18n="cfgGeminiKeyLabel" class="font-semibold block">Google Gemini API Key（即時多模態音訊主力）</label>
+                <label for="cfg-gemini-key" data-i18n="cfgGeminiKeyLabel" class="font-semibold block">🔑 Gemini API Key（必填）</label>
               </div>
               <div class="flex gap-2">
                 <input id="cfg-gemini-key" type="password" placeholder="AIzaSy..." class="flex-1 min-w-0 px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
                 <button id="btn-toggle-keys" type="button" class="px-2.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-medium cursor-pointer shrink-0">顯示</button>
                 <button id="btn-test-gemini" type="button" data-i18n="btnTest" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-semibold cursor-pointer shrink-0">測試</button>
               </div>
+              <div id="gemini-test-msg" class="hidden p-2 rounded-lg text-xs"></div>
+            </div>
+
+            <!-- Voice Enhancement & Laptop Mic Boost -->
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+              <div data-i18n="cfgVoiceHeading" class="font-semibold text-xs">🎙 麥克風</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label for="cfg-enhance" data-i18n="cfgEnhanceLabel" class="text-[var(--muted-foreground)] block">人聲加強模式</label>
+                  <select id="cfg-enhance" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+                    <option value="laptop" data-i18n="optEnhLaptop">人聲增強（推薦）</option>
+                    <option value="farfield" data-i18n="optEnhFarfield">遠距強效（大會議室）</option>
+                    <option value="off" data-i18n="optEnhOff">原音（外接麥克風適用）</option>
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label for="cfg-mic-device" class="text-[var(--muted-foreground)] flex justify-between gap-2">
+                    <span data-i18n="cfgMicDeviceLabel">麥克風輸入裝置</span>
+                    <span class="flex items-center gap-2 shrink-0">
+                      <button id="btn-test-mic" type="button" data-i18n="btnTestMic" class="text-[var(--success)] font-semibold cursor-pointer">🎙 3 秒測音</button>
+                      <button id="btn-refresh-mics" type="button" data-i18n="btnRefreshMics" class="text-[var(--link)] cursor-pointer">重新偵測</button>
+                    </span>
+                  </label>
+                  <select id="cfg-mic-device" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]"><option value="">系統預設麥克風</option><option value="">麥克風裝置 1</option></select>
+                </div>
+              </div>
+
+              <div id="mic-test-wrap" class="hidden p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span id="mic-test-status" class="text-[var(--foreground)] font-medium">正在偵測麥克風音量...</span>
+                  <span id="mic-test-pct" class="font-mono text-[var(--muted-foreground)]">0%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div id="mic-test-bar" class="h-full bg-[var(--success)] rounded-full transition-all duration-75" style="width: 0%"></div>
+                </div>
+              </div>
+              <div id="external-mic-tip" class="hidden p-2 rounded-lg bg-[var(--card)] border border-[var(--warning)] text-xs text-[var(--warning)] leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Audio, Mic & Silence -->
+          <div id="settings-pane-audio" class="hidden space-y-3">
+            <!-- Engine & model (advanced) -->
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+              <p data-i18n="cfgAdvancedIntro" class="m-0 text-[var(--muted-foreground)] leading-relaxed">一般使用不需要調整這裡；遇到辨識不準或想換引擎時再來。</p>
+              <div class="space-y-1">
+                  <label for="cfg-stt-mode" data-i18n="cfgSttModeLabel" class="font-semibold block">語音辨識引擎</label>
+                  <select id="cfg-stt-mode" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+                    <option value="gemini-transcribe-live" data-i18n="optSttGeminiLive">Gemini 即時聽寫＋翻譯</option>
+                    <option value="soniox-live" data-i18n="optSttSoniox">Soniox（擅長中英夾雜、區分發言者）</option>
+                    <option value="deepgram-live" data-i18n="optSttDeepgram">Deepgram（可區分發言者）</option>
+                    <option value="gemini-audio" data-i18n="optSttGeminiAudio">Gemini 分段辨識（較穩定）</option>
+                    <option value="gemini-live" data-i18n="optSttGeminiSync">Gemini Live 同步口譯（最低延遲）</option>
+                    <option value="webspeech-gemini" data-i18n="optSttWebSpeech">Web Speech + Gemini</option>
+                  </select>
+                </div>
+              <div class="space-y-1">
+                <label for="cfg-gemini-model" data-i18n="cfgGeminiModelLabel" class="text-[var(--muted-foreground)] block">Gemini 模型</label>
               <div class="flex gap-2">
                 <select id="cfg-gemini-model" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
-                  <option value="gemini-3.5-flash-lite" data-i18n="optGemini35Lite">gemini-3.5-flash-lite（推薦：免費額度高、翻譯極速穩定）</option>
-                  <option value="gemini-3.6-flash" data-i18n="optGemini36">gemini-3.6-flash（標準 Flash：需帳號支援該模型額度）</option>
-                  <option value="gemini-3.8-flash" data-i18n="optGemini38">gemini-3.8-flash（旗艦 Flash：需帳號支援該模型額度）</option>
+                  <option value="gemini-3.5-flash-lite" data-i18n="optGemini35Lite">gemini-3.5-flash-lite（推薦）</option>
+                  <option value="gemini-3.6-flash" data-i18n="optGemini36">gemini-3.6-flash</option>
+                  <option value="gemini-3.8-flash" data-i18n="optGemini38">gemini-3.8-flash（較強，需帳號有額度）</option>
                   <option value="gemini-4-hydrogen" data-i18n="optGemini4">gemini-4-hydrogen（Gemini 4 快速模型）</option>
                 </select>
                 <button id="btn-list-gemini-models" type="button" data-i18n="btnListModels" class="px-2.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium cursor-pointer shrink-0">偵測可用模型</button>
               </div>
-              <div id="gemini-test-msg" class="hidden p-2 rounded-lg text-xs"></div>
+              </div>
             </div>
 
             <!-- Soniox Real-Time STT v6 Config (Optional Engine) -->
@@ -1162,7 +1209,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             <!-- Deepgram Nova-3 Config (Optional Engine) -->
             <div id="cfg-deepgram-box" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <label for="cfg-deepgram-key" data-i18n="cfgDeepgramLabel" class="font-semibold text-xs">Deepgram API Key（Nova-3 原生多人區分・註冊送 $200）</label>
+                <label for="cfg-deepgram-key" data-i18n="cfgDeepgramLabel" class="font-semibold text-xs">Deepgram API Key（可區分發言者）</label>
                 <a href="https://console.deepgram.com/" target="_blank" rel="noopener" data-i18n="linkDeepgramConsole" class="text-xs text-[var(--link)] underline shrink-0">前往 Deepgram Console</a>
               </div>
               <div class="flex gap-2">
@@ -1181,62 +1228,25 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               </div>
               <div id="deepgram-test-msg" class="hidden p-2 rounded-lg text-xs"></div>
             </div>
-          </div>
 
-          <!-- TAB 2: Audio, Mic & Silence -->
-          <div id="settings-pane-audio" class="hidden space-y-3">
-            <!-- Voice Enhancement & Laptop Mic Boost -->
             <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
-              <div data-i18n="cfgVoiceHeading" class="font-semibold text-xs">麥克風收音加強（內建防爆音限幅器・專治筆電弱收音）</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="space-y-1">
-                  <label for="cfg-enhance" data-i18n="cfgEnhanceLabel" class="text-[var(--muted-foreground)] block">人聲加強模式</label>
-                  <select id="cfg-enhance" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
-                    <option value="laptop" data-i18n="optEnhLaptop">人聲增強（推薦：柔和降噪＋防破音限幅）</option>
-                    <option value="farfield" data-i18n="optEnhFarfield">遠距強效（大會議室遠距離收音＋防破音限幅）</option>
-                    <option value="off" data-i18n="optEnhOff">原音純淨（零處理・搭配外接好麥克風推薦）</option>
-                  </select>
-                </div>
-                <div class="space-y-1">
-                  <label for="cfg-mic-device" class="text-[var(--muted-foreground)] flex justify-between gap-2">
-                    <span data-i18n="cfgMicDeviceLabel">麥克風輸入裝置</span>
-                    <span class="flex items-center gap-2 shrink-0">
-                      <button id="btn-test-mic" type="button" data-i18n="btnTestMic" class="text-[var(--success)] font-semibold cursor-pointer">🎙 3 秒測音</button>
-                      <button id="btn-refresh-mics" type="button" data-i18n="btnRefreshMics" class="text-[var(--link)] cursor-pointer">重新偵測</button>
-                    </span>
-                  </label>
-                  <select id="cfg-mic-device" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]"><option value="">系統預設麥克風</option><option value="">麥克風裝置 1</option></select>
-                </div>
-              </div>
-
-              <div id="mic-test-wrap" class="hidden p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
-                <div class="flex items-center justify-between gap-2 text-xs">
-                  <span id="mic-test-status" class="text-[var(--foreground)] font-medium">正在偵測麥克風音量...</span>
-                  <span id="mic-test-pct" class="font-mono text-[var(--muted-foreground)]">0%</span>
-                </div>
-                <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
-                  <div id="mic-test-bar" class="h-full bg-[var(--success)] rounded-full transition-all duration-75" style="width: 0%"></div>
-                </div>
-              </div>
-              <div id="external-mic-tip" class="hidden p-2 rounded-lg bg-[var(--card)] border border-[var(--warning)] text-xs text-[var(--warning)] leading-relaxed"></div>
-
               <div class="space-y-1">
                 <label for="cfg-gain-db" class="flex justify-between text-[var(--muted-foreground)]">
-                  <span data-i18n="cfgGainLabel">額外人聲增益（太小聲再微調，過高會降低辨識率）</span>
+                  <span data-i18n="cfgGainLabel">額外音量（太小聲再調，太大反而不準）</span>
                   <span id="cfg-gain-label" class="font-mono text-[var(--foreground)]">+0 dB</span>
                 </label>
                 <input id="cfg-gain-db" type="range" min="0" max="12" step="1" value="0" class="w-full accent-[var(--primary)]">
               </div>
 
               <label class="flex items-center justify-between gap-2 pt-1 cursor-pointer">
-                <span data-i18n="cfgLiveAudioLabel" class="text-[var(--muted-foreground)]">Gemini Live 耳機同步語音播報（建議戴耳機再開啟，避免筆電回音）</span>
+                <span data-i18n="cfgLiveAudioLabel" class="text-[var(--muted-foreground)]">Gemini Live 語音播報翻譯（請戴耳機）</span>
                 <input id="cfg-live-audio" type="checkbox" class="accent-[var(--primary)]">
               </label>
             </div>
 
             <!-- Anti-Cut & Zero-Word-Loss Segmentation Controls -->
             <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
-              <div data-i18n="cfgSegHeading" class="font-semibold text-xs">智慧斷句與防漏字設定（避免話沒講完就被切斷）</div>
+              <div data-i18n="cfgSegHeading" class="font-semibold text-xs">斷句與自動暫停</div>
               <div class="space-y-1">
                 <label for="cfg-pause-ms" class="flex justify-between text-[var(--muted-foreground)]">
                   <span data-i18n="cfgPauseLabel">停頓多久算一句（建議 0.9–1.2 秒）</span>
@@ -1253,7 +1263,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="space-y-1">
-                  <label for="cfg-auto-pause-min" data-i18n="cfgAutoPauseLabel" class="text-[var(--muted-foreground)] block">連續靜音自動暫停（防忘記關錄音）</label>
+                  <label for="cfg-auto-pause-min" data-i18n="cfgAutoPauseLabel" class="text-[var(--muted-foreground)] block">安靜多久自動暫停</label>
                   <select id="cfg-auto-pause-min" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
                     <option value="5" data-i18n="optAutoPause5">連續靜音 5 分鐘自動暫停（推薦）</option>
                     <option value="3" data-i18n="optAutoPause3">連續靜音 3 分鐘自動暫停</option>
@@ -1293,7 +1303,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             </div>
 
             <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
-              <div data-i18n="cfgBackupHeading" class="font-semibold text-xs">金鑰與術語表本機備份（防止預覽視窗重置）</div>
+              <div data-i18n="cfgBackupHeading" class="font-semibold text-xs">備份金鑰與術語表</div>
               <p data-i18n="cfgBackupDesc" class="text-[var(--muted-foreground)] leading-relaxed m-0">
                 建議匯出一份備份。瀏覽器清除資料後，可匯入快速還原。
               </p>
@@ -1412,7 +1422,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             <div id="delete-history-target-meta" class="font-mono text-xs text-[var(--muted-foreground)]"></div>
           </div>
           <p data-i18n="delHistWarning" class="text-[var(--muted-foreground)] leading-relaxed m-0">
-            此動作無法復原，這場會議的完整逐字稿、AI摘要與錄音檔將從本機永久刪除。請確認是否真的要刪除？
+            此動作無法復原，這場會議的逐字稿、會議紀錄與錄音檔將從本機永久刪除。請確認是否真的要刪除？
           </p>
           <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
             <button id="btn-cancel-delete-history" type="button" data-i18n="btnCancel" class="px-3.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-semibold cursor-pointer hover:opacity-90">取消</button>
@@ -1525,7 +1535,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         <div class="p-4 space-y-3 text-xs">
           <!-- Translation Direction Toggle -->
           <div class="space-y-1.5">
-            <div data-i18n="cfgTransModeLabel" class="font-semibold text-[var(--foreground)]">翻譯方向模式</div>
+            <div data-i18n="cfgTransModeLabel" class="font-semibold text-[var(--foreground)]">翻譯方向</div>
             <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">
               <button type="button" data-lp-dir="one-way" data-i18n="lpDirOneWay" class="lp-dir-btn py-2 px-2 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">→ 單向翻譯（只翻外語）</button>
               <button type="button" data-lp-dir="two-way" data-i18n="lpDirTwoWay" class="lp-dir-btn py-2 px-2 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)]">⇄ 雙向互譯</button>
@@ -2062,9 +2072,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             btnCancelUpload: '停止',
             mTabTranscript: '會議',
             mTabHistory: '歷史',
-            mTabInsights: 'AI摘要',
+            mTabInsights: '會議紀錄',
             mTabGlossary: '術語表',
-            mTabExport: '匯出與錄音檔',
+            mTabExport: '匯出與錄音',
             filterAll: '全部',
             filterRemote: '僅客戶',
             filterMe: '僅我方',
@@ -2073,7 +2083,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             flipOrderTransFirst: '譯文優先',
             flipOrderTip: '切換原文或譯文置頂',
             btnQuickDownload: '⬇ 下載逐字稿',
-            btnQuickDownloadTip: '一鍵下載完整原語言逐字稿（依時間順序 .txt）',
+            btnQuickDownloadTip: '一鍵下載完整逐字稿（依時間順序 .txt）',
             processingText: 'AI 正在處理最新語音片段...',
             interimListening: '辨識中...',
             interimNewestTop: '最新對話置頂顯示',
@@ -2112,24 +2122,24 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             feat2Desc: '即時依聲紋標註「發言者 1／2…」，點擊標籤可整場批次改名，會後亦可一鍵用錄音檔 AI 精準校對。',
             feat3Title: '📖 自訂專業術語表',
             feat3Desc: '把你所屬行業的專有名詞、產品名與易錯詞加進術語表（可匯入 CSV、搜尋、隨時修改），即時注入語音辨識與翻譯。',
-            feat4Title: '📄 一鍵匯出原語言逐字稿',
-            feat4Desc: '最新對話置頂免下拉；下載與複製自動依時間正序輸出純原語言逐字稿，方便自行整理會議紀要與待辦。',
+            feat4Title: '📄 一鍵匯出逐字稿',
+            feat4Desc: '最新對話置頂免下拉；下載與複製自動依時間正序輸出純逐字稿，方便自行整理會議紀要與待辦。',
             manualRoleRemote: '客戶',
             manualRoleMe: '我方',
             manualRoleTip: '點擊切換客戶/我方',
             manualInputPlaceholder: '輸入英文或中文句子按翻譯，立即測試口譯與術語表...',
             btnManualSubmit: '翻譯',
             sideTabHistory: '歷史',
-            sideTabInsights: 'AI摘要',
+            sideTabInsights: '會議紀錄',
             sideTabGlossary: '術語表',
-            sideTabExport: '匯出與錄音檔',
+            sideTabExport: '匯出與錄音',
             historyHeading: '歷史會議清單',
             btnNewMeetingSmall: '＋ 新會議',
             historySearchPlaceholder: '搜尋歷史會議名稱或對話內容...',
             historyEmpty: '尚無歷史會議（結束會議或點「＋ 新會議」後會自動保存於此，方便隨時回看與匯出）。',
             historyNoMatch: '找不到符合搜尋條件的歷史會議。',
             historyViewing: '檢視中',
-            historySummaryBadge: '含摘要',
+            historySummaryBadge: '含紀錄',
             historyLines: '{n} 則發言',
             historyBtnOpen: '開啟',
             historyBtnRename: '改名',
@@ -2140,11 +2150,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             historyLoadedNotice: '已載入歷史會議：「{title}」',
             historyDeletedNotice: '已永久刪除歷史會議：「{title}」',
             historyRenamedNotice: '已將歷史會議改名為「{title}」！',
-            historyExportedNotice: '已匯出「{title}」原語言逐字稿 (.txt)！',
-            btnGenerateSummary: '生成AI摘要',
-            btnUpdateSummary: '更新AI摘要',
-            btnCopySummary: '複製AI摘要',
-            summaryEmpty: '產生逐字稿後，點擊「生成AI摘要」，系統會自動提煉核心重點、已達成決議、負責人待辦事項與潛在風險。',
+            historyExportedNotice: '已匯出「{title}」逐字稿 (.txt)！',
+            btnGenerateSummary: '產生會議紀錄',
+            btnUpdateSummary: '更新會議紀錄',
+            btnCopySummary: '複製會議紀錄',
+            summaryEmpty: '有逐字稿後，點「產生會議紀錄」，AI 會整理出重點、決議與待辦事項。',
             summaryExec: '核心重點摘要',
             summaryDecisions: '已達成決議',
             summaryActions: '待辦事項',
@@ -2173,17 +2183,20 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             audioEmptyHint: '使用「麥克風收音」或「雙軌」結束錄音後，完整音檔會顯示於此供回放與下載。',
             btnDownloadAudio: '下載會議錄音檔 ({mb} MB)',
             btnAudioRediarize: '🎙 只重新區分發言者',
-            exportTxtHeading: '匯出原語言逐字稿（依時間正序）',
-            btnExportTxt: '⬇ 匯出並複製原語言逐字稿 (.txt)',
-            settingsTitle: '語音引擎與口譯設定',
-            cfgGeminiKeyLabel: 'Google Gemini API Key（即時多模態音訊主力）',
+            audioMoreOptions: '更多選項',
+            audioRetranscribeHint: '會議結束後建議執行一次，逐字稿會更完整。',
+            audioRediarizeHint: '逐字稿不變，只重新判斷每句是誰說的。',
+            exportTxtHeading: '匯出逐字稿（依時間正序）',
+            btnExportTxt: '⬇ 匯出逐字稿 (.txt)',
+            settingsTitle: '設定',
+            cfgGeminiKeyLabel: '🔑 Gemini API Key（必填）',
             btnClearKeys: '🗑 清除本機金鑰',
             btnShow: '顯示',
             btnHide: '隱藏',
             btnTest: '測試',
-            optGemini35Lite: 'gemini-3.5-flash-lite（推薦：免費額度高、翻譯極速穩定）',
-            optGemini36: 'gemini-3.6-flash（標準 Flash：需帳號支援該模型額度）',
-            optGemini38: 'gemini-3.8-flash（旗艦 Flash：需帳號支援該模型額度）',
+            optGemini35Lite: 'gemini-3.5-flash-lite（推薦）',
+            optGemini36: 'gemini-3.6-flash',
+            optGemini38: 'gemini-3.8-flash（較強，需帳號有額度）',
             optGemini4: 'gemini-4-hydrogen（Gemini 4 快速模型）',
             btnListModels: '偵測可用模型',
             cfgKeyModeLabel: 'API Key 本機加密與保存模式',
@@ -2193,12 +2206,12 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgPassPlaceholder: '輸入自訂解鎖密碼（至少 4 碼，更改模式或重設密碼時填入）',
             cfgPassHint: '密碼不會存於本機；忘記密碼時可點擊上方「清除本機金鑰」重新輸入 API Key。',
             cfgKeySecurityDesc: '金鑰一律加密保存，只會直接傳給對應的 AI 服務，不經其他伺服器。',
-            cfgSttModeLabel: '即時語音引擎模式',
+            cfgSttModeLabel: '語音辨識引擎',
             optSttGeminiLive: 'Gemini 即時聽寫＋翻譯',
-            optSttSoniox: 'Soniox STT v6 即時串流（原生多人區分＋中英夾雜最強）',
-            optSttDeepgram: 'Deepgram Nova-3 即時串流（原生多人區分・送 $200 額度）',
-            optSttGeminiAudio: 'Gemini 智慧斷句（16kHz 無損 WAV・重疊防漏字）',
-            optSttGeminiSync: 'Gemini Live 同步口譯（超低延遲串流）',
+            optSttSoniox: 'Soniox（擅長中英夾雜、區分發言者）',
+            optSttDeepgram: 'Deepgram（可區分發言者）',
+            optSttGeminiAudio: 'Gemini 分段辨識（較穩定）',
+            optSttGeminiSync: 'Gemini Live 同步口譯（最低延遲）',
             optSttWebSpeech: 'Web Speech + Gemini',
             cfgSonioxLabel: 'Soniox API Key（擅長區分發言者、中英夾雜）',
             linkSonioxConsole: '前往 Soniox Console',
@@ -2208,29 +2221,29 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             optSonioxZh: '中文為主（zh）',
             optSonioxAuto: '60+ 語言全自動偵測',
             cfgSonioxDesc: '自動載入你的術語表；若同時填入 Gemini Key 會自動即時繁中翻譯。',
-            cfgDeepgramLabel: 'Deepgram API Key（Nova-3 原生多人區分・註冊送 $200）',
+            cfgDeepgramLabel: 'Deepgram API Key（可區分發言者）',
             linkDeepgramConsole: '前往 Deepgram Console',
             cfgDeepgramPlaceholder: '貼上 Deepgram API Key（加密保存）',
             optDgMulti: 'Nova-3 多語自動切換（55 語・中英夾雜推薦）',
             optDgZhTw: 'Nova-3 繁體中文專用（zh-TW）',
             optDgEn: 'Nova-3 英文高準度（en・歐美客戶會議）',
             cfgDeepgramDesc: '可區分發言者並套用術語表；搭配 Gemini Key 即可同步翻譯。',
-            cfgVoiceHeading: '麥克風收音加強（內建防爆音限幅器・專治筆電弱收音）',
+            cfgVoiceHeading: '🎙 麥克風',
             cfgEnhanceLabel: '人聲加強模式',
-            optEnhLaptop: '人聲增強（推薦：柔和降噪＋防破音限幅）',
-            optEnhFarfield: '遠距強效（大會議室遠距離收音＋防破音限幅）',
-            optEnhOff: '原音純淨（零處理・搭配外接好麥克風推薦）',
+            optEnhLaptop: '人聲增強（推薦）',
+            optEnhFarfield: '遠距強效（大會議室）',
+            optEnhOff: '原音（外接麥克風適用）',
             cfgMicDeviceLabel: '麥克風輸入裝置',
             btnRefreshMics: '重新偵測',
-            cfgGainLabel: '額外人聲增益（太小聲再微調，過高會降低辨識率）',
-            cfgLiveAudioLabel: 'Gemini Live 耳機同步語音播報（建議戴耳機再開啟，避免筆電回音）',
-            cfgSegHeading: '智慧斷句與防漏字設定（避免話沒講完就被切斷）',
+            cfgGainLabel: '額外音量（太小聲再調，太大反而不準）',
+            cfgLiveAudioLabel: 'Gemini Live 語音播報翻譯（請戴耳機）',
+            cfgSegHeading: '斷句與自動暫停',
             cfgPauseLabel: '停頓多久算一句（建議 0.9–1.2 秒）',
             cfgChunkLabel: '一句最長多久（超過自動切句）',
-            cfgWebSpeechLabel: 'Web Speech 備援模式辨識語言（僅 Web Speech 模式使用）',
+            cfgWebSpeechLabel: 'Web Speech 辨識語言（僅該引擎使用）',
             optWsZhTw: '繁體中文／中英夾雜 (zh-TW)',
             optWsEnUs: '英文為主 (en-US)',
-            cfgBackupHeading: '金鑰與術語表本機備份（防止預覽視窗重置）',
+            cfgBackupHeading: '備份金鑰與術語表',
             cfgBackupDesc: '建議匯出一份備份。瀏覽器清除資料後，可匯入快速還原。',
             btnExportCfg: '匯出設定檔 (.json)',
             btnImportCfg: '一鍵匯入設定檔',
@@ -2256,7 +2269,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             newMeetingConfirmStart: '確定並開始錄音',
             newMeetingConfirmNew: '建立會議',
             delHistTitle: '⚠️ 確認刪除歷史會議？',
-            delHistWarning: '此動作無法復原，這場會議的完整逐字稿、AI摘要與錄音檔將從本機永久刪除。請確認是否真的要刪除？',
+            delHistWarning: '此動作無法復原，這場會議的逐字稿、會議紀錄與錄音檔將從本機永久刪除。請確認是否真的要刪除？',
             btnConfirmDelete: '確認永久刪除',
             badgeNoKey: '尚未填入 API Key',
             badgeLocked: '🔒 金鑰已鎖定（請輸入密碼）',
@@ -2296,7 +2309,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             optSonioxRegionUs: '🇺🇸 美國節點（Global Default）',
             optSonioxRegionEu: '🇪🇺 歐洲節點（EU Data Residency）',
             btnTestMic: '🎙 3 秒測音',
-            cfgAutoPauseLabel: '連續靜音自動暫停（防忘記關錄音）',
+            cfgAutoPauseLabel: '安靜多久自動暫停',
             optAutoPause5: '連續靜音 5 分鐘自動暫停（推薦）',
             optAutoPause3: '連續靜音 3 分鐘自動暫停',
             optAutoPause0: '關閉自動暫停',
@@ -2309,20 +2322,22 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             silence15sWarn: '⚠️ 開錄 15 秒尚未偵測到任何聲音！請檢查麥克風硬體靜音鍵、瀏覽器權限或是否選錯收音裝置。',
             autoPausedSilence: '⏸ 已安靜 {m} 分鐘，自動暫停錄音；要繼續請按「繼續」。',
             micFallbackNotice: '🎙 外接麥克風已斷線，系統已自動無縫切換回內建預設麥克風繼續錄音（不斷錄）！',
-            settingsTabEngines: '🔑 引擎與金鑰',
-            settingsTabAudio: '🎙 收音與靜音',
+            settingsTabEngines: '⚙️ 基本',
+            settingsTabAudio: '🛠 進階',
             settingsTabSecurity: '🔒 安全與備份',
+            cfgAdvancedIntro: '一般使用不需要調整這裡；遇到辨識不準或想換引擎時再來。',
+            cfgGeminiModelLabel: 'Gemini 模型',
             quickTransModeTip: '點此選擇 70 國語言與切換單向／雙向翻譯',
-            cfgTransModeLabel: '翻譯方向模式',
+            cfgTransModeLabel: '翻譯方向',
             optTransOneWay: '→ 單向（只翻外語）',
-            optTransTwoWay: '⇄ 雙向互譯（外語 ⇄ 目標語言）',
-            cfgLangPairHeading: '🌍 多國語言設定（支援 70 國語言）',
+            optTransTwoWay: '⇄ 雙向互譯',
+            cfgLangPairHeading: '🌍 語言（支援 70 種）',
             cfgLangSearchPh: '🔍 搜尋語言（例：日文、英文、vi）...',
-            cfgSourceModeLabel: '對方外語偵測方式',
-            optSourceAuto: '自動偵測所有外語（70 語）',
-            optSourceFixed: '鎖定指定外語（重口音／特定語種準度↑）',
-            cfgSourceLangLabel: '指定外語／雙向對方語言',
-            cfgTargetLangLabel: '我的目標輸出語言（譯文顯示語言）',
+            cfgSourceModeLabel: '對方說的語言',
+            optSourceAuto: '自動偵測',
+            optSourceFixed: '指定語言（口音重時較準）',
+            cfgSourceLangLabel: '指定的對方語言',
+            cfgTargetLangLabel: '翻譯成',
             langGroupPinned: '常用語言（置頂）',
             langGroupAll: '全部語言（70 語）',
             lpTitle: '🌍 選擇翻譯語言與方向（70 國語言）',
@@ -2399,13 +2414,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             btnSaveAsPrompt: '另存新範本',
             btnResetPrompt: '還原預設',
             btnDeletePrompt: '刪除範本',
-            btnExportDocx: '📄 匯出正式 Word 會議紀錄 (.docx)',
+            btnExportDocx: '📄 匯出 Word 會議紀錄',
             iosReminderTitle: '📱 iPhone / iPad 散會立即備份提醒',
             iosReminderDesc: 'Safari 超過 7 天沒開可能清除本機資料，散會後請用下方「📤 分享／存至個人雲端」另存一份。',
-            exportDocxHeading: '正式 Word 會議紀錄 (.docx)',
+            exportDocxHeading: 'Word 會議紀錄',
             exportDocxDesc: '含會議資訊、重點、決議與待辦清單，可附上完整逐字稿。',
-            chkDocxAppendix: '附錄完整原語言逐字稿（依時間正序）',
-            exportCloudHeading: '雲端同步資料夾與系統原生分享',
+            chkDocxAppendix: '附錄完整逐字稿（依時間正序）',
+            exportCloudHeading: '存到雲端／分享',
             exportCloudDesc: '電腦可存進 OneDrive／Google Drive／iCloud 資料夾；手機可用分享選單傳出。',
             btnExportFolder: '📁 存到雲端同步資料夾（Word＋逐字稿＋錄音）',
             btnExportShare: '📤 分享／存至個人雲端（Word / 逐字稿）',
@@ -2465,7 +2480,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             btnCancelUpload: 'Stop',
             mTabTranscript: 'Meeting',
             mTabHistory: 'History',
-            mTabInsights: 'AI Summary',
+            mTabInsights: 'Minutes',
             mTabGlossary: 'Glossary',
             mTabExport: 'Export & Audio',
             filterAll: 'All',
@@ -2523,7 +2538,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             manualInputPlaceholder: 'Type a sentence to test instant translation & glossary...',
             btnManualSubmit: 'Translate',
             sideTabHistory: 'History',
-            sideTabInsights: 'AI Summary',
+            sideTabInsights: 'Minutes',
             sideTabGlossary: 'Glossary',
             sideTabExport: 'Export & Audio',
             historyHeading: 'Saved Meetings',
@@ -2532,7 +2547,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             historyEmpty: 'No saved meetings yet. Meetings are automatically saved here when you stop recording or start a new meeting.',
             historyNoMatch: 'No saved meetings match your search.',
             historyViewing: 'Viewing',
-            historySummaryBadge: 'Summary',
+            historySummaryBadge: 'Minutes',
             historyLines: '{n} lines',
             historyBtnOpen: 'Open',
             historyBtnRename: 'Rename',
@@ -2544,10 +2559,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             historyDeletedNotice: 'Permanently deleted meeting: "{title}"',
             historyRenamedNotice: 'Renamed meeting to "{title}"!',
             historyExportedNotice: 'Exported chronological transcript (.txt) for "{title}"!',
-            btnGenerateSummary: 'Generate AI Summary',
-            btnUpdateSummary: 'Update AI Summary',
-            btnCopySummary: 'Copy AI Summary',
-            summaryEmpty: 'Once you have transcript lines, click "Generate Summary" to extract key takeaways, decisions, action items, and open risks.',
+            btnGenerateSummary: 'Generate Minutes',
+            btnUpdateSummary: 'Update Minutes',
+            btnCopySummary: 'Copy Minutes',
+            summaryEmpty: 'Once you have transcript lines, tap "Generate Minutes" to get key points, decisions and action items.',
             summaryExec: 'Executive Summary',
             summaryDecisions: 'Key Decisions',
             summaryActions: 'Action Items',
@@ -2576,17 +2591,20 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             audioEmptyHint: 'After stopping a Mic or Dual-Track recording, the full audio file will appear here for playback and download.',
             btnDownloadAudio: 'Download Audio ({mb} MB)',
             btnAudioRediarize: '🎙 Re-label speakers only',
+            audioMoreOptions: 'More options',
+            audioRetranscribeHint: 'Run once after the meeting for a more complete transcript.',
+            audioRediarizeHint: 'Keeps the text; only re-detects who said each line.',
             exportTxtHeading: 'Export Chronological Transcript (Original Language)',
-            btnExportTxt: '⬇ Export & Copy Transcript (.txt)',
-            settingsTitle: 'Speech Engine & Interpreter Settings',
-            cfgGeminiKeyLabel: 'Google Gemini API Key (Primary Multimodal Engine)',
+            btnExportTxt: '⬇ Export Transcript (.txt)',
+            settingsTitle: 'Settings',
+            cfgGeminiKeyLabel: '🔑 Gemini API Key (required)',
             btnClearKeys: '🗑 Clear Local Keys',
             btnShow: 'Show',
             btnHide: 'Hide',
             btnTest: 'Test',
-            optGemini35Lite: 'gemini-3.5-flash-lite (Recommended: fast, stable, high quota)',
-            optGemini36: 'gemini-3.6-flash (Standard Flash: requires account quota)',
-            optGemini38: 'gemini-3.8-flash (Flagship Flash: requires account quota)',
+            optGemini35Lite: 'gemini-3.5-flash-lite (recommended)',
+            optGemini36: 'gemini-3.6-flash',
+            optGemini38: 'gemini-3.8-flash (stronger, needs quota)',
             optGemini4: 'gemini-4-hydrogen (Gemini 4 fast model)',
             btnListModels: 'Detect Models',
             cfgKeyModeLabel: 'Local API Key Encryption Mode',
@@ -2596,12 +2614,12 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgPassPlaceholder: 'Enter custom passphrase (min 4 chars)',
             cfgPassHint: 'Passphrase is never saved locally. If forgotten, click "Clear Local Keys" above to reset.',
             cfgKeySecurityDesc: 'Keys are always stored encrypted and sent only to the AI service they belong to.',
-            cfgSttModeLabel: 'Real-Time Speech Engine',
+            cfgSttModeLabel: 'Speech engine',
             optSttGeminiLive: 'Gemini live transcription + translation',
-            optSttSoniox: 'Soniox STT v6 Live Stream (Native Diarization + Mixed ZH/EN)',
-            optSttDeepgram: 'Deepgram Nova-3 Live Stream (Native Diarization · $200 Credit)',
-            optSttGeminiAudio: 'Gemini Smart Chunk WAV (16kHz Lossless · Overlap Protection)',
-            optSttGeminiSync: 'Gemini Live Simultaneous Interpreter (Ultra-low Latency)',
+            optSttSoniox: 'Soniox (mixed languages, speaker labels)',
+            optSttDeepgram: 'Deepgram (speaker labels)',
+            optSttGeminiAudio: 'Gemini chunked (more stable)',
+            optSttGeminiSync: 'Gemini Live interpreter (lowest delay)',
             optSttWebSpeech: 'Web Speech + Gemini',
             cfgSonioxLabel: 'Soniox API Key (best for speakers & mixed languages)',
             linkSonioxConsole: 'Open Soniox Console',
@@ -2611,23 +2629,23 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             optSonioxZh: 'Chinese Primary (zh)',
             optSonioxAuto: 'Auto-Detect (60+ Languages)',
             cfgSonioxDesc: 'Automatically injects your glossary terms; add a Gemini Key for live translation.',
-            cfgDeepgramLabel: 'Deepgram API Key (Nova-3 Native Diarization · $200 Credit)',
+            cfgDeepgramLabel: 'Deepgram API Key (speaker labels)',
             linkDeepgramConsole: 'Open Deepgram Console',
             cfgDeepgramPlaceholder: 'Paste Deepgram API Key (stored encrypted)',
             optDgMulti: 'Nova-3 Multilingual Auto-Switch (55 Langs · Recommended)',
             optDgZhTw: 'Nova-3 Traditional Chinese (zh-TW)',
             optDgEn: 'Nova-3 High-Accuracy English (en)',
             cfgDeepgramDesc: 'Tells speakers apart and uses your glossary; add a Gemini key for live translation.',
-            cfgVoiceHeading: 'Microphone Voice Boost (Built-in Anti-Clipping Limiter)',
+            cfgVoiceHeading: '🎙 Microphone',
             cfgEnhanceLabel: 'Voice Enhancement Mode',
-            optEnhLaptop: 'Voice Boost (Recommended: gentle denoise + limiter)',
-            optEnhFarfield: 'Far-field Boost (Large rooms / distant speakers + limiter)',
-            optEnhOff: 'Raw Pure Audio (Zero processing · Best for external studio mics)',
+            optEnhLaptop: 'Voice boost (recommended)',
+            optEnhFarfield: 'Far-field (large rooms)',
+            optEnhOff: 'Raw (for external mics)',
             cfgMicDeviceLabel: 'Microphone Input Device',
             btnRefreshMics: 'Refresh',
-            cfgGainLabel: 'Extra Voice Gain (Adjust gently; excessive gain lowers ASR accuracy)',
-            cfgLiveAudioLabel: 'Gemini Live Headphone Audio Output (Use headphones to avoid echo)',
-            cfgSegHeading: 'Smart Segmentation & Anti-Cut Controls',
+            cfgGainLabel: 'Extra gain (only if too quiet)',
+            cfgLiveAudioLabel: 'Gemini Live spoken translation (use headphones)',
+            cfgSegHeading: 'Sentence splitting & auto-pause',
             cfgPauseLabel: 'Pause that ends a sentence (0.9–1.2s recommended)',
             cfgChunkLabel: 'Longest sentence before auto-split',
             cfgWebSpeechLabel: 'Web Speech Fallback Language (Web Speech mode only)',
@@ -2699,7 +2717,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             optSonioxRegionUs: '🇺🇸 US (Global Default)',
             optSonioxRegionEu: '🇪🇺 Europe (EU Data Residency)',
             btnTestMic: '🎙 3s Mic Test',
-            cfgAutoPauseLabel: 'Auto-Pause on Silence (Saves API Quota)',
+            cfgAutoPauseLabel: 'Auto-pause when silent',
             optAutoPause5: 'Auto-pause after 5 min silence (Recommended)',
             optAutoPause3: 'Auto-pause after 3 min silence',
             optAutoPause0: 'Disabled',
@@ -2712,28 +2730,30 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             silence15sWarn: '⚠️ No audio detected for the first 15 seconds! Please check if your mic is muted or wrong device is selected.',
             autoPausedSilence: '⏸ Silent for {m} min — recording paused. Tap "Resume" to continue.',
             micFallbackNotice: '🎙 External microphone disconnected — seamlessly switched to built-in default microphone without stopping!',
-            settingsTabEngines: '🔑 Engines & Keys',
-            settingsTabAudio: '🎙 Audio & Silence',
+            settingsTabEngines: '⚙️ Basic',
+            settingsTabAudio: '🛠 Advanced',
             settingsTabSecurity: '🔒 Security & Backup',
+            cfgAdvancedIntro: 'Most people never need to change these. Come here if recognition is off or to switch engines.',
+            cfgGeminiModelLabel: 'Gemini model',
             quickTransModeTip: 'Click to pick from 70 languages and switch One-Way / Two-Way translation',
-            cfgTransModeLabel: 'Translation Direction Mode',
+            cfgTransModeLabel: 'Translation direction',
             optTransOneWay: '→ One-Way (Translate foreign speech only; skip my language)',
-            optTransTwoWay: '⇄ Two-Way (Translate both directions)',
-            cfgLangPairHeading: '🌍 Multi-Language Setup (70 Languages)',
+            optTransTwoWay: '⇄ Two-way',
+            cfgLangPairHeading: '🌍 Languages (70 supported)',
             cfgLangSearchPh: '🔍 Search languages (e.g. Japanese, English, vi)...',
             cfgSourceModeLabel: 'Foreign Language Detection',
-            optSourceAuto: 'Auto-Detect Any Foreign Language (70)',
-            optSourceFixed: 'Lock Specific Foreign Language (Higher accuracy for accents)',
-            cfgSourceLangLabel: 'Foreign / Partner Language',
-            cfgTargetLangLabel: 'My Target Output Language',
+            optSourceAuto: 'Auto-detect',
+            optSourceFixed: 'Fixed language (better for accents)',
+            cfgSourceLangLabel: 'Their language',
+            cfgTargetLangLabel: 'Translate into',
             langGroupPinned: 'Common Languages (Pinned)',
             langGroupAll: 'All Languages (70)',
             lpTitle: '🌍 Choose Translation Languages & Mode (70 Languages)',
             lpDirOneWay: '→ One-Way (Foreign Only)',
             lpDirTwoWay: '⇄ Two-Way',
             lpSourceHeading: 'Foreign Language (Auto-Detect or Lock Specific)',
-            lpTargetHeading: 'My Target Output Language',
-            lpAutoOption: '✨ Auto-Detect Any Foreign Language (70)',
+            lpTargetHeading: 'Translate into',
+            lpAutoOption: '✨ Auto-detect',
             btnLpApply: 'Apply & Close',
             lpUpdatedNotice: '🌍 Updated translation languages: {label}',
             lpNoMatch: 'No languages match "{q}"',
@@ -2808,7 +2828,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             exportDocxHeading: 'Formal Word Meeting Minutes (.docx)',
             exportDocxDesc: 'Meeting info, key points, decisions and action items, with an optional full transcript.',
             chkDocxAppendix: 'Include chronological original-language transcript appendix',
-            exportCloudHeading: 'Local Sync Folder & Native Share',
+            exportCloudHeading: 'Save to Cloud / Share',
             exportCloudDesc: 'On desktop, save to a OneDrive / Google Drive / iCloud folder; on mobile, use the Share sheet.',
             btnExportFolder: '📁 Save to Cloud Sync Folder (Word + TXT + Audio)',
             btnExportShare: '📤 Share / Save to Cloud (Word / Transcript)',
@@ -8160,7 +8180,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           // Real Microphone / Dual-Track Capture with 4-Stage Voice Enhancement + Anti-Clipping Limiter
           try {
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-              throw new Error('目前預覽視窗未開放麥克風權限，請先到「匯出與錄音檔」複製正式版 index.html 部署至 HTTPS 網址。');
+              throw new Error('目前預覽視窗未開放麥克風權限，請先到「匯出與錄音」複製正式版 index.html 部署至 HTTPS 網址。');
             }
             const isEnhanceOn = (state.cfg.voiceEnhance || 'laptop') !== 'off';
             const audioConstraints = {
@@ -8330,7 +8350,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             const raw = String(err?.message || err || '');
             if (err?.name === 'NotAllowedError' || raw.toLowerCase().includes('permission')) {
               showNotice(
-                '聊天室預覽框受限於瀏覽器安全沙盒，無法直接開啟麥克風。請到「匯出與錄音檔」點「下載獨立版 index.html」，用筆電 Chrome 直接打開（或拖曳至 Netlify Drop 取得 HTTPS 網址），即可完整啟用人聲增強與 Gemini Live 毫秒級同步口譯！',
+                '聊天室預覽框受限於瀏覽器安全沙盒，無法直接開啟麥克風。請到「匯出與錄音」點「下載獨立版 index.html」，用筆電 Chrome 直接打開（或拖曳至 Netlify Drop 取得 HTTPS 網址），即可完整啟用人聲增強與 Gemini Live 毫秒級同步口譯！',
                 true
               );
             } else {
@@ -8775,9 +8795,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           const now = new Date();
           const pad = (n) => String(n).padStart(2, '0');
           const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
-          const filename = `${sanitizeFilename(getEffectiveMeetingTitle())}-原語言逐字稿-${stamp}.txt`;
+          const filename = `${sanitizeFilename(getEffectiveMeetingTitle())}-逐字稿-${stamp}.txt`;
           downloadFile('\uFEFF' + txt, filename, 'text/plain;charset=utf-8');
-          showNotice(`已下載原語言逐字稿「${filename}」（共 ${state.meeting.segments.length} 則發言，依時間正序）！`);
+          showNotice(`已下載逐字稿「${filename}」（共 ${state.meeting.segments.length} 則發言，依時間正序）！`);
         }
 
         function groupActionItemsByDepartment(items) {
@@ -9085,7 +9105,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           }
 
           if (includeTranscriptAppendix && (m.segments || []).length) {
-            body.push(wHeading(sum ? '附錄：完整原語言逐字稿（依時間正序）' : '完整原語言逐字稿（依時間正序）'));
+            body.push(wHeading(sum ? '附錄：完整逐字稿（依時間正序）' : '完整逐字稿（依時間正序）'));
             m.segments.forEach((s) => {
               const sid = s.speakerId || (s.role === 'me' ? 'spk-me' : 'spk-1');
               const spk = targetMeeting ? (spkNames[sid] || s.label || sid) : getSpeakerDisplayName(sid, s.label);
@@ -9158,7 +9178,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           showNotice(
             m.summary
               ? (isEn() ? `Exported formal Word minutes: ${filename}` : `📄 已匯出正式 Word 會議紀錄「${filename}」！`)
-              : (isEn() ? `Exported Word file with transcript (${filename}). Tip: tap "Generate AI Summary" first for executive summary & action tables.` : `📄 已匯出 Word 檔「${filename}」（提示：先點「生成AI摘要」即可一併帶入分議題重點與部門待辦表格）！`)
+              : (isEn() ? `Exported Word file with transcript (${filename}). Tip: tap "Generate Minutes" first for executive summary & action tables.` : `📄 已匯出 Word 檔「${filename}」（提示：先點「產生會議紀錄」即可一併帶入分議題重點與部門待辦表格）！`)
           );
         }
 
@@ -9201,7 +9221,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             savedNames.push(docxName);
 
             if (state.meeting.segments.length) {
-              const txtName = `${base}-原語言逐字稿-${stamp}.txt`;
+              const txtName = `${base}-逐字稿-${stamp}.txt`;
               const txtHandle = await dirHandle.getFileHandle(txtName, { create: true });
               const txtW = await txtHandle.createWritable();
               await txtW.write(new Blob(['\uFEFF' + buildTranscriptTxt()], { type: 'text/plain;charset=utf-8' }));
@@ -9264,12 +9284,12 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             });
             const files = [docxFile];
             if (state.meeting.segments.length) {
-              files.push(new File(['\uFEFF' + buildTranscriptTxt()], `${base}-原語言逐字稿.txt`, { type: 'text/plain;charset=utf-8' }));
+              files.push(new File(['\uFEFF' + buildTranscriptTxt()], `${base}-逐字稿.txt`, { type: 'text/plain;charset=utf-8' }));
             }
             if (navigator.share && navigator.canShare && navigator.canShare({ files })) {
               await navigator.share({
                 title: getEffectiveMeetingTitle(),
-                text: isEn() ? 'LingoSpan meeting minutes & transcript' : 'LingoSpan 會議紀錄與原語言逐字稿',
+                text: isEn() ? 'LingoSpan meeting minutes & transcript' : 'LingoSpan 會議紀錄與逐字稿',
                 files,
               });
               showNotice(isEn() ? 'Shared via system share sheet!' : '📤 已完成系統分享／雲端儲存！');
@@ -10717,15 +10737,22 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             box.innerHTML = `
               <audio controls src="${state.audioUrl}" class="w-full mb-2"></audio>
               <div class="space-y-2">
-                <button id="btn-dl-audio" type="button" class="w-full py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
-                  ${escHtml(t('btnDownloadAudio', { mb: (state.audioBlob.size / 1024 / 1024).toFixed(2) }))}
-                </button>
-                <button id="btn-dl-retranscribe" type="button" class="w-full py-2 rounded-lg bg-[var(--secondary)] hover:border-[var(--primary)] border border-[var(--primary)] text-[var(--success)] text-xs font-semibold cursor-pointer">
+                <button id="btn-dl-retranscribe" type="button" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
                   ${escHtml(t('btnAudioRetranscribe'))}
                 </button>
-                <button id="btn-dl-rediarize" type="button" class="w-full py-2 rounded-lg bg-[var(--secondary)] hover:border-[var(--primary)] border border-[var(--border)] text-[var(--foreground)] text-xs font-semibold cursor-pointer">
-                  ${escHtml(t('btnAudioRediarize'))}
-                </button>
+                <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed m-0 px-1">${escHtml(t('audioRetranscribeHint'))}</p>
+                <details class="bm-audio-more rounded-lg border border-[var(--border)] bg-[var(--content)]">
+                  <summary class="px-3 py-2 text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer select-none">${escHtml(t('audioMoreOptions'))}</summary>
+                  <div class="space-y-2 px-2 pb-2">
+                    <button id="btn-dl-audio" type="button" class="w-full py-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] text-xs font-semibold cursor-pointer">
+                      ⬇ ${escHtml(t('btnDownloadAudio', { mb: (state.audioBlob.size / 1024 / 1024).toFixed(2) }))}
+                    </button>
+                    <button id="btn-dl-rediarize" type="button" class="w-full py-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] text-xs font-semibold cursor-pointer">
+                      ${escHtml(t('btnAudioRediarize'))}
+                    </button>
+                    <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed m-0 px-1">${escHtml(t('audioRediarizeHint'))}</p>
+                  </div>
+                </details>
               </div>`;
             $('btn-dl-audio').addEventListener('click', () => {
               downloadFile(state.audioBlob, `${sanitizeFilename(getEffectiveMeetingTitle())}.webm`);
@@ -10863,7 +10890,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               const rec = state.history.find((h) => h.id === btn.dataset.exportHistoryTxt);
               if (!rec || !rec.segments?.length) return;
               const txt = buildTranscriptTxt(rec);
-              const fname = `${sanitizeFilename(rec.title || 'lingospan')}${isEn() ? '-transcript.txt' : '-原語言逐字稿.txt'}`;
+              const fname = `${sanitizeFilename(rec.title || 'lingospan')}${isEn() ? '-transcript.txt' : '-逐字稿.txt'}`;
               downloadFile('\uFEFF' + txt, fname, 'text/plain;charset=utf-8');
               showNotice(t('historyExportedNotice', { title: rec.title || '' }));
             });
@@ -12504,7 +12531,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         $('btn-generate-summary').addEventListener('click', generateSummary);
         $('btn-copy-summary').addEventListener('click', () => {
           if (!state.meeting.summary) {
-            showNotice(isEn() ? 'Please generate meeting minutes first.' : '請先點擊「生成AI摘要」。');
+            showNotice(isEn() ? 'Please generate meeting minutes first.' : '請先點擊「產生會議紀錄」。');
             return;
           }
           copyText(buildSummaryTxt(), isEn() ? 'Copied meeting minutes to clipboard!' : '已複製完整會議紀錄到剪貼簿！');
@@ -12666,9 +12693,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           if (!state.meeting.segments.length) return showNotice('尚無逐字稿可匯出。');
           const txt = buildTranscriptTxt();
           try {
-            downloadFile('\uFEFF' + txt, `${sanitizeFilename(getEffectiveMeetingTitle())}-原語言逐字稿.txt`, 'text/plain;charset=utf-8');
+            downloadFile('\uFEFF' + txt, `${sanitizeFilename(getEffectiveMeetingTitle())}-逐字稿.txt`, 'text/plain;charset=utf-8');
           } catch {}
-          await copyText(txt, '已下載並複製原語言逐字稿（依時間正序）至剪貼簿！');
+          await copyText(txt, '已下載並複製逐字稿（依時間正序）至剪貼簿！');
         });
 
         let uploadAborted = false;
@@ -13199,7 +13226,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               renderExportPanel();
             }
             showNotice(
-              `長會議「${file.name}」全數轉譯完成（共 ${totalAdded} 段發言）！現在可至「AI摘要」一鍵生成完整會議決議與 Action Items。`
+              `長會議「${file.name}」全數轉譯完成（共 ${totalAdded} 段發言）！可到「會議紀錄」一鍵整理重點與待辦。`
             );
             setTimeout(() => setLongProgress(false), 3000);
           } catch (err) {
@@ -13652,7 +13679,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                   {
                     step: 3,
                     title: '散會下載逐字稿與錄音檔備份',
-                    desc: '結束錄音後，點「⬇ 下載逐字稿」或切至「匯出與錄音檔」分頁下載完整錄音檔，即可從手機檔案管理存入 Google Drive、OneDrive 或轉傳 LINE。',
+                    desc: '結束錄音後，點「⬇ 下載逐字稿」或切至「匯出與錄音」分頁下載完整錄音檔，即可從手機檔案管理存入 Google Drive、OneDrive 或轉傳 LINE。',
                     visual: `<div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--success)] text-xs text-[var(--success)]">💾 錄音每 15 秒自動寫入本機 IndexedDB，長會議不怕當機或記憶體不足！</div>`,
                   },
                 ];
@@ -13707,7 +13734,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 {
                   step: 3,
                   title: 'iOS 7 天清理提醒：散會請立刻下載存檔！',
-                  desc: 'Safari 若 7 天未開啟可能清空本機暫存；散會後請立刻點「⬇ 下載逐字稿」與至「匯出與錄音檔」分頁下載錄音，存在 iPhone「檔案 / iCloud」或上傳雲端。',
+                  desc: 'Safari 若 7 天未開啟可能清空本機暫存；散會後請立刻點「⬇ 下載逐字稿」與至「匯出與錄音」分頁下載錄音，存在 iPhone「檔案 / iCloud」或上傳雲端。',
                   visual: `<div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--error)] text-xs text-[var(--foreground)] leading-relaxed">
                     💾 <strong>防呆習慣：</strong>散會立即下載檔案至 iPhone「檔案 / iCloud」，不怕 7 天自動清理！
                   </div>`,
@@ -14379,7 +14406,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.10';
+        const APP_CLIENT_VERSION = '3.8.11';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
@@ -14588,10 +14615,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 theme: '主題', settings: '設定', titleLabel: '會議名稱', source: '收音方式', srcMic: '麥克風', srcDual: '雙軌會議',
                 enhance: '人聲加強', enhOff: '原音', enhLaptop: '人聲增強', enhFar: '遠距強效', lang: '口譯語言',
                 startTitle: '開始錄音', startSub: '點一下開始即時聽寫與翻譯', upload: '上傳音檔轉譯',
-                navMeet: '會議', navMinutes: 'AI摘要', navHistory: '歷史', navMore: '更多',
+                navMeet: '會議', navMinutes: '會議紀錄', navHistory: '歷史', navMore: '更多',
                 langShort: '口譯語言', present: '投影大字', pause: '暫停', resume: '繼續', stop: '結束', catchup: '分神速覽',
                 exportWord: '匯出 Word', share: '分享', newMeeting: '新會議',
-                glossary: '術語表', exportAll: '匯出與錄音檔', back: '返回', uiLang: '介面語言', guide: '使用教學',
+                glossary: '術語表', exportAll: '匯出與錄音', back: '返回', uiLang: '介面語言', guide: '使用教學',
                 resume: '繼續錄音', resumeSub: '(同一場會議)',
                 trSize: '翻譯字級', fsXL: '特大', fsL: '大', fsM: '中', fsS: '小',
                 titleSmall: '本場會議 · 點標題可修改 ✎', titlePending: 'AI 命名中…', renameTitle: '修改會議名稱',
@@ -14602,7 +14629,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 theme: 'Theme', settings: 'Settings', titleLabel: 'Meeting title', source: 'Audio source', srcMic: 'Mic', srcDual: 'Dual-Track',
                 enhance: 'Voice Enhancement', enhOff: 'Raw', enhLaptop: 'Voice Boost', enhFar: 'Far-field', lang: 'Languages',
                 startTitle: 'Start Recording', startSub: 'Tap to start live transcription & translation', upload: 'Upload Audio File',
-                navMeet: 'Meeting', navMinutes: 'AI Summary', navHistory: 'History', navMore: 'More',
+                navMeet: 'Meeting', navMinutes: 'Minutes', navHistory: 'History', navMore: 'More',
                 langShort: 'Languages', present: 'Big captions', pause: 'Pause', resume: 'Resume', stop: 'Stop', catchup: 'Catch up',
                 exportWord: 'Export Word', share: 'Share', newMeeting: 'New Meeting',
                 glossary: 'Glossary', exportAll: 'Export & Audio', back: 'Back', uiLang: 'Language', guide: 'Guide',
