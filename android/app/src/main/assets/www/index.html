@@ -180,6 +180,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       .bm-seg button { flex: 1; min-height: 48px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--muted-foreground); background: transparent; border: 0; cursor: pointer; }
       .bm-seg button.on { background: var(--primary); color: #fff; }
       .bm-seg button:disabled { opacity: .5; }
+      #bm-seg-enhance button { font-size: 14px; padding: 0 2px; letter-spacing: -0.2px; }
       .bm-row-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); font-size: 16px; font-weight: 600; cursor: pointer; text-align: left; }
       .bm-row-btn svg { width: 22px; height: 22px; flex: none; color: var(--link); }
       .bm-row-btn .bm-sub { margin-left: auto; color: var(--link); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
@@ -547,6 +548,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               <button type="button" data-enhance="off" data-i18n="enhanceOff" data-i18n-title="enhanceOffTip" class="enhance-btn px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="關閉語音增強（原始收音）">原音</button>
               <button type="button" data-enhance="laptop" data-i18n="enhanceLaptop" data-i18n-title="enhanceLaptopTip" class="enhance-btn px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition bg-[var(--secondary)] text-[var(--foreground)] shadow-xs" title="筆電、會議室用：降低風扇雜音、讓人聲更清楚">人聲增強</button>
               <button type="button" data-enhance="farfield" data-i18n="enhanceFarfield" data-i18n-title="enhanceFarfieldTip" class="enhance-btn px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="大會議室或吵雜環境用：大幅放大遠處人聲">遠距強效</button>
+              <button type="button" data-enhance="noisy" data-i18n="enhanceNoisy" data-i18n-title="enhanceNoisyTip" class="enhance-btn px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="大會議室或吵雜環境用：大幅放大遠處人聲">吵雜降噪</button>
             </div>
 
             <input id="upload-audio-input" type="file" accept="audio/*" class="hidden">
@@ -1119,6 +1121,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                   <select id="cfg-enhance" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)]">
                     <option value="laptop" data-i18n="optEnhLaptop">人聲增強（推薦）</option>
                     <option value="farfield" data-i18n="optEnhFarfield">遠距強效（大會議室）</option>
+                    <option value="noisy" data-i18n="optEnhNoisy">吵雜降噪（餐廳、展場、工廠）</option>
                     <option value="off" data-i18n="optEnhOff">原音（外接麥克風適用）</option>
                   </select>
                 </div>
@@ -2062,7 +2065,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             enhanceLaptop: '人聲增強',
             enhanceLaptopTip: '筆電、會議室用：降低風扇雜音、讓人聲更清楚',
             enhanceFarfield: '遠距強效',
-            enhanceFarfieldTip: '大會議室或吵雜環境用：大幅放大遠處人聲',
+            enhanceFarfieldTip: '大會議室用：大幅放大遠處人聲（吵雜環境請改用「吵雜降噪」）',
+            enhanceNoisy: '吵雜降噪',
+            enhanceNoisyTip: '餐廳、展場、工廠等吵雜環境用：開啟系統降噪，沒人說話時壓低背景聲',
+            optEnhNoisy: '吵雜降噪（餐廳、展場、工廠）',
+            enhanceSwitched: '已切換收音模式：{mode}',
             btnUploadAudio: '上傳音檔轉譯',
             btnUploadAudioTip: '上傳錄音檔（MP3/M4A/WAV/WebM，支援 2 小時以上長會議）立即交給 Gemini 轉錄並翻譯',
             meterRemote: '客戶',
@@ -2470,7 +2477,11 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             enhanceLaptop: 'Voice Boost',
             enhanceLaptopTip: 'For laptops & meeting rooms: less fan noise, clearer voices',
             enhanceFarfield: 'Far-field',
-            enhanceFarfieldTip: 'For large or noisy rooms: strongly boosts distant voices',
+            enhanceFarfieldTip: 'For large rooms: strongly boosts distant voices (use "Noisy" in loud places)',
+            enhanceNoisy: 'Noisy',
+            enhanceNoisyTip: 'For restaurants, expos, factories: system noise reduction + quiets background between speech',
+            optEnhNoisy: 'Noisy place (restaurants, expos, factories)',
+            enhanceSwitched: 'Mic mode switched: {mode}',
             btnUploadAudio: 'Upload Audio',
             btnUploadAudioTip: 'Upload MP3/M4A/WAV/WebM recording (supports 2+ hour meetings) for AI transcription & translation',
             meterRemote: 'Remote',
@@ -6067,18 +6078,69 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           limiter.attack.value = 0.001;
           limiter.release.value = 0.06;
 
+          // 吵雜環境噪音閘：沒人說話時壓低背景聲（自動追蹤環境噪音底噪），有人說話才放行
+          const gate = { on: false, env: 0, floor: 0.05, g: 1, hold: 0 };
+          let gateNode = null;
+          try { gateNode = ctx.createScriptProcessor(1024, 1, 1); } catch {}
+          if (gateNode) {
+            const sr = ctx.sampleRate;
+            const envUp = 1 - Math.exp(-1 / (0.005 * sr));
+            const envDown = 1 - Math.exp(-1 / (0.08 * sr));
+            const gUp = 1 - Math.exp(-1 / (0.004 * sr));
+            const gDown = 1 - Math.exp(-1 / (0.18 * sr));
+            const holdSamples = Math.round(0.25 * sr);
+            const closed = Math.pow(10, -18 / 20);
+            const floorDown = 1 - Math.exp(-1 / (0.3 * sr));
+            const floorUpQuiet = 1 - Math.exp(-1 / (1.5 * sr));
+            const floorUpVoice = 1 - Math.exp(-1 / (12 * sr));
+            gateNode.onaudioprocess = (e) => {
+              const x = e.inputBuffer.getChannelData(0);
+              const y = e.outputBuffer.getChannelData(0);
+              if (!gate.on) { y.set(x); gate.g = 1; return; }
+              let { env, floor, g, hold } = gate;
+              for (let i = 0; i < x.length; i++) {
+                const a = Math.abs(x[i]);
+                env += (a > env ? envUp : envDown) * (a - env);
+                // 底噪：往下約 0.3 秒跟上；沒人說話時往上約 1.5 秒適應，有人說話時幾乎不動
+                const thr = Math.max(floor * 3, 0.0018);
+                floor += (env < floor ? floorDown : env > thr ? floorUpVoice : floorUpQuiet) * (env - floor);
+                if (env > thr) hold = holdSamples; else if (hold > 0) hold--;
+                const target = hold > 0 ? 1 : closed;
+                g += (target > g ? gUp : gDown) * (target - g);
+                y[i] = x[i] * g;
+              }
+              Object.assign(gate, { env, floor: Math.max(floor, 0.0002), g, hold });
+            };
+          }
+
           input.connect(highPass);
           highPass.connect(presenceEq);
           presenceEq.connect(lowPass);
           lowPass.connect(compressor);
           compressor.connect(gainNode);
-          gainNode.connect(limiter);
+          if (gateNode) { gainNode.connect(gateNode); gateNode.connect(limiter); }
+          else gainNode.connect(limiter);
 
           const dbToLin = (db) => Math.pow(10, db / 20);
           const apply = (nextPreset, nextExtra) => {
             const now = ctx.currentTime;
             const extra = Math.max(0, Math.min(12, Number(nextExtra) || 0));
-            if (nextPreset === 'off') {
+            gate.on = nextPreset === 'noisy';
+            if (nextPreset === 'noisy') {
+              // 吵雜環境：系統降噪（getUserMedia noiseSuppression）＋濾掉人聲以外頻段＋輕壓縮＋噪音閘
+              highPass.frequency.setTargetAtTime(140, now, 0.02);
+              highPass.Q.setTargetAtTime(0.7, now, 0.02);
+              presenceEq.frequency.setTargetAtTime(2500, now, 0.02);
+              presenceEq.Q.setTargetAtTime(1.0, now, 0.02);
+              presenceEq.gain.setTargetAtTime(2, now, 0.02);
+              lowPass.frequency.setTargetAtTime(6800, now, 0.02);
+              compressor.threshold.setTargetAtTime(-24, now, 0.02);
+              compressor.knee.setTargetAtTime(12, now, 0.02);
+              compressor.ratio.setTargetAtTime(2.5, now, 0.02);
+              compressor.attack.setTargetAtTime(0.006, now, 0.02);
+              compressor.release.setTargetAtTime(0.2, now, 0.02);
+              gainNode.gain.setTargetAtTime(dbToLin(2 + extra * 0.4), now, 0.02);
+            } else if (nextPreset === 'off') {
               highPass.frequency.setTargetAtTime(20, now, 0.02);
               presenceEq.gain.setTargetAtTime(0, now, 0.02);
               lowPass.frequency.setTargetAtTime(20000, now, 0.02);
@@ -6127,6 +6189,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 lowPass.disconnect();
                 compressor.disconnect();
                 gainNode.disconnect();
+                if (gateNode) { gateNode.onaudioprocess = null; gateNode.disconnect(); }
                 limiter.disconnect();
               } catch {}
             },
@@ -8182,12 +8245,12 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
               throw new Error('目前預覽視窗未開放麥克風權限，請先到「匯出與錄音」複製正式版 index.html 部署至 HTTPS 網址。');
             }
-            const isEnhanceOn = (state.cfg.voiceEnhance || 'laptop') !== 'off';
+            const wantSysNs = micWantsSystemNs(state.cfg.voiceEnhance);
             const audioConstraints = {
               // Disable Chrome AEC unless playing translated audio out loud; otherwise AEC treats laptop speaker / room voices as echo and mangles English words
               echoCancellation: Boolean(state.cfg.liveAudioOutput),
-              noiseSuppression: !isEnhanceOn,
-              autoGainControl: !isEnhanceOn,
+              noiseSuppression: wantSysNs,
+              autoGainControl: wantSysNs,
               channelCount: 1,
               ...(state.cfg.micDeviceId ? { deviceId: { ideal: state.cfg.micDeviceId } } : {}),
             };
@@ -8331,7 +8394,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             state.isPaused = false;
             startTimer();
             updateHeaderState();
-            const enhTag = state.cfg.voiceEnhance === 'farfield' ? '遠距強效收音' : state.cfg.voiceEnhance === 'laptop' ? '人聲增強' : '原音純淨';
+            const enhTag = state.cfg.voiceEnhance === 'farfield' ? '遠距強效收音' : state.cfg.voiceEnhance === 'noisy' ? '吵雜降噪' : state.cfg.voiceEnhance === 'laptop' ? '人聲增強' : '原音純淨';
             const modeTag =
               state.cfg.sttMode === 'soniox-live'
                 ? 'Soniox STT v6（原生多人區分）'
@@ -10981,6 +11044,19 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           });
         }
 
+        // 原音與吵雜降噪模式使用瀏覽器／手機系統內建降噪；人聲增強與遠距強效則關閉，避免削掉子音
+        function micWantsSystemNs(preset) {
+          const p = preset || 'laptop';
+          return p === 'off' || p === 'noisy';
+        }
+
+        function applyMicSystemNs() {
+          const track = mediaStreamMic?.getAudioTracks?.()[0];
+          if (!track?.applyConstraints) return;
+          const on = micWantsSystemNs(state.cfg.voiceEnhance);
+          track.applyConstraints({ noiseSuppression: on, autoGainControl: on }).catch(() => {});
+        }
+
         function renderEnhanceButtons() {
           const activePreset = state.cfg.voiceEnhance || 'laptop';
           document.querySelectorAll('.enhance-btn').forEach((btn) => {
@@ -11077,7 +11153,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           const isExternalPro =
             Boolean(sel.value) &&
             /usb|shure|blue\b|yeti|rode|at2020|elgato|hyperx|jabra|poly|plantronics|sennheiser|sony|bose|airpods|wireless|headset|audio-technica|fifine|samson|focusrite|scarlett|anker|beyer|dji|hollyland/i.test(label);
-          if (isExternalPro && enh !== 'off') {
+          if (isExternalPro && enh !== 'off' && enh !== 'noisy') {
             tip.textContent = t('extMicRawTip', { name: label });
             tip.classList.remove('hidden');
           } else {
@@ -11512,13 +11588,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             // Live update DSP even while recording!
             if (micEnhancer) {
               micEnhancer.apply(state.cfg.voiceEnhance, state.cfg.extraGainDb ?? 4);
-              const label =
-                state.cfg.voiceEnhance === 'farfield'
-                  ? '遠距強效（+14dB 放大＋壓縮）'
-                  : state.cfg.voiceEnhance === 'laptop'
-                    ? '人聲增強（濾低頻＋提清晰度）'
-                    : '原音（關閉增強）';
-              showNotice(`已即時切換麥克風增強模式：${label}`);
+              applyMicSystemNs();
+              showNotice(t('enhanceSwitched', { mode: t({ off: 'enhanceOff', laptop: 'enhanceLaptop', farfield: 'enhanceFarfield', noisy: 'enhanceNoisy' }[state.cfg.voiceEnhance] || 'enhanceLaptop') }));
             }
           });
         });
@@ -11989,6 +12060,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           renderQuickTransModeButton();
           if (micEnhancer) {
             micEnhancer.apply(state.cfg.voiceEnhance, state.cfg.extraGainDb);
+            applyMicSystemNs();
           }
           updateHeaderState();
           closeSettings();
@@ -14406,7 +14478,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.11';
+        const APP_CLIENT_VERSION = '3.8.12';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
@@ -14613,7 +14685,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               zh: {
                 tagline: 'AI 即時口譯與會議聽寫', recording: '錄音中', paused: '已暫停', untitled: '未命名會議',
                 theme: '主題', settings: '設定', titleLabel: '會議名稱', source: '收音方式', srcMic: '麥克風', srcDual: '雙軌會議',
-                enhance: '人聲加強', enhOff: '原音', enhLaptop: '人聲增強', enhFar: '遠距強效', lang: '口譯語言',
+                enhance: '人聲加強', enhOff: '原音', enhLaptop: '人聲增強', enhFar: '遠距強效', enhNoisy: '吵雜降噪', lang: '口譯語言',
                 startTitle: '開始錄音', startSub: '點一下開始即時聽寫與翻譯', upload: '上傳音檔轉譯',
                 navMeet: '會議', navMinutes: '會議紀錄', navHistory: '歷史', navMore: '更多',
                 langShort: '口譯語言', present: '投影大字', pause: '暫停', resume: '繼續', stop: '結束', catchup: '分神速覽',
@@ -14627,7 +14699,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               en: {
                 tagline: 'Live AI interpreting & meeting notes', recording: 'Recording', paused: 'Paused', untitled: 'Untitled meeting',
                 theme: 'Theme', settings: 'Settings', titleLabel: 'Meeting title', source: 'Audio source', srcMic: 'Mic', srcDual: 'Dual-Track',
-                enhance: 'Voice Enhancement', enhOff: 'Raw', enhLaptop: 'Voice Boost', enhFar: 'Far-field', lang: 'Languages',
+                enhance: 'Voice Enhancement', enhOff: 'Raw', enhLaptop: 'Voice Boost', enhFar: 'Far-field', enhNoisy: 'Noisy', lang: 'Languages',
                 startTitle: 'Start Recording', startSub: 'Tap to start live transcription & translation', upload: 'Upload Audio File',
                 navMeet: 'Meeting', navMinutes: 'Minutes', navHistory: 'History', navMore: 'More',
                 langShort: 'Languages', present: 'Big captions', pause: 'Pause', resume: 'Resume', stop: 'Stop', catchup: 'Catch up',
@@ -14684,6 +14756,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                     <button type="button" data-v="off" data-bm="enhOff"></button>
                     <button type="button" data-v="laptop" data-bm="enhLaptop"></button>
                     <button type="button" data-v="farfield" data-bm="enhFar"></button>
+                    <button type="button" data-v="noisy" data-bm="enhNoisy"></button>
                   </div></div>
                 <button type="button" class="bm-row-btn" id="bm-lang">${ICON.globe}<span data-bm="lang"></span><span class="bm-sub" id="bm-lang-sub"></span></button>
               </div>
