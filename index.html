@@ -494,6 +494,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       html.bm-app #notice-banner.bm-toast-err { border-color: color-mix(in srgb, var(--error) 70%, var(--border)) !important; background: color-mix(in srgb, color-mix(in srgb, var(--error) 45%, var(--card)) 20%, transparent) !important; }
       html.bm-app #notice-banner.bm-toast-out { transform: translateY(-14px); opacity: 0; }
       html.bm-app #notice-banner > div { max-width: none !important; }
+      /* 通知要跟 App 背景分得開：底色調淺、加淺色外框 */
+      html.bm-app #notice-banner { background: color-mix(in srgb, color-mix(in srgb, var(--card) 80%, var(--foreground) 20%) 94%, transparent) !important;
+        border: 1.5px solid color-mix(in srgb, var(--foreground) 45%, transparent) !important;
+        box-shadow: 0 12px 32px rgba(0,0,0,.45), 0 0 0 4px color-mix(in srgb, var(--foreground) 8%, transparent) !important; text-shadow: none; }
+      html.bm-app #notice-banner.bm-toast-err { background: color-mix(in srgb, color-mix(in srgb, var(--error) 30%, var(--card)) 94%, transparent) !important;
+        border-color: color-mix(in srgb, var(--error) 75%, var(--foreground)) !important; }
+      html:not(.bm-app) #notice-banner { border: 1.5px solid color-mix(in srgb, var(--foreground) 35%, transparent) !important; }
+      html:not(.bm-app) #notice-banner.bm-toast-err { border-color: color-mix(in srgb, var(--error) 75%, var(--foreground)) !important; }
       /* 網頁版：通知改成浮動卡片，不推動版面 */
       html:not(.bm-app) #notice-banner { position: fixed !important; left: 50%; top: var(--bm-web-toast-top, 72px); z-index: 45; width: min(640px, calc(100vw - 24px));
         translate: -50% 0; margin: 0 !important; padding: 10px 14px !important; border-radius: 14px; border: 1px solid var(--border) !important;
@@ -732,7 +740,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       /* ---------- 通知列 ---------- */
       html.bm-web #notice-banner {
         position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 60; width: min(640px, calc(100vw - 32px));
-        border-radius: 14px; border: 1px solid var(--border) !important; box-shadow: var(--shadow-2); padding: 12px 16px !important; font-size: 13px !important;
+        border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--foreground) 35%, transparent) !important; box-shadow: var(--shadow-2); padding: 12px 16px !important; font-size: 13px !important;
         -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
       }
       html.bm-web #notice-banner > div { max-width: none !important; }
@@ -15842,7 +15850,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.30';
+        const APP_CLIENT_VERSION = '3.8.31';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
