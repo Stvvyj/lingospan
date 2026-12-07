@@ -29,6 +29,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -53,6 +54,9 @@ class MainActivity : AppCompatActivity() {
     ) { grants ->
         val micGranted = grants[Manifest.permission.RECORD_AUDIO] == true ||
             ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        if (grants.containsKey(Manifest.permission.RECORD_AUDIO)) {
+            getSharedPreferences("lingospan_app_prefs", Context.MODE_PRIVATE).edit().putBoolean("mic_asked", true).apply()
+        }
 
         val req = pendingWebPermissionRequest
         pendingWebPermissionRequest = null
@@ -293,6 +297,26 @@ class MainActivity : AppCompatActivity() {
     }
 
     @SuppressLint("BatteryLife")
+    /** "granted"、"prompt"（還能跳出系統詢問）或 "blocked"（使用者選了不再詢問，只能到設定開啟） */
+    fun micPermissionState(): String {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) return "granted"
+        val asked = getSharedPreferences("lingospan_app_prefs", Context.MODE_PRIVATE).getBoolean("mic_asked", false)
+        return if (asked && !ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.RECORD_AUDIO)) "blocked" else "prompt"
+    }
+
+    fun requestMicPermission() {
+        if (micPermissionState() == "blocked") { openAppPermissionSettings(); return }
+        audioPermissionLauncher.launch(arrayOf(Manifest.permission.RECORD_AUDIO))
+    }
+
+    fun openAppPermissionSettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: Throwable) {
+            Toast.makeText(this, "請到「設定 → 應用程式 → LingoSpan → 權限」開啟麥克風", Toast.LENGTH_LONG).show()
+        }
+    }
+
     fun requestBatteryOptimizationExemption() {
         if (isBatteryOptimizationIgnored()) return
         try {

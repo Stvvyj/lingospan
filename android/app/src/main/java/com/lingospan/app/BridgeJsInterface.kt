@@ -55,6 +55,21 @@ class BridgeJsInterface(
     }
 
     @JavascriptInterface
+    fun getMicPermission(): String {
+        return activity.micPermissionState()
+    }
+
+    @JavascriptInterface
+    fun requestMicPermission() {
+        activity.runOnUiThread { activity.requestMicPermission() }
+    }
+
+    @JavascriptInterface
+    fun openAppSettings() {
+        activity.runOnUiThread { activity.openAppPermissionSettings() }
+    }
+
+    @JavascriptInterface
     fun requestBatteryWhitelist() {
         activity.runOnUiThread {
             activity.requestBatteryOptimizationExemption()
