@@ -9512,6 +9512,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             audioCtx = new AudioCtx();
+            // iPad / iPhone Safari：在等待授權後才建立的音訊引擎可能停在「暫停」，要主動啟動
+            if (audioCtx.state !== 'running') { try { await Promise.race([audioCtx.resume(), new Promise((r) => setTimeout(r, 800))]); } catch {} }
             const dest = audioCtx.createMediaStreamDestination();
 
             // 4-Stage Studio Voice Enhancer with brickwall anti-clipping limiter
@@ -12378,23 +12380,36 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           barEl.style.width = '0%';
 
           try {
+            // iPad / iPhone Safari：音訊引擎要在點擊當下建立並啟動，等授權完才建立會一直停在「暫停」，讀到的音量永遠是 0
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+            micProbeCtx = ctx;
+            try { void ctx.resume(); } catch {}
             micProbeStream = await navigator.mediaDevices.getUserMedia({
               audio: deviceId ? { deviceId: { ideal: deviceId }, echoCancellation: false } : { echoCancellation: false },
             });
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            micProbeCtx = new AudioCtx();
-            const src = micProbeCtx.createMediaStreamSource(micProbeStream);
-            const analyser = micProbeCtx.createAnalyser();
+            if (micProbeCtx !== ctx) { micProbeStream?.getTracks().forEach((tr) => tr.stop()); return; }
+            if (ctx.state !== 'running') { try { await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 800))]); } catch {} }
+            const src = ctx.createMediaStreamSource(micProbeStream);
+            const analyser = ctx.createAnalyser();
             analyser.fftSize = 512;
             src.connect(analyser);
-            const buf = new Float32Array(analyser.fftSize);
+            // Safari 只處理有接到輸出端的節點：接一個音量 0 的輸出，喇叭不會出聲
+            const sink = ctx.createGain();
+            sink.gain.value = 0;
+            analyser.connect(sink);
+            sink.connect(ctx.destination);
+            const hasFloat = typeof analyser.getFloatTimeDomainData === 'function';
+            const buf = hasFloat ? new Float32Array(analyser.fftSize) : new Uint8Array(analyser.fftSize);
             let peakPct = 0;
 
             const tick = () => {
               if (!micProbeCtx) return;
-              analyser.getFloatTimeDomainData(buf);
+              if (micProbeCtx.state === 'suspended') { try { void micProbeCtx.resume(); } catch {} }
+              if (hasFloat) analyser.getFloatTimeDomainData(buf);
+              else analyser.getByteTimeDomainData(buf);
               let sum = 0;
-              for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+              for (let i = 0; i < buf.length; i++) { const v = hasFloat ? buf[i] : (buf[i] - 128) / 128; sum += v * v; }
               const rms = Math.sqrt(sum / buf.length);
               const pct = Math.min(100, Math.round(rms * 380));
               if (pct > peakPct) peakPct = pct;
@@ -16037,7 +16052,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.36';
+        const APP_CLIENT_VERSION = '3.8.37';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
