@@ -508,8 +508,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       html.bm-tablet #bm-nav, html.bm-tablet #bm-dock { padding-left: max(0px, calc((100vw - 620px) / 2)); padding-right: max(0px, calc((100vw - 620px) / 2)); }
       html.bm-tablet :is(#bm-composer, #bm-minutes-bar) { padding-left: max(10px, calc((100vw - var(--bm-tab-w)) / 2)); padding-right: max(10px, calc((100vw - var(--bm-tab-w)) / 2)); }
       html.bm-tablet .bm-fab { right: max(16px, calc((100vw - var(--bm-tab-w)) / 2)); }
-      html.bm-tablet #notice-banner { left: 50% !important; right: auto !important; width: min(600px, calc(100vw - 24px)); translate: -50% 0; }
-      html.bm-tablet #bm-sheet .bm-panel { left: 50%; right: auto; width: min(560px, 100vw); translate: -50% 0; }
+      html.bm-tablet #notice-banner { left: 0 !important; right: 0 !important; margin: 0 auto !important; width: min(600px, calc(100vw - 24px)); translate: none; }
+      html.bm-tablet #bm-sheet .bm-panel { left: 0; right: 0; margin: 0 auto; width: min(560px, 100vw); }
       html.bm-tablet :is(#settings-modal, #speaker-modal, #confirm-new-meeting-modal, #new-meeting-modal, #delete-history-modal, #catchup-modal, #guide-modal, #lang-picker-modal) > * { max-width: 640px !important; margin-left: auto !important; margin-right: auto !important; }
       html.bm-tablet .bm-record-wrap { padding-top: 24px; }
       /* 橫向：首頁左右兩欄（左邊設定、右邊錄音），會議畫面加寬 */
@@ -540,8 +540,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
       html:not(.bm-app) #notice-banner { border: 1.5px solid color-mix(in srgb, var(--foreground) 35%, transparent) !important; }
       html:not(.bm-app) #notice-banner.bm-toast-err { border-color: color-mix(in srgb, var(--error) 75%, var(--foreground)) !important; }
       /* 網頁版：通知改成浮動卡片，不推動版面 */
-      html:not(.bm-app) #notice-banner { position: fixed !important; left: 50%; top: var(--bm-web-toast-top, 72px); z-index: 45; width: min(640px, calc(100vw - 24px));
-        translate: -50% 0; margin: 0 !important; padding: 10px 14px !important; border-radius: 14px; border: 1px solid var(--border) !important;
+      html:not(.bm-app) #notice-banner { position: fixed !important; left: 0; right: 0; top: var(--bm-web-toast-top, 72px); z-index: 45; width: min(640px, calc(100vw - 24px));
+        margin: 0 auto !important; padding: 10px 14px !important; border-radius: 14px; border: 1px solid var(--border) !important;
         font-size: 13px !important; line-height: 1.5; color: var(--foreground) !important;
         background: color-mix(in srgb, var(--card) 82%, transparent) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
         box-shadow: 0 14px 36px rgba(0,0,0,.32), 0 2px 6px rgba(0,0,0,.14); max-height: 40vh; overflow: auto;
@@ -776,7 +776,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
       /* ---------- 通知列 ---------- */
       html.bm-web #notice-banner {
-        position: fixed; top: 14px; left: 50%; translate: -50% 0; z-index: 60; width: min(640px, calc(100vw - 32px));
+        position: fixed; top: 14px; left: 0; right: 0; margin: 0 auto !important; z-index: 60; width: min(640px, calc(100vw - 32px));
         border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--foreground) 35%, transparent) !important; box-shadow: var(--shadow-2); padding: 12px 16px !important; font-size: 13px !important;
         -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
       }
@@ -16037,7 +16037,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.35';
+        const APP_CLIENT_VERSION = '3.8.36';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
