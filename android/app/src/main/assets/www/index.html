@@ -10112,6 +10112,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             .slice(0, 40) || 'lingospan';
         }
 
+        // 匯出用譯文：有譯文、不是「翻譯中/失敗」、也不是跟原文一樣時才附上
+        function segExportTranslation(s) {
+          const t = String((s && s.translation) || '').trim();
+          if (!t || t === '翻譯中...' || /^翻譯失敗/.test(t)) return '';
+          if (t === String((s && s.original) || '').trim()) return '';
+          return t;
+        }
+
         function buildTranscriptTxt(targetMeeting = null) {
           const m = targetMeeting || state.meeting;
           const title = getEffectiveMeetingTitle(m);
@@ -10138,6 +10146,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               : getSpeakerDisplayName(s.speakerId, s.label);
             lines.push(`[${fmtTime(s.timestampMs)}] ${spk}`);
             lines.push(s.original);
+            const tr = segExportTranslation(s);
+            if (tr) lines.push(`${isEn() ? 'Translation' : '譯文'}：${tr}`);
             lines.push('');
           });
           return lines.join('\r\n').trim() + '\r\n';
@@ -10470,9 +10480,13 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 wPara(
                   wRun(`[${fmtTime(s.timestampMs)}] ${spk}：`, { bold: true, color: '1E40AF', size: 19 }) +
                     wRun(s.original || '', { color: '1F2937', size: 20 }),
-                  { before: 20, after: 70 }
+                  { before: 20, after: segExportTranslation(s) ? 10 : 70 }
                 )
               );
+              const tr = segExportTranslation(s);
+              if (tr) {
+                body.push(wPara(wRun(`${isEn() ? 'Translation' : '譯文'}：`, { color: '64748B', size: 18 }) + wRun(tr, { color: '475569', size: 19 }), { before: 0, after: 80, indent: 360 }));
+              }
             });
           }
 
@@ -16102,7 +16116,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.39';
+        const APP_CLIENT_VERSION = '3.8.40';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
