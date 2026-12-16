@@ -5676,6 +5676,15 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         }
 
         // Smart same-speaker card stitcher: prevents rapid 1-3 word micro-cards ("有" / "單位" / "不一樣") and echo duplicates
+        const FILLER_WORDS = new Set(['yeah', 'yea', 'yes', 'yep', 'yup', 'ya', 'ok', 'okay', 'uh', 'um', 'umm', 'uhm', 'mm', 'mmm', 'mhm', 'hmm', 'hm', 'huh', 'uh-huh', 'right', 'oh', 'ah', 'eh', 'no', 'nope', 'sure', 'so',
+          '嗯', '對', '对', '好', '喔', '哦', '噢', '啊', '欸', '誒', '恩', '是', '對對', '对对', '嗯嗯', '好好', 'はい', 'うん', 'ええ', 'ああ', '네', '예', '응']);
+        function isFillerOnlyUtterance(text) {
+          const t = String(text || '').toLowerCase().replace(/[.,!?;:…。，！？、；：~～"'「」『』()（）–—]+/g, ' ').trim();
+          if (!t || t.length > 40) return false;
+          const words = t.split(/\s+/).filter(Boolean);
+          return words.length > 0 && words.length <= 6 && words.every((w) => FILLER_WORDS.has(w));
+        }
+
         function appendOrMergeSegment(args) {
           const { idPrefix = 'seg', role = 'client', speakerId, label, original, translation = '', timestampMs, startEpoch, endEpoch, changedLikely = false, forceNew = false, overlapDedup = false, noSplit = false } = args;
           const orig = String(original || '').trim();
@@ -5720,6 +5729,16 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           const sid = speakerId || (role === 'me' ? 'spk-me' : 'spk-1');
           const resolvedLabel = getSpeakerDisplayName(sid, label);
           const last = state.meeting.segments[state.meeting.segments.length - 1];
+
+          // 長時間錄音時辨識引擎有時會對雜音／安靜一直吐出「Yeah.」「嗯。」：
+          // 連續兩張都只有附和詞、而且相隔不到 30 秒，就不再新增卡片
+          if (last && isFillerOnlyUtterance(orig) && isFillerOnlyUtterance(last.original)) {
+            const lastAt = last.updatedAtMs || last.endEpoch || 0;
+            if (lastAt && nowMs - lastAt < 30000) {
+              last.updatedAtMs = nowMs;
+              return { seg: last, segs: [], merged: false, skipped: true };
+            }
+          }
 
           if (!forceNew && last) {
             const lastSid = last.speakerId || (last.role === 'me' ? 'spk-me' : 'spk-1');
@@ -8662,6 +8681,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           let utteranceStartEpoch = 0;
           let noiseFloor = 0.004;
           let lastVoiceAt = 0;
+          let sessionStartedAt = 0;
           const translator = createOptionalGeminiBatchTranslator();
           // Soniox 內建翻譯：同一條連線同時回傳原文與譯文，以句尾標記 <end> 把譯文對回同一段原文
           let sxTr = false;
@@ -8902,6 +8922,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               }
               ws.send(JSON.stringify(startCfg));
               setupDone = true;
+              sessionStartedAt = Date.now();
               flushPreConnectBuffer();
 
               // Keep connection alive even during silence/pause (< 20s idle_timeout_ms)
@@ -9022,11 +9043,37 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             };
           };
 
+          // 換一條新連線（錄音不中斷：換線期間音訊先放緩衝，新連線接上後補送）
+          const rotateSession = (reason) => {
+            commitUtterance(true);
+            setupDone = false;
+            if (ws) {
+              const sock = ws;
+              try { if (sock.readyState === WebSocket.OPEN) sock.send(''); } catch {}
+              setTimeout(() => { try { sock.close(1000, reason); } catch {} }, 300);
+            }
+          };
+          // 同一條連線開太久，辨識容易越來越不準（例如一直出現「Yeah.」）：
+          // 約 30 分鐘後趁沒人說話時換新連線；一直沒有空檔則 45 分鐘強制換
+          const SX_ROTATE_SOFT_MS = 30 * 60 * 1000;
+          const SX_ROTATE_HARD_MS = 45 * 60 * 1000;
+          const maybeRotateSession = () => {
+            if (!sessionStartedAt || !setupDone) return;
+            const age = Date.now() - sessionStartedAt;
+            if (age < SX_ROTATE_SOFT_MS) return;
+            const quiet = !bufferedFinal.trim() && !currentInterim.trim() && !awaitingSeg && Date.now() - lastVoiceAt > 1200;
+            if (quiet || age >= SX_ROTATE_HARD_MS) {
+              sessionStartedAt = 0;
+              rotateSession('rotate');
+            }
+          };
+
           connect();
 
           return {
             pushAudio: (float32, rate) => {
               if (!running || paused) return;
+              maybeRotateSession();
               let sumSq = 0;
               for (let i = 0; i < float32.length; i++) sumSq += float32[i] * float32[i];
               const rmsVal = Math.sqrt(sumSq / float32.length);
@@ -9069,13 +9116,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
               if (!running) return;
               const want = state.cfg.translateEngine === 'soniox' && Boolean(buildSonioxTranslationCfg());
               if (want === sxTr) return;
-              commitUtterance(true);
-              setupDone = false; // 新連線就緒前，音訊先放進緩衝
-              if (ws) {
-                const sock = ws;
-                try { if (sock.readyState === WebSocket.OPEN) sock.send(''); } catch {}
-                setTimeout(() => { try { sock.close(1000, 'reconfigure'); } catch {} }, 300);
-              }
+              rotateSession('reconfigure'); // 新連線就緒前，音訊先放進緩衝
             },
             stop: () => {
               running = false;
@@ -16116,7 +16157,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) below to enable IP/timestamp logging.
         // STRICT PRIVACY: Only logs timestamp, IP/geo, OS/client mode, and event name — NEVER API keys, transcripts, titles, or audio.
         const ACCESS_LOG_ENDPOINT = '';
-        const APP_CLIENT_VERSION = '3.8.40';
+        const APP_CLIENT_VERSION = '3.8.41';
         const ACCESS_SESSION_ID = (() => {
           try {
             let sid = sessionStorage.getItem('bm_access_sid_v1');
