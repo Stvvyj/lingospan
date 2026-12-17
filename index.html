@@ -1360,7 +1360,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                 <label class="flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
                   <span data-i18n="audioFormatLabel">下載格式</span>
                   <select id="cfg-audio-format" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[11px] text-[var(--foreground)]">
-                    <option value="mp3" data-i18n="optAudioMp3">MP3（通用，推薦）</option>
+                    <option value="mp3" data-i18n="optAudioMp3">MP3 128 kbps（通用，推薦）</option>
                     <option value="wav" data-i18n="optAudioWav">WAV（不壓縮，檔案大）</option>
                     <option value="original" data-i18n="optAudioOriginal">原始檔（WebM／M4A，不轉檔）</option>
                   </select>
@@ -1656,7 +1656,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             <!-- 備援 AI（Gemini 額度用完時自動接手文字類工作） -->
             <div id="cfg-backup-ai-box" class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
               <p data-i18n="cfgBackupAiTitle" class="m-0 font-semibold text-xs">備援 AI（Gemini 額度用完時自動接手）</p>
-              <p data-i18n="cfgBackupAiDesc" class="m-0 text-[var(--muted-foreground)] leading-relaxed">填任一個就有效。Gemini 失敗時依序改用 Groq → ChatGPT → Claude，負責翻譯、分神速覽、會議紀錄等文字工作；聽音檔辨識仍只能用 Gemini。</p>
+              <p data-i18n="cfgBackupAiDesc" class="m-0 text-[var(--muted-foreground)] leading-relaxed">填任一個就有效。Gemini 失敗時依序改用 Groq → ChatGPT → Claude，負責翻譯、分神速覽、會議紀錄等文字工作；Groq 金鑰也可供會後精轉的 Groq Whisper 使用。</p>
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-2">
                   <label for="cfg-groq-key" class="text-xs font-medium">Groq（有免費額度）</label>
@@ -2740,7 +2740,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             audioEmptyHint: '使用「麥克風收音」或「雙軌」結束錄音後，完整音檔會顯示於此供回放與下載。',
             btnDownloadAudio: '下載會議錄音檔（{fmt}）',
             audioFormatLabel: '下載格式',
-            optAudioMp3: 'MP3（通用，推薦）',
+            optAudioMp3: 'MP3 128 kbps（通用，推薦）',
             optAudioWav: 'WAV（不壓縮，檔案大）',
             optAudioOriginal: '原始檔（WebM／M4A，不轉檔）',
             audioConverting: '正在把錄音轉成 {fmt}（{pct}%）…',
@@ -2772,7 +2772,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgSttModeLabel: '語音辨識引擎',
             cfgTranslateEngineLabel: '翻譯引擎',
             cfgBackupAiTitle: '備援 AI（Gemini 額度用完時自動接手）',
-            cfgBackupAiDesc: '填任一個就有效。Gemini 失敗時依序改用 Groq → ChatGPT → Claude，負責翻譯、分神速覽、會議紀錄等文字工作；聽音檔辨識仍只能用 Gemini。',
+            cfgBackupAiDesc: '填任一個就有效。Gemini 失敗時依序改用 Groq → ChatGPT → Claude，負責翻譯、分神速覽、會議紀錄等文字工作；Groq 金鑰也可供會後精轉的 Groq Whisper 使用。',
             cfgBackupKeyPlaceholder: '貼上 API Key（加密保存，可留空）',
             linkGetKey: '取得金鑰',
             optClaudeOpus: 'Opus 5.5（品質最好）',
@@ -2914,12 +2914,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             retransPickHint: '用完整錄音重新轉錄整場會議，會取代目前的逐字稿。',
             retransPickStart: '開始精轉',
             retransSubSoniox: '發言者區分最準，約 US$0.10／小時（推薦）',
-            retransSubLite: '最快、最省額度',
+            retransSubLite: '快速、最省額度',
             retransSub36: '速度與準確度平衡',
             retransSub38: '較準確，需帳號有足夠額度',
             retransSub4: 'Gemini 4 快速模型',
+            retransSubGroq: '最快，約 US$0.111／小時；無發言者區分',
             retransNeedSoniox: '需要先在設定填入 Soniox API Key',
             retransNeedGemini: '需要先在設定填入 Gemini API Key',
+            retransNeedGroq: '需要先在設定填入 Groq API Key',
             btnAudioRetranscribe: '✨會後精轉對話紀錄（漏字更少、發言者更準）',
             retranscribeBusy: '整場精轉中...',
             audioBackupRestored: '💾 已還原上次的錄音檔（{mb} MB），可回放或「✨會後精轉對話紀錄✨」。',
@@ -3222,7 +3224,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             audioEmptyHint: 'After stopping a Mic or Dual-Track recording, the full audio file will appear here for playback and download.',
             btnDownloadAudio: 'Download Audio ({fmt})',
             audioFormatLabel: 'Format',
-            optAudioMp3: 'MP3 (works everywhere)',
+            optAudioMp3: 'MP3 128 kbps (works everywhere)',
             optAudioWav: 'WAV (uncompressed, large)',
             optAudioOriginal: 'Original (WebM / M4A, no conversion)',
             audioConverting: 'Converting recording to {fmt} ({pct}%)…',
@@ -3254,7 +3256,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             cfgSttModeLabel: 'Speech engine',
             cfgTranslateEngineLabel: 'Translation engine',
             cfgBackupAiTitle: 'Backup AI (takes over when Gemini is out of quota)',
-            cfgBackupAiDesc: 'Any one is enough. When Gemini fails, Groq → ChatGPT → Claude are tried in order for text work such as translation, catch-up and minutes. Audio transcription still needs Gemini.',
+            cfgBackupAiDesc: 'Any one is enough. When Gemini fails, Groq → ChatGPT → Claude are tried in order for text work such as translation, catch-up and minutes. The Groq key also powers Groq Whisper post-meeting re-transcription.',
             cfgBackupKeyPlaceholder: 'Paste API key (encrypted, optional)',
             linkGetKey: 'Get a key',
             optClaudeOpus: 'Opus 5.5 (best quality)',
@@ -3396,12 +3398,14 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             retransPickHint: 'Re-transcribes the whole meeting from the full recording and replaces the current transcript.',
             retransPickStart: 'Start re-transcribing',
             retransSubSoniox: 'Best speaker separation, about US$0.10/hour (recommended)',
-            retransSubLite: 'Fastest, uses the least quota',
+            retransSubLite: 'Fast, uses the least quota',
             retransSub36: 'Balanced speed and accuracy',
             retransSub38: 'More accurate, needs enough account quota',
             retransSub4: 'Gemini 4 fast model',
+            retransSubGroq: 'Fastest, about US$0.111/hour; no speaker separation',
             retransNeedSoniox: 'Add a Soniox API Key in Settings first',
             retransNeedGemini: 'Add a Gemini API Key in Settings first',
+            retransNeedGroq: 'Add a Groq API Key in Settings first',
             btnAudioRetranscribe: '✨Post-Meeting Re-Transcribe (fewer gaps, better speakers)',
             retranscribeBusy: 'Re-transcribing...',
             audioBackupRestored: '💾 Restored your last recording ({mb} MB) — play it or re-transcribe.',
@@ -4035,7 +4039,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           const ty = String(blob?.type || '');
           return ty.includes('mp4') || ty.includes('m4a') ? 'm4a' : ty.includes('ogg') ? 'ogg' : ty.includes('wav') ? 'wav' : ty.includes('mpeg') ? 'mp3' : 'webm';
         }
-        // ---------- 錄音檔下載格式：MP3（預設）／WAV／原始檔。轉成 16 kHz 單聲道，會議語音夠清楚、檔案小 ----------
+        // ---------- 錄音檔下載格式：MP3（預設，128 kbps 單聲道，通用相容）／WAV／原始檔 ----------
+        // 錄音與儲存維持瀏覽器原生格式（WebM／M4A），下載時才轉檔；轉檔失敗改存原始檔並提示。
         function audioExportFormat() {
           const f = state.cfg.audioFormat;
           return f === 'wav' || f === 'original' ? f : 'mp3';
@@ -4096,14 +4101,16 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           if (!blob || fmt === 'original' || fmt === origExt) return { blob, ext: origExt };
           if (audioExportCache.src === blob && audioExportCache.fmt === fmt) return audioExportCache.out;
           const label = fmt.toUpperCase();
-          const rate = 16000;
+          // MP3 用 22.05 kHz／128 kbps 單聲道：語音頻寬足夠、相容性最佳，
+          // 解碼記憶體也比 44.1 kHz 省一半（2 小時約 635 MB Float32）。WAV 維持 16 kHz。
+          const rate = fmt === 'mp3' ? 22050 : 16000;
           setLongProgress(true, t('audioConverting', { fmt: label, pct: 0 }), 2);
           try {
             const samples = await decodeAudioMono(blob, rate);
             let outBlob;
             if (fmt === 'wav') outBlob = encodeWavMono16(samples, rate);
             else {
-              outBlob = await encodeMp3Mono(samples, rate, 48, (f) => {
+              outBlob = await encodeMp3Mono(samples, rate, 128, (f) => {
                 const pct = Math.round(5 + f * 93);
                 setLongProgress(true, t('audioConverting', { fmt: label, pct }), pct);
               });
@@ -11532,6 +11539,127 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           }
         }
 
+        // Groq Whisper 會後精轉：免費版單檔上限 25 MB，大檔先在本機解碼切成 10 分鐘 MP3 分段依序上傳。
+        // Whisper 無發言者區分，整場一律標為同一位發言者；失敗時丟出錯誤，由呼叫端保留原逐字稿。
+        async function retranscribeFullAudioWithGroqWhisper(audioBlob, groqKey) {
+          const MAX_BYTES = 24 * 1024 * 1024; // 留 1 MB 餘裕，避免貼近 Groq 免費版 25 MB 上限被拒
+          const chunks = [];
+          if (audioBlob.size <= MAX_BYTES) {
+            chunks.push({ blob: audioBlob, ext: audioFileExt(audioBlob), offsetSec: 0 });
+          } else {
+            setLongProgress(
+              true,
+              isEn()
+                ? `Recording is ${(audioBlob.size / 1024 / 1024).toFixed(1)} MB — splitting locally into 10-minute chunks for Groq (25 MB/file limit)...`
+                : `錄音檔 ${(audioBlob.size / 1024 / 1024).toFixed(1)} MB，超過 Groq 單檔 25 MB 上限，正在本機切成 10 分鐘分段...`,
+              8
+            );
+            const rate = 16000;
+            const samples = await decodeAudioMono(audioBlob, rate);
+            const chunkSamples = rate * 600;
+            for (let off = 0, idx = 0; off < samples.length; off += chunkSamples, idx++) {
+              if (uploadAborted) throw new Error('USER_ABORTED');
+              const part = samples.subarray(off, Math.min(samples.length, off + chunkSamples));
+              const mp3 = await encodeMp3Mono(part, rate, 48, null);
+              chunks.push({ blob: mp3, ext: 'mp3', offsetSec: off / rate });
+              setLongProgress(
+                true,
+                isEn() ? `Splitting recording locally (${idx + 1} chunks so far)...` : `正在本機切分錄音（已切 ${idx + 1} 段）...`,
+                8 + Math.round(6 * Math.min(1, (off + chunkSamples) / samples.length))
+              );
+            }
+          }
+          if (!chunks.length) throw new Error(isEn() ? 'Groq: recording is empty.' : 'Groq：錄音檔是空的。');
+
+          // 固定來源語言時給 Whisper 語言提示（ISO 代碼，如 zh-TW -> zh）；自動模式不傳，讓模型自己判斷
+          let langHint = '';
+          if ((state.cfg.sourceLangMode || 'auto') === 'fixed') {
+            langHint = String(state.cfg.sourceLang || '').split('-')[0].toLowerCase();
+          }
+
+          const rawSegs = [];
+          for (let i = 0; i < chunks.length; i++) {
+            if (uploadAborted) throw new Error('USER_ABORTED');
+            const c = chunks[i];
+            setLongProgress(
+              true,
+              isEn()
+                ? `Groq Whisper large-v3 transcribing chunk ${i + 1}/${chunks.length}...`
+                : `Groq Whisper large-v3 精轉中（第 ${i + 1}／${chunks.length} 段）...`,
+              15 + Math.round(57 * (i / chunks.length))
+            );
+            const fd = new FormData();
+            fd.append('file', c.blob, `lingospan-groq-${i + 1}.${c.ext}`);
+            fd.append('model', 'whisper-large-v3');
+            fd.append('response_format', 'verbose_json');
+            fd.append('timestamp_granularities[]', 'segment');
+            fd.append('temperature', '0');
+            if (langHint) fd.append('language', langHint);
+            let res;
+            try {
+              res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${groqKey}` },
+                body: fd,
+              });
+            } catch (netErr) {
+              throw new Error((isEn() ? 'Groq network/CORS error: ' : 'Groq 連線失敗（網路或 CORS）：') + (netErr?.message || netErr));
+            }
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              const detail = data?.error?.message || data?.message || `HTTP ${res.status}`;
+              const hint = res.status === 429
+                ? (isEn() ? ' (Groq rate limit — wait a minute and retry)' : '（Groq 額度限流，請等一分鐘再試）')
+                : res.status === 401
+                  ? (isEn() ? ' (check the Groq API Key in Settings)' : '（請到設定檢查 Groq API Key）')
+                  : '';
+              throw new Error(`Groq Whisper ${res.status}: ${detail}${hint}`);
+            }
+            const segs = Array.isArray(data.segments) && data.segments.length
+              ? data.segments
+              : (String(data.text || '').trim() ? [{ start: 0, end: 0, text: data.text }] : []);
+            for (const sg of segs) {
+              const text = String(sg?.text || '').replace(/\s+/g, ' ').trim();
+              if (!text) continue;
+              rawSegs.push({
+                startMs: Math.max(0, Math.round((c.offsetSec + (Number(sg.start) || 0)) * 1000)),
+                endMs: Math.max(0, Math.round((c.offsetSec + (Number(sg.end) || 0)) * 1000)),
+                text,
+              });
+            }
+          }
+
+          // Whisper 分段偏碎：停頓超過 1.8 秒或累積成一段才切，與 Soniox 精轉的段落節奏一致
+          const segments = [];
+          let curText = '';
+          let curStartMs = 0;
+          let prevEndMs = 0;
+          const flush = () => {
+            const clean = curText.trim();
+            if (clean) {
+              segments.push({
+                id: 'groq-' + Date.now() + '-' + segments.length + '-' + Math.random().toString(36).slice(2, 5),
+                role: 'client',
+                speakerId: 'spk-1',
+                label: getSpeakerDisplayName('spk-1'),
+                original: clean,
+                translation: '',
+                timestampMs: curStartMs,
+              });
+            }
+            curText = '';
+          };
+          for (const sg of rawSegs) {
+            const gapMs = prevEndMs > 0 ? sg.startMs - prevEndMs : 0;
+            if (curText && (gapMs > 1800 || (curText.length >= 220 && /[.?!。？！]$/.test(curText)))) flush();
+            if (!curText) curStartMs = sg.startMs;
+            curText += (curText && !/[　-〿＀-￯]$/.test(curText) ? ' ' : '') + sg.text;
+            if (sg.endMs > prevEndMs) prevEndMs = sg.endMs;
+          }
+          flush();
+          return { segments, engineLabel: 'Groq Whisper (large-v3)', cloudDeleted: false };
+        }
+
         async function retranscribeFullMeetingFromLocalAudio(choice) {
           if (typeof choice !== 'string') choice = '';
           if (state.isRecording) {
@@ -11556,15 +11684,22 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
           const sonioxKey = String(state.cfg.sonioxApiKey || '').replace(/\s+/g, '');
           const geminiKey = String(state.cfg.geminiApiKey || '').replace(/\s+/g, '');
-          if (!sonioxKey && !geminiKey) {
-            showNotice(isEn() ? 'Please enter a Soniox or Gemini API Key in Settings first.' : '請先於設定填入 Soniox API Key（推薦：$0.10/hr）或 Gemini API Key。', true);
+          const groqKey = String(state.cfg.groqApiKey || '').replace(/\s+/g, '');
+          if (!sonioxKey && !geminiKey && !groqKey) {
+            showNotice(isEn() ? 'Please enter a Soniox, Groq or Gemini API Key in Settings first.' : '請先於設定填入 Soniox API Key（推薦：$0.10/hr）、Groq API Key 或 Gemini API Key。', true);
             openSettings();
             return;
           }
           // 先讓使用者選精轉模型
           if (!choice) { openRetransPicker(); return; }
           const useSoniox = choice === 'soniox' && sonioxKey;
-          retransGeminiModel = choice !== 'soniox' ? choice : '';
+          const useGroq = choice === 'groq-whisper-large-v3' && groqKey;
+          if (choice === 'groq-whisper-large-v3' && !groqKey) {
+            showNotice(t('retransNeedGroq'), true);
+            openSettings();
+            return;
+          }
+          retransGeminiModel = !useSoniox && !useGroq ? choice : '';
 
           uploadAborted = false;
           const topBtn = $('btn-retranscribe-final');
@@ -11576,7 +11711,9 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
 
           try {
             let result = null;
-            if (useSoniox) {
+            if (useGroq) {
+              result = await retranscribeFullAudioWithGroqWhisper(audioBlob, groqKey);
+            } else if (useSoniox) {
               try {
                 result = await retranscribeFullAudioWithSonioxAsync(audioBlob, sonioxKey);
                 if (result.segments.length && geminiKey) {
@@ -11624,8 +11761,8 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
             setActiveTab('transcript');
             showNotice(
               isEn()
-                ? `✅ Full lossless re-transcription complete via ${result.engineLabel} (${result.segments.length} segments, ${uniqueSpkCount} speakers). Cloud audio & job deleted immediately!`
-                : `✅ 已透過 ${result.engineLabel} 完成整場零漏句正式版精轉（共 ${result.segments.length} 則發言、辨識出 ${uniqueSpkCount} 位講者），雲端音檔與轉錄紀錄已立即刪除！`
+                ? `✅ Full lossless re-transcription complete via ${result.engineLabel} (${result.segments.length} segments, ${uniqueSpkCount} speakers).${result.cloudDeleted ? ' Cloud audio & job deleted immediately!' : ''}`
+                : `✅ 已透過 ${result.engineLabel} 完成整場零漏句正式版精轉（共 ${result.segments.length} 則發言、辨識出 ${uniqueSpkCount} 位講者）${result.cloudDeleted ? '，雲端音檔與轉錄紀錄已立即刪除！' : '。'}`
             );
             setTimeout(() => setLongProgress(false), 2500);
           } catch (err) {
@@ -15235,7 +15372,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
                   {
                     step: 3,
                     title: 'Download Transcript & Audio After Meeting',
-                    desc: 'After stopping, tap "⬇ Download .txt" or open the Export tab to save the full .webm recording to your phone, then upload it to Google Drive / OneDrive / LINE if needed.',
+                    desc: 'After stopping, tap "⬇ Download .txt" or open the Export tab to save the full recording as MP3 (plays on any device) to your phone, then upload it to Google Drive / OneDrive / LINE if needed.',
                     visual: `<div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--success)] text-xs text-[var(--success)]">💾 Local audio backup auto-saves every 15s to IndexedDB to prevent long-meeting crashes.</div>`,
                   },
                 ]
@@ -15433,6 +15570,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
         // ---------- 會後精轉：選擇模型 ----------
         const RETRANS_MODELS = [
           { id: 'soniox', name: 'Soniox stt-async-v6', sub: 'retransSubSoniox', need: 'soniox' },
+          { id: 'groq-whisper-large-v3', name: 'Groq Whisper large-v3', sub: 'retransSubGroq', need: 'groq' },
           { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', sub: 'retransSubLite', need: 'gemini' },
           { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', sub: 'retransSub36', need: 'gemini' },
           { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', sub: 'retransSub38', need: 'gemini' },
@@ -15452,10 +15590,10 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           if (!b) return;
           let m = null;
           try { m = RETRANS_MODELS.find((x) => x.id === retransDefaultModel()); } catch { return; } // 初始化前呼叫時略過
-          b.textContent = t('retransModelBtn').replace('{name}', m ? m.name.replace(/^Soniox stt-async-v6$/, 'Soniox') : '—') + ' ▾';
+          b.textContent = t('retransModelBtn').replace('{name}', m ? m.name.replace(/^Soniox stt-async-v6$/, 'Soniox').replace(/^Groq Whisper large-v3$/, 'Groq Whisper') : '—') + ' ▾';
         }
         function retransKeyOk(need) {
-          return Boolean(String(need === 'soniox' ? state.cfg.sonioxApiKey : state.cfg.geminiApiKey || '').trim());
+          return Boolean(String(need === 'soniox' ? state.cfg.sonioxApiKey : need === 'groq' ? state.cfg.groqApiKey : state.cfg.geminiApiKey || '').trim());
         }
         function renderRetransPicker() {
           const list = $('retrans-model-list');
@@ -15463,7 +15601,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace
           const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
           list.innerHTML = RETRANS_MODELS.map((m) => {
             const ok = retransKeyOk(m.need);
-            const sub = ok ? t(m.sub) : t(m.need === 'soniox' ? 'retransNeedSoniox' : 'retransNeedGemini');
+            const sub = ok ? t(m.sub) : t(m.need === 'soniox' ? 'retransNeedSoniox' : m.need === 'groq' ? 'retransNeedGroq' : 'retransNeedGemini');
             return `<button type="button" class="bm-ulm-item${m.id === retransPick ? ' is-on' : ''}" data-retrans="${m.id}"${ok ? '' : ' disabled'} style="${ok ? '' : 'opacity:.45;cursor:not-allowed'}">
               <span><span class="bm-ulm-main">${escHtml(m.name)}</span><span class="bm-ulm-sub">${escHtml(sub)}</span></span>
               <span class="bm-ulm-check">${m.id === retransPick ? check : ''}</span></button>`;
